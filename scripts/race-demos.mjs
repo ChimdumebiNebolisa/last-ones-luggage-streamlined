@@ -1,0 +1,85 @@
+import {chromium} from 'playwright'
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {driver} from './flight-driver.mjs'
+import {guide} from '../src/race/school.ts'
+import assert from 'node:assert/strict'
+const [,,url,dir]=process.argv
+mkdirSync(dir,{recursive:true})
+const browser=await chromium.launch({channel:'chromium'})
+const errors=[],checks=[]
+try{
+  const p=await browser.newPage({viewport:{width:1280,height:720},reducedMotion:'no-preference'})
+  const d=driver(p)
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000})
+  await p.waitForSelector('main[data-state="home"]',{timeout:70000})
+  const renderer=await p.getAttribute('main','data-renderer')
+  assert.equal(renderer,new URL(url).searchParams.get('graphics')||renderer)
+  await d.clock(true)
+  await p.waitForTimeout(60)
+  const click=id=>d.click('#'+id)
+  await click('garage')
+  await click('lost')
+  await p.keyboard.press('Tab')
+  await p.evaluate(()=>document.fonts.ready)
+  const before=await p.evaluate(()=>JSON.stringify(localStorage))
+  const phase=()=>p.textContent('#demoPhase')
+  const step=async(n)=>p.evaluate(n=>{for(let i=0;i<n;i++)advanceTime(1000/6)},n)
+  for(const [i,card] of guide.entries()){
+    if(i===10)await click('movesTab')
+    const options=['']
+    if(i===1)options.push('expiryDemo')
+    if(i===2)options.push('variant','variant')
+    if(i===4 || i===9)options.push('shieldDemo')
+    if(i===11)options.push('leadDemo')
+    if(i===13)options.push('shieldDemo')
+    for(const [v,id] of options.entries()){
+      await click(id||'info'+i)
+      const descriptions=await p.locator('#desk h3 + p').allTextContents()
+      assert.deepEqual(descriptions,[card[1]])
+      assert.deepEqual(await p.locator('.abilityStats div').evaluateAll(rows=>rows.map(row=>[row.firstElementChild.textContent,row.lastElementChild.textContent])),card[2])
+      assert(!(await p.innerText('#desk')).includes('Collect an item when your slot is empty'))
+      assert.match(await p.textContent('#guideKey'),i<10?/^Press Space$/:/^Press Shift$/)
+      const title=await phase()
+      assert.equal(title,'Ready: '+card[0])
+      const name=i+'-'+v
+      const shot=n=>p.screenshot({path:dir+'/'+name+'-'+n+'.jpg',quality:91})
+      await step(4)
+      const action=await phase()
+      assert(action.startsWith('Using '),action)
+      await shot('launch')
+      await step(4)
+      const outcome=await phase()
+      if(i===2)assert.match(outcome,[/suitcase hit/,/dodged/,/protected/][v])
+      if(i===4)assert.match(outcome,v?/shield blocked the rear shove/:/pushed the one behind back/)
+      if(i===6)assert.match(outcome,/entered at the start/)
+      if(i===9)assert.match(outcome,v?/shield blocked Car Swap/:/traded track positions/)
+      if(i===11)assert.match(outcome,v?/dodge the chasing suitcase/:/hopped over the spill/)
+      if(i===12)assert.match(outcome,/trunk bounced off/)
+      if(i===13)assert.match(outcome,v?/shield blocked Sleet Feet/:/froze in place for 1 s/)
+      await shot('effect')
+      await step(28)
+      const final=await phase()
+      assert.match(final,i===1 && v?/expired/:/Replay next/)
+      await shot('end')
+      await step(3)
+      assert.equal(await phase(),title)
+      await step(8)
+      await click('replayDemo')
+      assert.equal(await phase(),title)
+      assert.deepEqual(errors,[])
+      checks.push({name,title,action,outcome,final})
+      console.log(name,outcome)
+    }
+  }
+  assert.equal(checks.length,21)
+  assert.equal(await p.evaluate(()=>JSON.stringify(localStorage)),before)
+  await click('deskBack')
+  await click('deskBack')
+  await click('passport')
+  assert.equal(await p.locator('.stamped').count(),0)
+  console.log('All 21 variants completed and restarted, device storage unchanged and no awards.')
+}finally{
+  writeFileSync(dir+'/steps.json',JSON.stringify({checks,errors},null,2))
+  await browser.close()
+}

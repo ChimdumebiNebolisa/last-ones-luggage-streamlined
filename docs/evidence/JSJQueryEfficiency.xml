@@ -1,0 +1,63 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/game.ts</file>
+  <line>88</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/game.ts" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$('record')</highlighted_element>
+  <language>TypeScript</language>
+  <offset>0</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/game.ts</file>
+  <line>90</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/game.ts" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$('record')</highlighted_element>
+  <language>TypeScript</language>
+  <offset>37</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/game.ts</file>
+  <line>92</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/game.ts" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$('record')</highlighted_element>
+  <language>TypeScript</language>
+  <offset>2</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/game.ts</file>
+  <line>97</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/game.ts" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$('again')</highlighted_element>
+  <language>TypeScript</language>
+  <offset>21</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/game.ts</file>
+  <line>101</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/game.ts" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$('mute')</highlighted_element>
+  <language>TypeScript</language>
+  <offset>2</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/game.ts</file>
+  <line>102</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/game.ts" />
+  <problem_class id="JSJQueryEfficiency" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">JQuery selector can be optimized</problem_class>
+  <description>Duplicated jQuery selector</description>
+  <highlighted_element>$('mute')</highlighted_element>
+  <language>TypeScript</language>
+  <offset>2</offset>
+  <length>9</length>
+</problem>
+</problems>

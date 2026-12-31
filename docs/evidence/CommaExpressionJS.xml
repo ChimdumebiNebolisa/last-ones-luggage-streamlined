@@ -1,0 +1,33 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/src/track.ts</file>
+  <line>85</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/track.ts" />
+  <problem_class id="CommaExpressionJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Comma expression</problem_class>
+  <description>Comma expression</description>
+  <highlighted_element>,</highlighted_element>
+  <language>JavaScript</language>
+  <offset>54</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/track.ts</file>
+  <line>126</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/track.ts" />
+  <problem_class id="CommaExpressionJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Comma expression</problem_class>
+  <description>Comma expression</description>
+  <highlighted_element>,</highlighted_element>
+  <language>JavaScript</language>
+  <offset>46</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/src/track.ts</file>
+  <line>179</line>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/src/track.ts" />
+  <problem_class id="CommaExpressionJS" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Comma expression</problem_class>
+  <description>Comma expression</description>
+  <highlighted_element>,</highlighted_element>
+  <language>JavaScript</language>
+  <offset>49</offset>
+  <length>1</length>
+</problem>
+</problems>

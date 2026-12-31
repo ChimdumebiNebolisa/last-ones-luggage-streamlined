@@ -1,0 +1,5572 @@
+{
+  "version": 2,
+  "hz": 60,
+  "breakTicks": 24,
+  "openingTicks": 24,
+  "chapters": [
+    "Flight School",
+    "Split Valley",
+    "The Lockworks",
+    "Glacier Express",
+    "Twin Circuits",
+    "Summit Run"
+  ],
+  "levels": [
+    {
+      "number": 1,
+      "id": "academy",
+      "name": "First Contact",
+      "chapter": 1,
+      "landmark": "Snowfield training arch",
+      "lesson": "Pick an arch. See your earlier jet open it, then cross back through an exit that needs both recordings.",
+      "ticks": 360,
+      "focus": "A2",
+      "delayTicks": 55,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.56,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 195,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.55,
+            "id": "A2"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 140,
+            "x": {
+              "on": "a",
+              "L": 1.1,
+              "R": 2.9
+            },
+            "r": 0.46,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 248,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.56,
+            "id": "O2"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 195,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.52,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 315,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.6,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "id": "return-ticket",
+      "name": "Return Ticket",
+      "chapter": 1,
+      "landmark": "Hairpin above a red funicular",
+      "lesson": "The first switch opens the opposite side this time. Double back as Operator to connect both ends of the funicular.",
+      "ticks": 419,
+      "focus": "O2",
+      "delayTicks": 54,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.5,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 204,
+            "x": {
+              "on": "a",
+              "L": 3.2,
+              "R": 0.8
+            },
+            "r": 0.52,
+            "id": "A2"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 147,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.5,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "gate",
+            "tick": 260,
+            "x": {
+              "on": "a",
+              "L": 0.75,
+              "R": 3.25
+            },
+            "r": 0.49,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O2"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 146,
+            "x": {
+              "on": "a",
+              "L": 0.52,
+              "R": 3.48
+            },
+            "r": 0.46,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 250,
+            "x": 2,
+            "r": 0.48,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 362,
+            "x": {
+              "on": "a",
+              "L": 3.35,
+              "R": 0.65
+            },
+            "r": 0.49,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P3"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "id": "bank-shot",
+      "name": "Bank Shot",
+      "chapter": 1,
+      "landmark": "A banked spillway along a turquoise lake",
+      "lesson": "Pull in from the outside wall without crossing the middle. Brake beside the spillway, then commit to the far bank.",
+      "ticks": 448,
+      "focus": "P2",
+      "delayTicks": 53,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.5,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 218,
+            "x": {
+              "on": "a",
+              "L": 3.42,
+              "R": 0.58
+            },
+            "r": 0.49,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 339,
+            "x": {
+              "on": "a",
+              "L": 1.52,
+              "R": 2.48
+            },
+            "r": 0.44,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 146,
+            "x": {
+              "on": "a",
+              "L": 3.04,
+              "R": 0.96
+            },
+            "r": 0.46,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 268,
+            "x": {
+              "on": "a",
+              "L": 0.72,
+              "R": 3.28
+            },
+            "r": 0.46,
+            "id": "O2"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 3.58,
+              "R": 0.42
+            },
+            "r": 0.48,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 283,
+            "x": {
+              "on": "a",
+              "L": 2.34,
+              "R": 1.66
+            },
+            "r": 0.45,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 391,
+            "x": {
+              "on": "a",
+              "L": 0.6,
+              "R": 3.4
+            },
+            "r": 0.5,
+            "requires": [
+              "A3",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P3"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "id": "wing-walk",
+      "name": "Wing Walk",
+      "chapter": 1,
+      "landmark": "Open viaduct with split stone piers",
+      "lesson": "Follow the first jet through the outer opening. Break away to the center pier, then take the return lock on the far side.",
+      "ticks": 488,
+      "focus": "O3",
+      "delayTicks": 52,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.5,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 205,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.48,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 375,
+            "x": {
+              "on": "a",
+              "L": 0.58,
+              "R": 3.42
+            },
+            "r": 0.43,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 148,
+            "x": {
+              "on": "a",
+              "L": 0.92,
+              "R": 3.08
+            },
+            "r": 0.46,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 262,
+            "x": 2,
+            "r": 0.44,
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 352,
+            "x": {
+              "on": "a",
+              "L": 3.36,
+              "R": 0.64
+            },
+            "r": 0.45,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 204,
+            "x": {
+              "on": "a",
+              "L": 0.7,
+              "R": 3.3
+            },
+            "r": 0.45,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 317,
+            "x": {
+              "on": "a",
+              "L": 2.34,
+              "R": 1.66
+            },
+            "r": 0.45,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 431,
+            "x": {
+              "on": "a",
+              "L": 0.77,
+              "R": 3.23
+            },
+            "r": 0.47,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "id": "final-approach",
+      "name": "Final Approach",
+      "chapter": 1,
+      "landmark": "Three nested runway hoops",
+      "lesson": "Step from the outer hoop through the inner hoop to the far wall. Reverse the whole line once for the runway exit.",
+      "ticks": 565,
+      "focus": "P4",
+      "delayTicks": 51,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.47,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 214,
+            "x": {
+              "on": "a",
+              "L": 3.23,
+              "R": 0.77
+            },
+            "r": 0.43,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 356,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.43,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.4,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 280,
+            "x": {
+              "on": "a",
+              "L": 3.48,
+              "R": 0.52
+            },
+            "r": 0.45,
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 410,
+            "x": {
+              "on": "a",
+              "L": 1.14,
+              "R": 2.86
+            },
+            "r": 0.44,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 194,
+            "x": {
+              "on": "a",
+              "L": 0.4,
+              "R": 3.6
+            },
+            "r": 0.41,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 283,
+            "x": {
+              "on": "a",
+              "L": 1.8,
+              "R": 2.2
+            },
+            "r": 0.43,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 401,
+            "x": {
+              "on": "a",
+              "L": 3.32,
+              "R": 0.68
+            },
+            "r": 0.46,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 520,
+            "x": {
+              "on": "a",
+              "L": 0.78,
+              "R": 3.22
+            },
+            "r": 0.45,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 6,
+      "id": "A",
+      "name": "Echo",
+      "chapter": 2,
+      "landmark": "Twin hangars with a divided roof",
+      "lesson": "Choose which shutter is narrow. Commit to the side of the long hangar, hold it for 80 ticks, then leave through the other shutter.",
+      "ticks": 580,
+      "focus": "A2",
+      "delayTicks": 50,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.46,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 192,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.47,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 350,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.44,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.4,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 274,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.36,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 381,
+            "x": {
+              "on": "b",
+              "L": 2.35,
+              "R": 1.65
+            },
+            "r": 0.49,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 472,
+            "x": {
+              "on": "b",
+              "L": 1.2,
+              "R": 2.8
+            },
+            "r": 0.44,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 210,
+            "x": {
+              "on": "a",
+              "L": 1.55,
+              "R": 2.45
+            },
+            "r": 0.38,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 350,
+            "x": {
+              "on": "b",
+              "L": 3.31,
+              "R": 0.69
+            },
+            "r": {
+              "on": "a",
+              "L": 0.33,
+              "R": 0.44
+            },
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 80,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 523,
+            "x": {
+              "on": "b",
+              "L": 1.69,
+              "R": 2.31
+            },
+            "r": {
+              "on": "a",
+              "L": 0.45,
+              "R": 0.34
+            },
+            "requires": [
+              "A3",
+              "O3",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P3"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 7,
+      "id": "the-notch",
+      "name": "The Notch",
+      "chapter": 2,
+      "landmark": "Sawtooth ridge with a single rock notch",
+      "lesson": "Taking matching sides on I and II gives the Pilot a long crossing. Cut inward, then return to the same wall to pass the notch.",
+      "ticks": 590,
+      "focus": "A3",
+      "delayTicks": 49,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.495,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 220,
+            "x": {
+              "on": "a",
+              "L": 3.32,
+              "R": 0.68
+            },
+            "r": 0.48,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 330,
+            "x": {
+              "on": "a",
+              "L": 1.05,
+              "R": 2.95
+            },
+            "r": 0.4,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.43,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 266,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.39,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 350,
+            "x": {
+              "on": "b",
+              "L": 1.54,
+              "R": 2.46
+            },
+            "r": 0.46,
+            "id": "O3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.385,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 338,
+            "x": {
+              "on": "b",
+              "L": 3.61,
+              "R": 0.39
+            },
+            "r": 0.3,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 433,
+            "x": {
+              "on": "b",
+              "L": 2.26,
+              "R": 1.74
+            },
+            "r": 0.405,
+            "requires": [
+              "A2",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 540,
+            "x": {
+              "on": "b",
+              "L": 3.1,
+              "R": 0.9
+            },
+            "r": 0.39,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 8,
+      "id": "offset",
+      "name": "Offset",
+      "chapter": 2,
+      "landmark": "Avalanche shelter cut into the cliff",
+      "lesson": "Brake in the middle of the shelter. The first fork trades a wide third opening for a tight final return.",
+      "ticks": 599,
+      "focus": "O3",
+      "delayTicks": 48,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.475,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 204,
+            "x": {
+              "on": "a",
+              "L": 3.05,
+              "R": 0.95
+            },
+            "r": 0.445,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 356,
+            "x": {
+              "on": "a",
+              "L": 0.75,
+              "R": 3.25
+            },
+            "r": 0.435,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.415,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 285,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.375,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 388,
+            "x": {
+              "on": "b",
+              "L": 2.56,
+              "R": 1.44
+            },
+            "r": 0.42,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 491,
+            "x": {
+              "on": "b",
+              "L": 1.24,
+              "R": 2.76
+            },
+            "r": 0.41,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 202,
+            "x": {
+              "on": "a",
+              "L": 0.52,
+              "R": 2.84
+            },
+            "r": 0.35,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 345,
+            "x": 2,
+            "r": 0.35,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 440,
+            "x": {
+              "on": "b",
+              "L": 3.32,
+              "R": 0.68
+            },
+            "r": {
+              "on": "a",
+              "L": 0.32,
+              "R": 0.49
+            },
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 542,
+            "x": {
+              "on": "b",
+              "L": 1.54,
+              "R": 2.46
+            },
+            "r": {
+              "on": "a",
+              "L": 0.5,
+              "R": 0.33
+            },
+            "requires": [
+              "A3",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 9,
+      "id": "scissors",
+      "name": "Scissors",
+      "chapter": 2,
+      "landmark": "Two steel bridges crossing at different heights",
+      "lesson": "Choose two forks on I. On II use the second choice first, then come back to the side set by the first switch.",
+      "ticks": 591,
+      "focus": "P3",
+      "delayTicks": 47,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1.42,
+              "R": 2.58
+            },
+            "r": 0.43,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 215,
+            "x": {
+              "on": "b",
+              "L": 0.45,
+              "R": 3.55
+            },
+            "r": 0.43,
+            "fork": "b",
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 338,
+            "x": {
+              "on": "b",
+              "L": 2.72,
+              "R": 1.28
+            },
+            "r": 0.455,
+            "id": "A3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.445,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "gate",
+            "tick": 277,
+            "x": {
+              "on": "b",
+              "L": 3.54,
+              "R": 0.46
+            },
+            "r": 0.395,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 394,
+            "x": {
+              "on": "a",
+              "L": 1.35,
+              "R": 2.65
+            },
+            "r": 0.415,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O3"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.38,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 335,
+            "x": {
+              "on": "b",
+              "L": 3.6,
+              "R": 0.4
+            },
+            "r": 0.31,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 417,
+            "x": {
+              "on": "b",
+              "L": 2.3,
+              "R": 1.7
+            },
+            "r": 0.34,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 534,
+            "x": {
+              "on": "b",
+              "L": 0.54,
+              "R": 3.46
+            },
+            "r": 0.425,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 10,
+      "id": "knife-edge",
+      "name": "Knife Edge",
+      "chapter": 2,
+      "landmark": "A hangar with a central flying buttress",
+      "lesson": "Use the buttress as a braking marker. Move from the outer edge to its inner lip, cross the hall and finish near the center.",
+      "ticks": 660,
+      "focus": "A4",
+      "delayTicks": 46,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.48,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 215,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.42,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 356,
+            "x": {
+              "on": "a",
+              "L": 0.77,
+              "R": 3.23
+            },
+            "r": 0.43,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 470,
+            "x": {
+              "on": "a",
+              "L": 3.3,
+              "R": 0.7
+            },
+            "r": 0.42,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.415,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 270,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.375,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 381,
+            "x": {
+              "on": "b",
+              "L": 2.55,
+              "R": 1.45
+            },
+            "r": 0.435,
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 494,
+            "x": {
+              "on": "b",
+              "L": 1.16,
+              "R": 2.84
+            },
+            "r": 0.415,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.22,
+              "R": 2.78
+            },
+            "r": 0.365,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 346,
+            "x": {
+              "on": "b",
+              "L": 0.38,
+              "R": 3.62
+            },
+            "r": {
+              "on": "a",
+              "L": 0.28,
+              "R": 0.41
+            },
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 459,
+            "x": {
+              "on": "b",
+              "L": 1.79,
+              "R": 2.21
+            },
+            "r": 0.395,
+            "requires": [
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 558,
+            "x": {
+              "on": "b",
+              "L": 3.41,
+              "R": 0.59
+            },
+            "r": {
+              "on": "a",
+              "L": 0.41,
+              "R": 0.29
+            },
+            "requires": [
+              "A4",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 650,
+            "x": {
+              "on": "b",
+              "L": 2.1,
+              "R": 1.9
+            },
+            "r": 0.335,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 11,
+      "id": "interlock",
+      "name": "Interlock",
+      "chapter": 3,
+      "landmark": "Counterweighted lift towers",
+      "lesson": "The second Operator door doubles as a switch. Watch the counterweight move when you pass and follow its cable to the Pilot release.",
+      "ticks": 625,
+      "focus": "A3",
+      "delayTicks": 45,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.465,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 210,
+            "x": {
+              "on": "a",
+              "L": 2.9,
+              "R": 1.1
+            },
+            "r": 0.45,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 308,
+            "x": {
+              "on": "a",
+              "L": 0.9,
+              "R": 3.1
+            },
+            "r": 0.42,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 476,
+            "x": {
+              "on": "a",
+              "L": 3.15,
+              "R": 0.85
+            },
+            "r": 0.44,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.4,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 263,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.36,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 383,
+            "x": {
+              "on": "a",
+              "L": 1.5,
+              "R": 2.5
+            },
+            "r": 0.37,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 496,
+            "x": {
+              "on": "b",
+              "L": 0.55,
+              "R": 3.45
+            },
+            "r": 0.37,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 199,
+            "x": {
+              "on": "a",
+              "L": 1.15,
+              "R": 2.85
+            },
+            "r": 0.36,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 337,
+            "x": {
+              "on": "b",
+              "L": 0.4,
+              "R": 3.6
+            },
+            "r": 0.3,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 463,
+            "x": {
+              "on": "b",
+              "L": 2.95,
+              "R": 1.05
+            },
+            "r": {
+              "on": "a",
+              "L": 0.32,
+              "R": 0.48
+            },
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 580,
+            "x": {
+              "on": "b",
+              "L": 1.04,
+              "R": 2.96
+            },
+            "r": {
+              "on": "a",
+              "L": 0.48,
+              "R": 0.32
+            },
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 12,
+      "id": "cascade",
+      "name": "Cascade",
+      "chapter": 3,
+      "landmark": "Spillway descending over three basins",
+      "lesson": "One reservoir powers two successive Operator locks. Drive the first jet out along the same bank to feed the second basin.",
+      "ticks": 645,
+      "focus": "O4",
+      "delayTicks": 44,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.49,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 198,
+            "x": {
+              "on": "a",
+              "L": 3.1,
+              "R": 0.9
+            },
+            "r": 0.45,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 323,
+            "x": {
+              "on": "a",
+              "L": 1.48,
+              "R": 2.52
+            },
+            "r": 0.41,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 467,
+            "x": {
+              "on": "a",
+              "L": 0.39,
+              "R": 3.61
+            },
+            "r": 0.42,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.425,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 255,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.385,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 380,
+            "x": {
+              "on": "b",
+              "L": 2.57,
+              "R": 1.43
+            },
+            "r": 0.365,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 480,
+            "x": {
+              "on": "b",
+              "L": 0.55,
+              "R": 3.45
+            },
+            "r": 0.34,
+            "requires": [
+              "A2",
+              "A3"
+            ],
+            "span": 6,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.365,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 336,
+            "x": {
+              "on": "b",
+              "L": 0.33,
+              "R": 3.67
+            },
+            "r": 0.345,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 448,
+            "x": {
+              "on": "b",
+              "L": 1.85,
+              "R": 2.15
+            },
+            "r": 0.345,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 527,
+            "x": {
+              "on": "b",
+              "L": 3.05,
+              "R": 0.95
+            },
+            "r": 0.355,
+            "requires": [
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 616,
+            "x": {
+              "on": "b",
+              "L": 1.65,
+              "R": 2.35
+            },
+            "r": 0.355,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 13,
+      "id": "opposite-ends",
+      "name": "Opposite Ends",
+      "chapter": 3,
+      "landmark": "Two bores through an ice dam",
+      "lesson": "Store the early switch in the ice dam. The newer switch opens the first bore while the older one waits to release the second.",
+      "ticks": 645,
+      "focus": "A4",
+      "delayTicks": 43,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.48,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 209,
+            "x": {
+              "on": "a",
+              "L": 3.1,
+              "R": 0.9
+            },
+            "r": 0.41,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 334,
+            "x": {
+              "on": "a",
+              "L": 1.09,
+              "R": 2.91
+            },
+            "r": 0.4,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 440,
+            "x": {
+              "on": "a",
+              "L": 3.36,
+              "R": 0.64
+            },
+            "r": 0.36,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.42,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 266,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.38,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 378,
+            "x": {
+              "on": "b",
+              "L": 2.46,
+              "R": 1.54
+            },
+            "r": 0.385,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 497,
+            "x": {
+              "on": "b",
+              "L": 0.54,
+              "R": 3.46
+            },
+            "r": 0.395,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 199,
+            "x": {
+              "on": "a",
+              "L": 2.74,
+              "R": 1.26
+            },
+            "r": 0.365,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 341,
+            "x": {
+              "on": "b",
+              "L": 0.39,
+              "R": 3.61
+            },
+            "r": 0.335,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 451,
+            "x": {
+              "on": "b",
+              "L": 1.77,
+              "R": 2.23
+            },
+            "r": 0.355,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 547,
+            "x": {
+              "on": "b",
+              "L": 3.39,
+              "R": 0.61
+            },
+            "r": 0.355,
+            "requires": [
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 631,
+            "x": {
+              "on": "b",
+              "L": 1.94,
+              "R": 2.06
+            },
+            "r": 0.335,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 14,
+      "id": "bypass",
+      "name": "Bypass",
+      "chapter": 3,
+      "landmark": "Cable tunnel wrapped around a drill head",
+      "lesson": "Take both forks on I. Matching choices give the Operator the tunnel crossing. Opposite choices give it to the Pilot.",
+      "ticks": 675,
+      "focus": "P4",
+      "delayTicks": 42,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1.33,
+              "R": 2.67
+            },
+            "r": 0.425,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 216,
+            "x": {
+              "on": "b",
+              "L": 0.42,
+              "R": 3.58
+            },
+            "r": 0.365,
+            "fork": "b",
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 328,
+            "x": {
+              "on": "b",
+              "L": 2.63,
+              "R": 1.37
+            },
+            "r": 0.415,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 505,
+            "x": {
+              "on": "b",
+              "L": 0.62,
+              "R": 3.38
+            },
+            "r": 0.405,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.435,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "gate",
+            "tick": 268,
+            "x": {
+              "on": "b",
+              "L": 3.52,
+              "R": 0.48
+            },
+            "r": 0.385,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 394,
+            "x": {
+              "on": "a",
+              "L": 1.37,
+              "R": 2.63
+            },
+            "r": 0.37,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 495,
+            "x": {
+              "on": "a",
+              "L": 3.21,
+              "R": 0.79
+            },
+            "r": 0.39,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.35,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 346,
+            "x": {
+              "on": "b",
+              "L": 0.35,
+              "R": 3.65
+            },
+            "r": 0.33,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 460,
+            "x": {
+              "on": "b",
+              "L": 1.78,
+              "R": 2.22
+            },
+            "r": 0.37,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 549,
+            "x": {
+              "on": "b",
+              "L": 3.52,
+              "R": 0.48
+            },
+            "r": 0.33,
+            "requires": [
+              "A4"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 652,
+            "x": {
+              "on": "b",
+              "L": 1.7,
+              "R": 2.3
+            },
+            "r": 0.35,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 15,
+      "id": "chain-reaction",
+      "name": "Chain Reaction",
+      "chapter": 3,
+      "landmark": "A row of freight locks beneath cliff cranes",
+      "lesson": "Fly a three-lock sequence as Operator. Each crossing powers a separate shutter in the final slalom.",
+      "ticks": 698,
+      "focus": "A2",
+      "delayTicks": 41,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.48,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 190,
+            "x": {
+              "on": "a",
+              "L": 3.2,
+              "R": 0.8
+            },
+            "r": 0.43,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 312,
+            "x": {
+              "on": "a",
+              "L": 1.24,
+              "R": 2.76
+            },
+            "r": 0.41,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 420,
+            "x": {
+              "on": "a",
+              "L": 3.02,
+              "R": 0.98
+            },
+            "r": 0.38,
+            "id": "A4"
+          },
+          {
+            "kind": "contact",
+            "tick": 536,
+            "x": {
+              "on": "a",
+              "L": 0.83,
+              "R": 3.17
+            },
+            "r": 0.4,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.42,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 268,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.35,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 376,
+            "x": {
+              "on": "b",
+              "L": 2.46,
+              "R": 1.54
+            },
+            "r": 0.355,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 474,
+            "x": {
+              "on": "b",
+              "L": 0.56,
+              "R": 3.44
+            },
+            "r": 0.355,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "O4"
+          },
+          {
+            "kind": "gate",
+            "tick": 585,
+            "x": {
+              "on": "b",
+              "L": 2.42,
+              "R": 1.58
+            },
+            "r": 0.345,
+            "requires": [
+              "A4"
+            ],
+            "span": 6,
+            "id": "O5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 2.88,
+              "R": 1.12
+            },
+            "r": 0.335,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 330,
+            "x": {
+              "on": "b",
+              "L": 0.35,
+              "R": 3.65
+            },
+            "r": 0.315,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 439,
+            "x": {
+              "on": "b",
+              "L": 2.26,
+              "R": 1.74
+            },
+            "r": 0.335,
+            "requires": [
+              "A2",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 551,
+            "x": {
+              "on": "b",
+              "L": 0.42,
+              "R": 3.58
+            },
+            "r": 0.355,
+            "requires": [
+              "A3",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 669,
+            "x": {
+              "on": "b",
+              "L": 2.68,
+              "R": 1.32
+            },
+            "r": 0.325,
+            "requires": [
+              "A5",
+              "O5"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 16,
+      "id": "snowplow",
+      "name": "Snowplow",
+      "chapter": 4,
+      "landmark": "Maintenance plow traveling along a snow wall",
+      "lesson": "Stay on one side through the first two Architect contacts. On III steer with the sliding plow until its entire opening passes.",
+      "ticks": 645,
+      "focus": "O3",
+      "delayTicks": 40,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1.42,
+              "R": 2.58
+            },
+            "r": 0.38,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 182,
+            "x": {
+              "on": "a",
+              "L": 0.43,
+              "R": 3.57
+            },
+            "r": 0.41,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 315,
+            "x": {
+              "on": "a",
+              "L": 2.87,
+              "R": 1.13
+            },
+            "r": 0.38,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 427,
+            "x": {
+              "on": "a",
+              "L": 1.18,
+              "R": 2.82
+            },
+            "r": 0.38,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.41,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 277,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.37,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 378,
+            "x": {
+              "on": "b",
+              "L": 2.68,
+              "R": 1.32
+            },
+            "r": 0.36,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 485,
+            "x": {
+              "on": "b",
+              "L": 0.76,
+              "R": 3.24
+            },
+            "r": 0.39,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 2.88,
+              "R": 1.12
+            },
+            "r": 0.33,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 330,
+            "x": {
+              "on": "b",
+              "L": 0.4,
+              "R": 3.6
+            },
+            "r": 0.36,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 46,
+            "toX": {
+              "on": "b",
+              "L": 1.19,
+              "R": 2.81
+            },
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 479,
+            "x": {
+              "on": "b",
+              "L": 3.32,
+              "R": 0.68
+            },
+            "r": 0.325,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 594,
+            "x": {
+              "on": "b",
+              "L": 1.17,
+              "R": 2.83
+            },
+            "r": 0.315,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 17,
+      "id": "slip-joint",
+      "name": "Slip Joint",
+      "chapter": 4,
+      "landmark": "Sliding coupling over a glacial ravine",
+      "lesson": "Ride the sliding coupling on II. Only completing its full stroke releases the stationary center transfer on III.",
+      "ticks": 604,
+      "focus": "A4",
+      "delayTicks": 39,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.47,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 214,
+            "x": {
+              "on": "a",
+              "L": 3.24,
+              "R": 0.76
+            },
+            "r": 0.39,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 370,
+            "x": {
+              "on": "a",
+              "L": 1.05,
+              "R": 2.95
+            },
+            "r": 0.38,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 470,
+            "x": {
+              "on": "a",
+              "L": 3.31,
+              "R": 0.69
+            },
+            "r": 0.39,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.405,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 254,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.355,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 360,
+            "x": {
+              "on": "b",
+              "L": 2.49,
+              "R": 1.51
+            },
+            "r": 0.35,
+            "requires": [
+              "A2"
+            ],
+            "span": 49,
+            "toX": {
+              "on": "b",
+              "L": 3.34,
+              "R": 0.66
+            },
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 502,
+            "x": {
+              "on": "b",
+              "L": 1.43,
+              "R": 2.57
+            },
+            "r": 0.335,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.345,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 316,
+            "x": {
+              "on": "b",
+              "L": 3.65,
+              "R": 0.35
+            },
+            "r": 0.315,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 441,
+            "x": 2,
+            "r": 0.305,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 547,
+            "x": {
+              "on": "b",
+              "L": 0.45,
+              "R": 3.55
+            },
+            "r": 0.325,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 18,
+      "id": "pendulum",
+      "name": "Pendulum",
+      "chapter": 4,
+      "landmark": "Switchback cable car with two stations",
+      "lesson": "Follow two carriages moving in opposite directions. Brake in the gap before the second car reverses your steering.",
+      "ticks": 659,
+      "focus": "A2",
+      "delayTicks": 38,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.46,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 190,
+            "x": {
+              "on": "a",
+              "L": 3.24,
+              "R": 0.76
+            },
+            "r": 0.38,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 316,
+            "x": {
+              "on": "a",
+              "L": 0.92,
+              "R": 3.08
+            },
+            "r": 0.39,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 480,
+            "x": {
+              "on": "a",
+              "L": 2.61,
+              "R": 1.39
+            },
+            "r": 0.37,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.4,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 257,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.34,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 369,
+            "x": {
+              "on": "b",
+              "L": 2.55,
+              "R": 1.45
+            },
+            "r": 0.34,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 465,
+            "x": {
+              "on": "b",
+              "L": 0.86,
+              "R": 3.14
+            },
+            "r": 0.33,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 2.88,
+              "R": 1.12
+            },
+            "r": 0.32,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 321,
+            "x": {
+              "on": "b",
+              "L": 0.4,
+              "R": 3.6
+            },
+            "r": 0.34,
+            "requires": [
+              "O2"
+            ],
+            "span": 42,
+            "toX": {
+              "on": "b",
+              "L": 1.18,
+              "R": 2.82
+            },
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 452,
+            "x": {
+              "on": "b",
+              "L": 2.78,
+              "R": 1.22
+            },
+            "r": 0.35,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 43,
+            "toX": {
+              "on": "b",
+              "L": 1.99,
+              "R": 2.01
+            },
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 602,
+            "x": {
+              "on": "b",
+              "L": 3.47,
+              "R": 0.53
+            },
+            "r": 0.32,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 19,
+      "id": "fast-freight",
+      "name": "Fast Freight",
+      "chapter": 4,
+      "landmark": "A train of sliding cargo doors",
+      "lesson": "The freight doors travel in opposite directions on II and III. Watch the earlier jet finish its stroke, then reverse the movement.",
+      "ticks": 661,
+      "focus": "A5",
+      "delayTicks": 37,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.465,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 208,
+            "x": {
+              "on": "a",
+              "L": 3.07,
+              "R": 0.93
+            },
+            "r": 0.385,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 325,
+            "x": {
+              "on": "a",
+              "L": 1.18,
+              "R": 2.82
+            },
+            "r": 0.36,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 433,
+            "x": {
+              "on": "a",
+              "L": 3.18,
+              "R": 0.82
+            },
+            "r": 0.34,
+            "id": "A4"
+          },
+          {
+            "kind": "contact",
+            "tick": 519,
+            "x": {
+              "on": "a",
+              "L": 1.39,
+              "R": 2.61
+            },
+            "r": 0.35,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.4,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 262,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.33,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 372,
+            "x": {
+              "on": "b",
+              "L": 2.42,
+              "R": 1.58
+            },
+            "r": 0.34,
+            "requires": [
+              "A2"
+            ],
+            "span": 47,
+            "toX": {
+              "on": "b",
+              "L": 3.32,
+              "R": 0.68
+            },
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 520,
+            "x": {
+              "on": "b",
+              "L": 1.41,
+              "R": 2.59
+            },
+            "r": 0.35,
+            "requires": [
+              "A4"
+            ],
+            "span": 6,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 2.88,
+              "R": 1.12
+            },
+            "r": 0.33,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 330,
+            "x": {
+              "on": "b",
+              "L": 0.37,
+              "R": 3.63
+            },
+            "r": 0.31,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 468,
+            "x": {
+              "on": "b",
+              "L": 3.15,
+              "R": 0.85
+            },
+            "r": 0.34,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 47,
+            "toX": {
+              "on": "b",
+              "L": 2.27,
+              "R": 1.73
+            },
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 604,
+            "x": {
+              "on": "b",
+              "L": 0.67,
+              "R": 3.33
+            },
+            "r": 0.31,
+            "requires": [
+              "A5",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 20,
+      "id": "crossing-time",
+      "name": "Crossing Time",
+      "chapter": 4,
+      "landmark": "Intersecting gondolas over a blue crevasse",
+      "lesson": "Enter a moving door before the second fork. Use its docking side to line up your decision. Follow two more carriages on III.",
+      "ticks": 692,
+      "focus": "A3",
+      "delayTicks": 36,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1.43,
+              "R": 2.57
+            },
+            "r": 0.395,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 207,
+            "x": {
+              "on": "a",
+              "L": 0.44,
+              "R": 3.56
+            },
+            "r": 0.375,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 312,
+            "x": {
+              "on": "a",
+              "L": 2.9,
+              "R": 1.1
+            },
+            "r": 0.34,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 422,
+            "x": {
+              "on": "a",
+              "L": 0.82,
+              "R": 3.18
+            },
+            "r": 0.375,
+            "id": "A4"
+          },
+          {
+            "kind": "contact",
+            "tick": 532,
+            "x": {
+              "on": "a",
+              "L": 3.29,
+              "R": 0.71
+            },
+            "r": 0.355,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 137,
+            "x": {
+              "on": "a",
+              "L": 0.62,
+              "R": 3.38
+            },
+            "r": 0.34,
+            "requires": [
+              "A1"
+            ],
+            "span": 42,
+            "toX": {
+              "on": "a",
+              "L": 1.44,
+              "R": 2.56
+            },
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 285,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.355,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "gate",
+            "tick": 392,
+            "x": {
+              "on": "b",
+              "L": 2.51,
+              "R": 1.49
+            },
+            "r": 0.325,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 488,
+            "x": {
+              "on": "b",
+              "L": 0.56,
+              "R": 3.44
+            },
+            "r": 0.345,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 222,
+            "x": {
+              "on": "a",
+              "L": 2.82,
+              "R": 1.18
+            },
+            "r": 0.33,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 342,
+            "x": {
+              "on": "b",
+              "L": 3.63,
+              "R": 0.37
+            },
+            "r": 0.34,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 43,
+            "toX": {
+              "on": "b",
+              "L": 2.8,
+              "R": 1.2
+            },
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 479,
+            "x": {
+              "on": "b",
+              "L": 0.67,
+              "R": 3.33
+            },
+            "r": 0.33,
+            "requires": [
+              "A4",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 603,
+            "x": {
+              "on": "b",
+              "L": 2.51,
+              "R": 1.49
+            },
+            "r": 0.34,
+            "requires": [
+              "A5",
+              "O4"
+            ],
+            "span": 46,
+            "toX": {
+              "on": "b",
+              "L": 3.42,
+              "R": 0.58
+            },
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 21,
+      "id": "live-wire",
+      "name": "Live Wire",
+      "chapter": 5,
+      "landmark": "A substation suspended between pylons",
+      "lesson": "Match the illuminated strip with your echo. That pulse powers a fixed shutter between two moving carriages on III.",
+      "ticks": 645,
+      "focus": "A2",
+      "delayTicks": 35,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.41,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 185,
+            "x": {
+              "on": "a",
+              "L": 3.18,
+              "R": 0.82
+            },
+            "r": 0.37,
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 355,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.35,
+            "span": 16,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 467,
+            "x": {
+              "on": "a",
+              "L": 0.32,
+              "R": 3.68
+            },
+            "r": 0.36,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.35,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 247,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.32,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 355,
+            "x": {
+              "on": "b",
+              "L": 2.52,
+              "R": 1.48
+            },
+            "r": 0.33,
+            "span": 16,
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 474,
+            "x": {
+              "on": "b",
+              "L": 0.71,
+              "R": 3.29
+            },
+            "r": 0.35,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.32,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 320,
+            "x": {
+              "on": "b",
+              "L": 0.37,
+              "R": 3.63
+            },
+            "r": 0.31,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 46,
+            "id": "P2",
+            "toX": {
+              "on": "b",
+              "L": 1.37,
+              "R": 2.63
+            }
+          },
+          {
+            "kind": "gate",
+            "tick": 458,
+            "x": {
+              "on": "b",
+              "L": 2.44,
+              "R": 1.56
+            },
+            "r": 0.33,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 557,
+            "x": {
+              "on": "b",
+              "L": 0.64,
+              "R": 3.36
+            },
+            "r": 0.34,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 44,
+            "id": "P4",
+            "toX": {
+              "on": "b",
+              "L": 1.52,
+              "R": 2.48
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "number": 22,
+      "id": "polarity",
+      "name": "Polarity",
+      "chapter": 5,
+      "landmark": "Transformer hall with two crossing copper rails",
+      "lesson": "Take opposite rails for the first pulse. Exchange sides with the earlier aircraft on the next pulse, then thread the center exit line.",
+      "ticks": 677,
+      "focus": "A5",
+      "delayTicks": 34,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.4,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "sync",
+            "tick": 226,
+            "x": {
+              "on": "a",
+              "L": 3.13,
+              "R": 0.87
+            },
+            "r": 0.35,
+            "span": 18,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 325,
+            "x": 2,
+            "r": 0.36,
+            "id": "A3"
+          },
+          {
+            "kind": "sync",
+            "tick": 450,
+            "x": {
+              "on": "a",
+              "L": 0.88,
+              "R": 3.12
+            },
+            "r": 0.35,
+            "span": 20,
+            "id": "A4"
+          },
+          {
+            "kind": "contact",
+            "tick": 550,
+            "x": {
+              "on": "a",
+              "L": 2.93,
+              "R": 1.07
+            },
+            "r": 0.34,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 139,
+            "x": {
+              "on": "a",
+              "L": 1.61,
+              "R": 2.39
+            },
+            "r": 0.32,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "sync",
+            "tick": 226,
+            "x": {
+              "on": "a",
+              "L": 0.87,
+              "R": 3.13
+            },
+            "r": 0.35,
+            "span": 18,
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 323,
+            "x": {
+              "on": "b",
+              "L": 1.64,
+              "R": 2.36
+            },
+            "r": 0.31,
+            "fork": "b",
+            "id": "O3"
+          },
+          {
+            "kind": "sync",
+            "tick": 450,
+            "x": {
+              "on": "a",
+              "L": 3.12,
+              "R": 0.88
+            },
+            "r": 0.35,
+            "span": 20,
+            "id": "O4"
+          },
+          {
+            "kind": "contact",
+            "tick": 551,
+            "x": {
+              "on": "a",
+              "L": 1.55,
+              "R": 2.45
+            },
+            "r": 0.36,
+            "id": "O5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 188,
+            "x": {
+              "on": "a",
+              "L": 2.8,
+              "R": 1.2
+            },
+            "r": 0.305,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 295,
+            "x": {
+              "on": "a",
+              "L": 1.28,
+              "R": 2.72
+            },
+            "r": 0.345,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 396,
+            "x": {
+              "on": "b",
+              "L": 3.62,
+              "R": 0.38
+            },
+            "r": 0.31,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 42,
+            "id": "P3",
+            "toX": {
+              "on": "b",
+              "L": 2.79,
+              "R": 1.21
+            }
+          },
+          {
+            "kind": "gate",
+            "tick": 515,
+            "x": {
+              "on": "b",
+              "L": 2.02,
+              "R": 1.98
+            },
+            "r": 0.305,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 620,
+            "x": {
+              "on": "b",
+              "L": 0.72,
+              "R": 3.28
+            },
+            "r": 0.325,
+            "requires": [
+              "A5",
+              "O5"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 23,
+      "id": "third-rail",
+      "name": "Third Rail",
+      "chapter": 5,
+      "landmark": "Switch points fanning out under a glass canopy",
+      "lesson": "Double back to the inside on I. Choose a third path while holding a live strip on II. Its side determines the moving return gate.",
+      "ticks": 639,
+      "focus": "A2",
+      "delayTicks": 33,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.405,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 181,
+            "x": {
+              "on": "a",
+              "L": 3.1,
+              "R": 0.9
+            },
+            "r": 0.35,
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 348,
+            "x": {
+              "on": "a",
+              "L": 2.16,
+              "R": 1.84
+            },
+            "r": 0.315,
+            "span": 18,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 447,
+            "x": {
+              "on": "a",
+              "L": 3.55,
+              "R": 0.45
+            },
+            "r": 0.335,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.365,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 247,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.335,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 348,
+            "x": {
+              "on": "c",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.31,
+            "span": 18,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "contact",
+            "tick": 457,
+            "x": {
+              "on": "c",
+              "L": 3.39,
+              "R": 0.61
+            },
+            "r": 0.35,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.33,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 318,
+            "x": {
+              "on": "b",
+              "L": 3.64,
+              "R": 0.36
+            },
+            "r": 0.3,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 438,
+            "x": {
+              "on": "c",
+              "L": 1.34,
+              "R": 2.66
+            },
+            "r": 0.3,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 544,
+            "x": {
+              "on": "c",
+              "L": 3.33,
+              "R": 0.67
+            },
+            "r": 0.31,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 44,
+            "id": "P4",
+            "toX": {
+              "on": "c",
+              "L": 2.3,
+              "R": 1.7
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "number": 24,
+      "id": "relay-race",
+      "name": "Relay Race",
+      "chapter": 5,
+      "landmark": "A covered three-lane ice speedway",
+      "lesson": "Match the first pulse, take independent forks on separate decks, then hold together again before the outward cable ride.",
+      "ticks": 686,
+      "focus": "P2",
+      "delayTicks": 32,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1.4,
+              "R": 2.6
+            },
+            "r": 0.39,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "sync",
+            "tick": 225,
+            "x": {
+              "on": "a",
+              "L": 0.5,
+              "R": 3.5
+            },
+            "r": 0.36,
+            "span": 16,
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 323,
+            "x": {
+              "on": "b",
+              "L": 1.66,
+              "R": 2.34
+            },
+            "r": 0.3,
+            "fork": "b",
+            "id": "A3"
+          },
+          {
+            "kind": "sync",
+            "tick": 455,
+            "x": {
+              "on": "b",
+              "L": 3.47,
+              "R": 0.53
+            },
+            "r": 0.34,
+            "span": 28,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.35,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "sync",
+            "tick": 225,
+            "x": {
+              "on": "a",
+              "L": 2.83,
+              "R": 1.17
+            },
+            "r": 0.345,
+            "span": 16,
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 333,
+            "x": {
+              "on": "c",
+              "L": 0.39,
+              "R": 3.61
+            },
+            "r": 0.315,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "sync",
+            "tick": 455,
+            "x": {
+              "on": "c",
+              "L": 2.74,
+              "R": 1.26
+            },
+            "r": 0.335,
+            "span": 28,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.315,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 290,
+            "x": {
+              "on": "a",
+              "L": 3.18,
+              "R": 0.82
+            },
+            "r": 0.31,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 398,
+            "x": {
+              "on": "b",
+              "L": 1.6,
+              "R": 2.4
+            },
+            "r": 0.295,
+            "requires": [
+              "A3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 500,
+            "x": {
+              "on": "c",
+              "L": 0.59,
+              "R": 3.41
+            },
+            "r": 0.315,
+            "requires": [
+              "O3"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 596,
+            "x": {
+              "on": "b",
+              "L": 2.65,
+              "R": 1.35
+            },
+            "r": 0.3,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 39,
+            "id": "P5",
+            "toX": {
+              "on": "b",
+              "L": 3.5,
+              "R": 0.5
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "number": 25,
+      "id": "convergence",
+      "name": "Convergence",
+      "chapter": 5,
+      "landmark": "Two illuminated power spines joining at a mountain portal",
+      "lesson": "Ride the entry inward. The first recording walks outward across two strips. Pick whether the greater turn comes before or after the third Pilot opening.",
+      "ticks": 648,
+      "focus": "A2",
+      "delayTicks": 31,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.4,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 176,
+            "x": {
+              "on": "a",
+              "L": 3,
+              "R": 1
+            },
+            "r": 0.36,
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 347,
+            "x": {
+              "on": "a",
+              "L": 1.5,
+              "R": 2.5
+            },
+            "r": 0.325,
+            "span": 18,
+            "id": "A3"
+          },
+          {
+            "kind": "sync",
+            "tick": 467,
+            "x": {
+              "on": "a",
+              "L": 0.5,
+              "R": 3.5
+            },
+            "r": 0.325,
+            "span": 26,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 1.38,
+              "R": 2.62
+            },
+            "r": 0.335,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 248,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.315,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 347,
+            "x": {
+              "on": "c",
+              "L": 1.42,
+              "R": 2.58
+            },
+            "r": 0.305,
+            "span": 18,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "sync",
+            "tick": 467,
+            "x": {
+              "on": "c",
+              "L": 3.5,
+              "R": 0.5
+            },
+            "r": 0.315,
+            "span": 26,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 2.88,
+              "R": 1.12
+            },
+            "r": 0.3,
+            "requires": [
+              "O1"
+            ],
+            "span": 35,
+            "id": "P1",
+            "toX": {
+              "on": "a",
+              "L": 2.15,
+              "R": 1.85
+            }
+          },
+          {
+            "kind": "gate",
+            "tick": 311,
+            "x": {
+              "on": "b",
+              "L": 0.4,
+              "R": 3.6
+            },
+            "r": 0.295,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 429,
+            "x": {
+              "on": "c",
+              "L": 2.68,
+              "R": 1.32
+            },
+            "r": 0.285,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 552,
+            "x": {
+              "on": "b",
+              "L": 3.55,
+              "R": 0.45
+            },
+            "r": 0.31,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 45,
+            "id": "P4",
+            "toX": {
+              "on": "b",
+              "L": 2.45,
+              "R": 1.55
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "number": 26,
+      "id": "icebreaker",
+      "name": "Icebreaker",
+      "chapter": 6,
+      "landmark": "An ice-cutting shield on an exposed ridge",
+      "lesson": "Line up straight from a moving entry into the branch feeding the sync fork. The paired pulse sends the Pilot outward along the shield.",
+      "ticks": 629,
+      "focus": "A2",
+      "delayTicks": 30,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.385,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 182,
+            "x": {
+              "on": "a",
+              "L": 3.22,
+              "R": 0.78
+            },
+            "r": 0.36,
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 371,
+            "x": {
+              "on": "a",
+              "L": 1.05,
+              "R": 2.95
+            },
+            "r": 0.315,
+            "span": 22,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 480,
+            "x": {
+              "on": "a",
+              "L": 3.33,
+              "R": 0.67
+            },
+            "r": 0.33,
+            "id": "A4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 136,
+            "x": {
+              "on": "a",
+              "L": 3.36,
+              "R": 0.64
+            },
+            "r": 0.31,
+            "requires": [
+              "A1"
+            ],
+            "span": 41,
+            "toX": {
+              "on": "a",
+              "L": 2.41,
+              "R": 1.59
+            },
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 270,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.31,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 371,
+            "x": {
+              "on": "c",
+              "L": 1.44,
+              "R": 2.56
+            },
+            "r": 0.3,
+            "span": 22,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 483,
+            "x": {
+              "on": "c",
+              "L": 3.43,
+              "R": 0.57
+            },
+            "r": 0.33,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O4"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 216,
+            "x": {
+              "on": "a",
+              "L": 1.2,
+              "R": 2.8
+            },
+            "r": 0.3,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 325,
+            "x": {
+              "on": "b",
+              "L": 0.35,
+              "R": 3.65
+            },
+            "r": 0.28,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 431,
+            "x": {
+              "on": "c",
+              "L": 2.53,
+              "R": 1.47
+            },
+            "r": 0.28,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 42,
+            "toX": {
+              "on": "c",
+              "L": 3.41,
+              "R": 0.59
+            },
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 572,
+            "x": {
+              "on": "b",
+              "L": 1.37,
+              "R": 2.63
+            },
+            "r": 0.3,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 27,
+      "id": "reverse-current",
+      "name": "Reverse Current",
+      "chapter": 6,
+      "landmark": "A pair of reversible pump chambers",
+      "lesson": "Start with a short inside-to-outside turn on I. Ride the return current inward on II, then reverse it on III before the two stationary exits.",
+      "ticks": 691,
+      "focus": "A2",
+      "delayTicks": 29,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1.45,
+              "R": 2.55
+            },
+            "r": 0.315,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 145,
+            "x": {
+              "on": "a",
+              "L": 0.43,
+              "R": 3.57
+            },
+            "r": 0.36,
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 340,
+            "x": {
+              "on": "a",
+              "L": 3.34,
+              "R": 0.66
+            },
+            "r": 0.315,
+            "span": 22,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 467,
+            "x": {
+              "on": "a",
+              "L": 1.26,
+              "R": 2.74
+            },
+            "r": 0.325,
+            "id": "A4"
+          },
+          {
+            "kind": "contact",
+            "tick": 557,
+            "x": {
+              "on": "a",
+              "L": 3.21,
+              "R": 0.79
+            },
+            "r": 0.3,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.33,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 238,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.32,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 340,
+            "x": {
+              "on": "c",
+              "L": 1.45,
+              "R": 2.55
+            },
+            "r": 0.29,
+            "span": 22,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 456,
+            "x": {
+              "on": "c",
+              "L": 3.57,
+              "R": 0.43
+            },
+            "r": 0.3,
+            "requires": [
+              "A2"
+            ],
+            "span": 48,
+            "toX": {
+              "on": "c",
+              "L": 2.56,
+              "R": 1.44
+            },
+            "id": "O4"
+          },
+          {
+            "kind": "contact",
+            "tick": 565,
+            "x": {
+              "on": "c",
+              "L": 1.36,
+              "R": 2.64
+            },
+            "r": 0.33,
+            "id": "O5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.31,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 309,
+            "x": {
+              "on": "b",
+              "L": 0.38,
+              "R": 3.62
+            },
+            "r": 0.29,
+            "requires": [
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 420,
+            "x": {
+              "on": "c",
+              "L": 2.53,
+              "R": 1.47
+            },
+            "r": 0.31,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 42,
+            "toX": {
+              "on": "c",
+              "L": 3.35,
+              "R": 0.65
+            },
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 550,
+            "x": {
+              "on": "a",
+              "L": 2.63,
+              "R": 1.37
+            },
+            "r": 0.29,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 6,
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 647,
+            "x": {
+              "on": "a",
+              "L": 0.79,
+              "R": 3.21
+            },
+            "r": 0.29,
+            "requires": [
+              "A5",
+              "O5"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 28,
+      "id": "over-under",
+      "name": "Over Under",
+      "chapter": 6,
+      "landmark": "A figure-eight station crossing above a valley road",
+      "lesson": "Take two high forks on I and a lower fork on II. Follow a diagonal slide and a second slide that crosses the middle after the final paired pulse.",
+      "ticks": 699,
+      "focus": "O2",
+      "delayTicks": 28,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 84,
+            "x": {
+              "on": "a",
+              "L": 1.35,
+              "R": 2.65
+            },
+            "r": 0.34,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 190,
+            "x": {
+              "on": "b",
+              "L": 0.44,
+              "R": 3.56
+            },
+            "r": 0.31,
+            "fork": "b",
+            "id": "A2"
+          },
+          {
+            "kind": "contact",
+            "tick": 278,
+            "x": {
+              "on": "b",
+              "L": 2.32,
+              "R": 1.68
+            },
+            "r": 0.32,
+            "id": "A3"
+          },
+          {
+            "kind": "sync",
+            "tick": 419,
+            "x": {
+              "on": "b",
+              "L": 0.63,
+              "R": 3.37
+            },
+            "r": 0.3,
+            "span": 17,
+            "id": "A4"
+          },
+          {
+            "kind": "sync",
+            "tick": 541,
+            "x": {
+              "on": "b",
+              "L": 2.72,
+              "R": 1.28
+            },
+            "r": 0.29,
+            "span": 23,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 138,
+            "x": {
+              "on": "a",
+              "L": 2.82,
+              "R": 1.18
+            },
+            "r": 0.33,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "gate",
+            "tick": 216,
+            "x": {
+              "on": "a",
+              "L": 1.03,
+              "R": 2.97
+            },
+            "r": 0.33,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O2"
+          },
+          {
+            "kind": "contact",
+            "tick": 315,
+            "x": {
+              "on": "c",
+              "L": 0.34,
+              "R": 3.66
+            },
+            "r": 0.29,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "sync",
+            "tick": 419,
+            "x": {
+              "on": "c",
+              "L": 2.46,
+              "R": 1.54
+            },
+            "r": 0.31,
+            "span": 17,
+            "id": "O4"
+          },
+          {
+            "kind": "sync",
+            "tick": 541,
+            "x": {
+              "on": "c",
+              "L": 0.54,
+              "R": 3.46
+            },
+            "r": 0.3,
+            "span": 23,
+            "id": "O5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 191,
+            "x": {
+              "on": "a",
+              "L": 3.47,
+              "R": 0.53
+            },
+            "r": 0.31,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 283,
+            "x": {
+              "on": "b",
+              "L": 2.51,
+              "R": 1.49
+            },
+            "r": 0.28,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 376,
+            "x": {
+              "on": "c",
+              "L": 0.37,
+              "R": 3.63
+            },
+            "r": 0.28,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 486,
+            "x": {
+              "on": "c",
+              "L": 2.55,
+              "R": 1.45
+            },
+            "r": 0.31,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 42,
+            "toX": {
+              "on": "c",
+              "L": 3.54,
+              "R": 0.46
+            },
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 623,
+            "x": {
+              "on": "b",
+              "L": 2.74,
+              "R": 1.26
+            },
+            "r": 0.3,
+            "requires": [
+              "A5",
+              "O5"
+            ],
+            "span": 44,
+            "id": "P5",
+            "toX": {
+              "on": "b",
+              "L": 1.68,
+              "R": 2.32
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "number": 29,
+      "id": "last-cable",
+      "name": "Last Cable",
+      "chapter": 6,
+      "landmark": "Exposed cable spans near the summit beacon",
+      "lesson": "Set the pilot entry on the first flight. Stay on each cable until it docks, then leave the last moving opening through a fixed two-key exit.",
+      "ticks": 704,
+      "focus": "A2",
+      "delayTicks": 27,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 90,
+            "x": {
+              "on": "a",
+              "L": 1,
+              "R": 3
+            },
+            "r": 0.37,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 182,
+            "x": {
+              "on": "a",
+              "L": 3.31,
+              "R": 0.69
+            },
+            "r": 0.34,
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 335,
+            "x": {
+              "on": "a",
+              "L": 1.26,
+              "R": 2.74
+            },
+            "r": 0.3,
+            "span": 18,
+            "id": "A3"
+          },
+          {
+            "kind": "contact",
+            "tick": 432,
+            "x": {
+              "on": "a",
+              "L": 3.32,
+              "R": 0.68
+            },
+            "r": 0.31,
+            "id": "A4"
+          },
+          {
+            "kind": "sync",
+            "tick": 558,
+            "x": {
+              "on": "a",
+              "L": 1.32,
+              "R": 2.68
+            },
+            "r": 0.29,
+            "span": 20,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 150,
+            "x": {
+              "on": "a",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.32,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 235,
+            "x": {
+              "on": "b",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.31,
+            "fork": "b",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 335,
+            "x": {
+              "on": "c",
+              "L": 1.42,
+              "R": 2.58
+            },
+            "r": 0.3,
+            "span": 18,
+            "fork": "c",
+            "id": "O3"
+          },
+          {
+            "kind": "gate",
+            "tick": 450,
+            "x": {
+              "on": "c",
+              "L": 3.59,
+              "R": 0.41
+            },
+            "r": 0.3,
+            "requires": [
+              "A2"
+            ],
+            "span": 43,
+            "toX": {
+              "on": "c",
+              "L": 2.69,
+              "R": 1.31
+            },
+            "id": "O4"
+          },
+          {
+            "kind": "sync",
+            "tick": 558,
+            "x": {
+              "on": "c",
+              "L": 1.31,
+              "R": 2.69
+            },
+            "r": 0.29,
+            "span": 20,
+            "id": "O5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 200,
+            "x": {
+              "on": "a",
+              "L": 1.12,
+              "R": 2.88
+            },
+            "r": 0.31,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 308,
+            "x": {
+              "on": "b",
+              "L": 0.3,
+              "R": 3.7
+            },
+            "r": 0.28,
+            "requires": [
+              "O2"
+            ],
+            "span": 41,
+            "toX": {
+              "on": "b",
+              "L": 0.98,
+              "R": 3.02
+            },
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 421,
+            "x": {
+              "on": "c",
+              "L": 2.39,
+              "R": 1.61
+            },
+            "r": 0.29,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 6,
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 536,
+            "x": {
+              "on": "c",
+              "L": 0.49,
+              "R": 3.51
+            },
+            "r": 0.28,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 43,
+            "toX": {
+              "on": "c",
+              "L": 1.45,
+              "R": 2.55
+            },
+            "id": "P4"
+          },
+          {
+            "kind": "gate",
+            "tick": 666,
+            "x": {
+              "on": "a",
+              "L": 0.76,
+              "R": 3.24
+            },
+            "r": 0.28,
+            "requires": [
+              "A5",
+              "O5"
+            ],
+            "span": 6,
+            "id": "P5"
+          }
+        ]
+      ]
+    },
+    {
+      "number": 30,
+      "id": "summit",
+      "name": "Summit",
+      "chapter": 6,
+      "landmark": "The last tunnel opens onto a sunlit summit runway",
+      "lesson": "Choose two forks on each earlier flight. Ride three moving openings in succession, including a center crossing, and emerge above the summit runway.",
+      "ticks": 711,
+      "focus": "A5",
+      "delayTicks": 26,
+      "flights": [
+        [
+          {
+            "kind": "contact",
+            "tick": 83,
+            "x": {
+              "on": "a",
+              "L": 1.34,
+              "R": 2.66
+            },
+            "r": 0.33,
+            "fork": "a",
+            "id": "A1"
+          },
+          {
+            "kind": "contact",
+            "tick": 182,
+            "x": {
+              "on": "b",
+              "L": 0.43,
+              "R": 3.57
+            },
+            "r": 0.3,
+            "fork": "b",
+            "id": "A2"
+          },
+          {
+            "kind": "sync",
+            "tick": 296,
+            "x": {
+              "on": "b",
+              "L": 2.62,
+              "R": 1.38
+            },
+            "r": 0.3,
+            "span": 18,
+            "id": "A3"
+          },
+          {
+            "kind": "sync",
+            "tick": 396,
+            "x": {
+              "on": "b",
+              "L": 0.66,
+              "R": 3.34
+            },
+            "r": 0.29,
+            "span": 22,
+            "id": "A4"
+          },
+          {
+            "kind": "contact",
+            "tick": 497,
+            "x": {
+              "on": "b",
+              "L": 2.92,
+              "R": 1.08
+            },
+            "r": 0.3,
+            "id": "A5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 138,
+            "x": {
+              "on": "a",
+              "L": 2.66,
+              "R": 1.34
+            },
+            "r": 0.31,
+            "requires": [
+              "A1"
+            ],
+            "span": 6,
+            "id": "O1"
+          },
+          {
+            "kind": "contact",
+            "tick": 225,
+            "x": {
+              "on": "c",
+              "L": 0.48,
+              "R": 3.52
+            },
+            "r": 0.29,
+            "fork": "c",
+            "id": "O2"
+          },
+          {
+            "kind": "sync",
+            "tick": 296,
+            "x": {
+              "on": "c",
+              "L": 1.56,
+              "R": 2.44
+            },
+            "r": 0.3,
+            "span": 18,
+            "id": "O3"
+          },
+          {
+            "kind": "sync",
+            "tick": 396,
+            "x": {
+              "on": "d",
+              "L": 0.63,
+              "R": 3.37
+            },
+            "r": 0.29,
+            "span": 22,
+            "fork": "d",
+            "id": "O4"
+          },
+          {
+            "kind": "gate",
+            "tick": 509,
+            "x": {
+              "on": "d",
+              "L": 2.72,
+              "R": 1.28
+            },
+            "r": 0.29,
+            "requires": [
+              "A2"
+            ],
+            "span": 6,
+            "id": "O5"
+          }
+        ],
+        [
+          {
+            "kind": "gate",
+            "tick": 184,
+            "x": {
+              "on": "a",
+              "L": 2.86,
+              "R": 1.14
+            },
+            "r": 0.3,
+            "requires": [
+              "O1"
+            ],
+            "span": 6,
+            "id": "P1"
+          },
+          {
+            "kind": "gate",
+            "tick": 288,
+            "x": {
+              "on": "b",
+              "L": 0.38,
+              "R": 3.62
+            },
+            "r": 0.28,
+            "requires": [
+              "A2",
+              "O2"
+            ],
+            "span": 6,
+            "id": "P2"
+          },
+          {
+            "kind": "gate",
+            "tick": 383,
+            "x": {
+              "on": "c",
+              "L": 1.4,
+              "R": 2.6
+            },
+            "r": 0.3,
+            "requires": [
+              "A3",
+              "O3"
+            ],
+            "span": 42,
+            "toX": {
+              "on": "c",
+              "L": 0.56,
+              "R": 3.44
+            },
+            "id": "P3"
+          },
+          {
+            "kind": "gate",
+            "tick": 505,
+            "x": {
+              "on": "d",
+              "L": 2.52,
+              "R": 1.48
+            },
+            "r": 0.28,
+            "requires": [
+              "A4",
+              "O4"
+            ],
+            "span": 40,
+            "id": "P4",
+            "toX": {
+              "on": "d",
+              "L": 1.68,
+              "R": 2.32
+            }
+          },
+          {
+            "kind": "gate",
+            "tick": 619,
+            "x": {
+              "on": "d",
+              "L": 0.53,
+              "R": 3.47
+            },
+            "r": 0.28,
+            "requires": [
+              "A5",
+              "O5"
+            ],
+            "span": 46,
+            "id": "P5",
+            "toX": {
+              "on": "d",
+              "L": 1.7,
+              "R": 2.3
+            }
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "scope": "Production A, scripted keyboard, intentional miss at gate 4 of pass 1. Silent real-time Playwright capture.",
+  "units": "Seconds since capture session or respective WebM start. Estimates aligned at context close; verify cuts visually.",
+  "final": 3300,
+  "tiers": [
+    "5",
+    "1",
+    "0",
+    "0"
+  ],
+  "files": {
+    "player": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "duration": 62.8,
+      "offset": 0.522
+    },
+    "spectator": {
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "25/1",
+      "duration": 63.12,
+      "offset": 0.202
+    }
+  },
+  "errors": [],
+  "failure": null,
+  "marks": {
+    "navigation": {
+      "total": 1.43,
+      "player": 0.908,
+      "spectator": 1.228
+    },
+    "navReady": {
+      "total": 6.016,
+      "player": 5.494,
+      "spectator": 5.814
+    },
+    "start": {
+      "total": 13.513,
+      "player": 12.991,
+      "spectator": 13.311
+    },
+    "pass1": {
+      "total": 14.008,
+      "player": 13.486,
+      "spectator": 13.806
+    },
+    "solo": {
+      "total": 15.747,
+      "player": 15.225,
+      "spectator": 15.545
+    },
+    "miss": {
+      "total": 21.487,
+      "player": 20.965,
+      "spectator": 21.285
+    },
+    "recovery": {
+      "total": 23.709,
+      "player": 23.187,
+      "spectator": 23.507
+    },
+    "pass2": {
+      "total": 26.339,
+      "player": 25.817,
+      "spectator": 26.137
+    },
+    "pair": {
+      "total": 28.078,
+      "player": 27.556,
+      "spectator": 27.876
+    },
+    "pass3": {
+      "total": 38.734,
+      "player": 38.212,
+      "spectator": 38.532
+    },
+    "trio": {
+      "total": 40.557,
+      "player": 40.035,
+      "spectator": 40.355
+    },
+    "thumbnail": {
+      "total": 40.557,
+      "player": 40.035,
+      "spectator": 40.355
+    },
+    "spectatorTrio": {
+      "total": 40.895,
+      "player": 40.373,
+      "spectator": 40.693
+    },
+    "trioAfterMiss": {
+      "total": 48.764,
+      "player": 48.242,
+      "spectator": 48.562
+    },
+    "result": {
+      "total": 50.8,
+      "player": 50.278,
+      "spectator": 50.598
+    },
+    "saved": {
+      "total": 53.169,
+      "player": 52.647,
+      "spectator": 52.967
+    },
+    "guestOnDisplay": {
+      "total": 53.396,
+      "player": 52.874,
+      "spectator": 53.194
+    },
+    "spectatorReload": {
+      "total": 55.499,
+      "player": 54.977,
+      "spectator": 55.297
+    },
+    "spectatorReloaded": {
+      "total": 55.94,
+      "player": 55.418,
+      "spectator": 55.738
+    },
+    "nextPlayer": {
+      "total": 57.315,
+      "player": 56.793,
+      "spectator": 57.113
+    },
+    "reload": {
+      "total": 59.45,
+      "player": 58.928,
+      "spectator": 59.248
+    },
+    "reloaded": {
+      "total": 60.719,
+      "player": 60.197,
+      "spectator": 60.517
+    },
+    "end": {
+      "total": 63.322,
+      "player": 62.8,
+      "spectator": 63.12
+    }
+  },
+  "hits": [
+    {
+      "pass": 1,
+      "gate": 1,
+      "tick": 106,
+      "score": 100,
+      "cue": "SOLO +100",
+      "total": 15.747,
+      "player": 15.225,
+      "spectator": 15.545
+    },
+    {
+      "pass": 1,
+      "gate": 2,
+      "tick": 239,
+      "score": 200,
+      "cue": "SOLO +100",
+      "total": 17.908,
+      "player": 17.386,
+      "spectator": 17.706
+    },
+    {
+      "pass": 1,
+      "gate": 3,
+      "tick": 299,
+      "score": 300,
+      "cue": "SOLO +100",
+      "total": 18.917,
+      "player": 18.395,
+      "spectator": 18.715
+    },
+    {
+      "pass": 1,
+      "gate": 4,
+      "tick": 453,
+      "score": 300,
+      "cue": "MISS · NEXT GATE",
+      "total": 21.487,
+      "player": 20.965,
+      "spectator": 21.285
+    },
+    {
+      "pass": 1,
+      "gate": 5,
+      "tick": 586,
+      "score": 400,
+      "cue": "SOLO +100",
+      "total": 23.709,
+      "player": 23.187,
+      "spectator": 23.507
+    },
+    {
+      "pass": 1,
+      "gate": 6,
+      "tick": 646,
+      "score": 500,
+      "cue": "SOLO +100",
+      "total": 24.708,
+      "player": 24.186,
+      "spectator": 24.506
+    },
+    {
+      "pass": 2,
+      "gate": 1,
+      "tick": 104,
+      "score": 700,
+      "cue": "PAIR +200",
+      "total": 28.078,
+      "player": 27.556,
+      "spectator": 27.876
+    },
+    {
+      "pass": 2,
+      "gate": 2,
+      "tick": 239,
+      "score": 900,
+      "cue": "PAIR +200",
+      "total": 30.32,
+      "player": 29.798,
+      "spectator": 30.118
+    },
+    {
+      "pass": 2,
+      "gate": 3,
+      "tick": 299,
+      "score": 1100,
+      "cue": "PAIR +200",
+      "total": 31.342,
+      "player": 30.82,
+      "spectator": 31.14
+    },
+    {
+      "pass": 2,
+      "gate": 4,
+      "tick": 443,
+      "score": 1200,
+      "cue": "SOLO +100",
+      "total": 33.718,
+      "player": 33.196,
+      "spectator": 33.516
+    },
+    {
+      "pass": 2,
+      "gate": 5,
+      "tick": 585,
+      "score": 1400,
+      "cue": "PAIR +200",
+      "total": 36.086,
+      "player": 35.564,
+      "spectator": 35.884
+    },
+    {
+      "pass": 2,
+      "gate": 6,
+      "tick": 647,
+      "score": 1600,
+      "cue": "PAIR +200",
+      "total": 37.122,
+      "player": 36.6,
+      "spectator": 36.92
+    },
+    {
+      "pass": 3,
+      "gate": 1,
+      "tick": 109,
+      "score": 1900,
+      "cue": "TRIO +300",
+      "total": 40.557,
+      "player": 40.035,
+      "spectator": 40.355
+    },
+    {
+      "pass": 3,
+      "gate": 2,
+      "tick": 239,
+      "score": 2200,
+      "cue": "TRIO +300",
+      "total": 42.714,
+      "player": 42.192,
+      "spectator": 42.512
+    },
+    {
+      "pass": 3,
+      "gate": 3,
+      "tick": 299,
+      "score": 2500,
+      "cue": "TRIO +300",
+      "total": 43.719,
+      "player": 43.197,
+      "spectator": 43.517
+    },
+    {
+      "pass": 3,
+      "gate": 4,
+      "tick": 444,
+      "score": 2700,
+      "cue": "PAIR +200",
+      "total": 46.139,
+      "player": 45.617,
+      "spectator": 45.937
+    },
+    {
+      "pass": 3,
+      "gate": 5,
+      "tick": 601,
+      "score": 3000,
+      "cue": "TRIO +300",
+      "total": 48.764,
+      "player": 48.242,
+      "spectator": 48.562
+    },
+    {
+      "pass": 3,
+      "gate": 6,
+      "tick": 655,
+      "score": 3300,
+      "cue": "TRIO +300",
+      "total": 49.65,
+      "player": 49.128,
+      "spectator": 49.448
+    }
+  ],
+  "spectatorUpdates": [
+    {
+      "score": 100,
+      "label": "Solo +100",
+      "phase": "Pass 1 / 3",
+      "total": 16.069,
+      "player": 15.547,
+      "spectator": 15.867
+    },
+    {
+      "score": 200,
+      "label": "Solo +100",
+      "phase": "Pass 1 / 3",
+      "total": 18.111,
+      "player": 17.589,
+      "spectator": 17.909
+    },
+    {
+      "score": 300,
+      "label": "Solo +100",
+      "phase": "Pass 1 / 3",
+      "total": 19.035,
+      "player": 18.513,
+      "spectator": 18.833
+    },
+    {
+      "score": 300,
+      "label": "Miss · Next gate",
+      "phase": "Pass 1 / 3",
+      "total": 21.539,
+      "player": 21.017,
+      "spectator": 21.337
+    },
+    {
+      "score": 400,
+      "label": "Solo +100",
+      "phase": "Pass 1 / 3",
+      "total": 23.792,
+      "player": 23.27,
+      "spectator": 23.59
+    },
+    {
+      "score": 500,
+      "label": "Solo +100",
+      "phase": "Pass 1 / 3",
+      "total": 24.835,
+      "player": 24.313,
+      "spectator": 24.633
+    },
+    {
+      "score": 500,
+      "label": "Echo 1 ready",
+      "phase": "Pass 2 / 3",
+      "total": 26.065,
+      "player": 25.543,
+      "spectator": 25.863
+    },
+    {
+      "score": 700,
+      "label": "Pair +200",
+      "phase": "Pass 2 / 3",
+      "total": 28.113,
+      "player": 27.591,
+      "spectator": 27.911
+    },
+    {
+      "score": 900,
+      "label": "Pair +200",
+      "phase": "Pass 2 / 3",
+      "total": 30.358,
+      "player": 29.836,
+      "spectator": 30.156
+    },
+    {
+      "score": 1100,
+      "label": "Pair +200",
+      "phase": "Pass 2 / 3",
+      "total": 31.441,
+      "player": 30.919,
+      "spectator": 31.239
+    },
+    {
+      "score": 1200,
+      "label": "Solo +100",
+      "phase": "Pass 2 / 3",
+      "total": 33.882,
+      "player": 33.36,
+      "spectator": 33.68
+    },
+    {
+      "score": 1400,
+      "label": "Pair +200",
+      "phase": "Pass 2 / 3",
+      "total": 36.203,
+      "player": 35.681,
+      "spectator": 36.001
+    },
+    {
+      "score": 1600,
+      "label": "Pair +200",
+      "phase": "Pass 2 / 3",
+      "total": 37.19,
+      "player": 36.668,
+      "spectator": 36.988
+    },
+    {
+      "score": 1600,
+      "label": "Echo 2 ready",
+      "phase": "Pass 3 / 3",
+      "total": 38.442,
+      "player": 37.92,
+      "spectator": 38.24
+    },
+    {
+      "score": 1900,
+      "label": "Trio +300",
+      "phase": "Pass 3 / 3",
+      "total": 40.895,
+      "player": 40.373,
+      "spectator": 40.693
+    },
+    {
+      "score": 2200,
+      "label": "Trio +300",
+      "phase": "Pass 3 / 3",
+      "total": 42.861,
+      "player": 42.339,
+      "spectator": 42.659
+    },
+    {
+      "score": 2500,
+      "label": "Trio +300",
+      "phase": "Pass 3 / 3",
+      "total": 43.888,
+      "player": 43.366,
+      "spectator": 43.686
+    },
+    {
+      "score": 2700,
+      "label": "Pair +200",
+      "phase": "Pass 3 / 3",
+      "total": 46.34,
+      "player": 45.818,
+      "spectator": 46.138
+    },
+    {
+      "score": 3000,
+      "label": "Trio +300",
+      "phase": "Pass 3 / 3",
+      "total": 48.699,
+      "player": 48.177,
+      "spectator": 48.497
+    },
+    {
+      "score": 3300,
+      "label": "Trio +300",
+      "phase": "Pass 3 / 3",
+      "total": 49.69,
+      "player": 49.168,
+      "spectator": 49.488
+    }
+  ]
+}

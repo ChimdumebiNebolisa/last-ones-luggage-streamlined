@@ -1,0 +1,77 @@
+{
+  "mode": "soak",
+  "variant": "A",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "browser": "161.0.8219.4",
+  "origin": "http://127.0.0.1:4177",
+  "errors": [],
+  "transitions": [],
+  "hits": [],
+  "externalRequests": [],
+  "readyMs": 429,
+  "handoffs": [
+    {
+      "score": 500,
+      "rank": "Local rank #1",
+      "listeners": 46,
+      "nodes": 238
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #2",
+      "listeners": 46,
+      "nodes": 239
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #3",
+      "listeners": 46,
+      "nodes": 240
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #4",
+      "listeners": 46,
+      "nodes": 241
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #5",
+      "listeners": 46,
+      "nodes": 242
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #6",
+      "listeners": 46,
+      "nodes": 243
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #7",
+      "listeners": 46,
+      "nodes": 244
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #8",
+      "listeners": 46,
+      "nodes": 245
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #9",
+      "listeners": 46,
+      "nodes": 246
+    },
+    {
+      "score": 500,
+      "rank": "Local rank #10",
+      "listeners": 46,
+      "nodes": 247
+    }
+  ]
+}

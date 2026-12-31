@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09182e">
+  <meta name="application-name" content="Last One’s Luggage!">
+  <meta name="description" content="Race four buggies across Mount Mayday International. Last through the gate gets packed. First onto the plane wins.">
+  <meta property="og:title" content="Last One’s Luggage!">
+  <meta property="og:description" content="Last through the gate? You’re luggage. First onto the plane wins.">
+  <meta property="og:image:alt" content="Last One’s Luggage! Airport buggies on the starting grid.">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/luggage.svg">
+  <link rel="apple-touch-icon" href="/luggage.png">
+  <script>
+    addEventListener('error',event=>{
+      if(!(event.target instanceof HTMLScriptElement))return
+      const fail=()=>dispatchEvent(new Event('flight-error'))
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fail,{once:true})
+      else fail()
+    },true)
+  </script>
+  <title>Last One’s Luggage!</title>
+</head>
+<body>
+<main data-state="loading">
+  <div id="art" aria-hidden="true"></div>
+  <div id="loading">
+    <div class="wordmark">Last One’s <em>Luggage!</em></div>
+    <svg viewBox="0 0 240 104" width="240" aria-hidden="true">
+      <path fill="#285177" d="M60 84h120l12 14H48z"/>
+      <path stroke="#fff8e6" stroke-width="4" d="M59 82h122"/>
+      <g id="loadBag">
+        <path d="M107 26V15h26v11" fill="none" stroke="#fff8e6" stroke-width="5"/>
+        <rect x="82" y="23" width="76" height="50" rx="8" fill="#ffce41"/>
+        <path stroke="#ab481b" stroke-width="7" d="M96 23v50m48 0V23"/>
+        <path fill="#fff8e6" d="M115 37l17-6 4 12-17 6z"/>
+        <circle cx="98" cy="76" r="4" fill="#87a7c2"/><circle cx="142" cy="76" r="4" fill="#87a7c2"/>
+      </g>
+      <circle cx="120" cy="88" r="15" fill="#fff8e6"/>
+      <path id="loadNeedle" stroke="#d23519" stroke-width="3" d="M120 91V77"/>
+    </svg>
+    <p role="status" id="loadStatus">Preparing Flight 009…</p>
+    <button id="retryLoad" class="primary" hidden>Retry</button>
+  </div>
+  <script>
+    addEventListener('flight-error',()=>{
+      if(document.querySelector('main').dataset.state!=='loading')return
+      document.getElementById('loadStatus').textContent='Flight 009 couldn’t load. Check your connection and retry.'
+      const retry=document.getElementById('retryLoad')
+      retry.hidden=false
+      retry.onclick=()=>location.reload()
+      retry.focus()
+    })
+  </script>
+  <section id="home">
+    <header><nav aria-label="Game navigation"><button id="rankings">Leaderboard</button><button id="settings">Settings</button></nav></header>
+    <div class="hero">
+      <small class="flight">Flight 009</small>
+      <h1>Last One’s<br><em>Luggage!</em></h1>
+      <p>Last through the gate? You’re luggage.<br>First onto the plane wins.</p>
+      <button class="primary" id="start">Play <b aria-hidden="true">»</b></button>
+      <div class="boothHelp" id="quickControls">← / → steer · Space item · Shift special · C rear</div>
+    </div>
+    <footer><button id="tuned" aria-label="Radio"><span id="emblem"></span><span><strong id="stationName"></strong><span id="song"></span></span></button>
+    <a class="monitorLink" target="_blank" href="?display" rel="noopener">Booth Display ↗</a></footer>
+    <span id="fallback"></span>
+  </section>
+  <section id="desk" class="sheet"></section>
+  <section id="play">
+    <div hidden id="lights" role="status"></div><div id="danger"></div>
+    <div id="steer" aria-hidden="true"><div id="left"></div><div id="right"></div></div>
+    <div id="hud"><strong id="place"></strong><div id="notice" role="status"></div><button id="mirror">Rear: C</button><button id="pause" aria-label="Pause">Ⅱ</button></div>
+    <div id="telemetry"><b id="gap"></b><span id="status"></span></div>
+    <div id="cue" role="img" aria-live="polite"></div><div id="you">YOU ▼</div><div id="pack" hidden></div>
+    <div class="slots"><button id="item" aria-label="Use collectible"></button><button id="special" aria-label="Use special"></button></div>
+  </section>
+  <section id="paused" class="sheet">
+    <small id="why"></small><h2>Paused</h2><p>Resume unranked or restart to set a time.</p>
+    <button class="primary" id="resume">Resume</button><button id="retry">Restart</button>
+    <button id="lighter" hidden>Use Low graphics</button><button id="pauseRadio">Radio</button><button id="back">Main Menu</button>
+  </section>
+  <div id="confetti" aria-hidden="true"></div>
+  <div hidden id="ceremony"><button id="skipScene">Skip</button><button id="quickRetry">Race Again</button><button id="handoff">Main Menu</button></div>
+  <section id="result" class="sheet">
+    <div class="stub"><small id="tag"></small><b id="flightNumber" aria-label="Flight 009">009</b></div>
+    <div id="resultBody" tabindex="0" role="region" aria-label="Race result details">
+      <div class="resultLead"><h2 id="finish"></h2><p id="cause"></p><p id="loadout"></p></div>
+      <h3 class="resultSectionTitle">Race standings</h3><ol id="podium"></ol>
+      <div id="resultMetrics" class="resultMetrics" role="group" aria-label="Race statistics"></div>
+      <p id="saved" role="status"></p>
+      <form id="record" hidden><label for="initials">Initials (optional)</label><input id="initials" placeholder="Guest" maxlength="3" pattern="[a-zA-Z0-9]{0,3}" autocomplete="off"><button>Update initials</button></form>
+    </div>
+    <div class="actions"><button class="primary" id="again">Race Again</button><button id="next">Main Menu</button></div>
+  </section>
+  <dialog id="board" aria-label="Daily leaderboard">
+    <button id="closeBoard">← Back</button>
+    <div id="dailyBoard"></div>
+  </dialog>
+  <dialog id="options">
+    <button id="closeOptions">← Back</button>
+    <div id="preferences">
+      <h2>Settings</h2>
+      <div id="settingsList">
+        <button id="openMix">Audio mix →</button><button id="mute">Sound on</button>
+        <button id="radio">Radio</button><button id="haptics" hidden></button>
+        <label>Graphics <select id="graphics"><option value="auto">Auto</option><option value="high">High</option>
+          <option value="balanced">Balanced</option><option value="low">Low</option><option value="legacy">Legacy</option></select></label>
+        <a target="_blank" rel="noopener" href="/NOTICES.md">Credits ↗</a>
+      </div>
+      <p id="graphicsStatus"></p><p id="hapticStatus"></p>
+      <p>Hold either side of the road to steer. Slide across to switch sides. Lift to straighten. On a keyboard use ← → or A and D. Space uses a suitcase item. Shift uses your special. Hold C to look back. P pauses. Esc goes back. M mutes.</p>
+      <details id="itemHelp"><summary>Item effects</summary><dl id="itemEffects"></dl></details>
+    </div>
+    <div id="mix" hidden><h2>Audio mix</h2><div id="levels"></div><button id="resetMix">Reset to defaults</button></div>
+    <div id="tuner" hidden><button id="radioBack">← Back</button><button id="radioMix">Audio mix</button>
+      <div id="dial"><div id="frequencyInfo" aria-live="polite"><small id="frequency"></small><strong id="channel"></strong>
+        <div id="genre"></div><div id="track"></div><div id="artist"></div></div><div id="needle"></div>
+        <div id="stations" role="group" aria-label="Stations"></div></div><div id="tuneHint"></div>
+    </div>
+  </dialog>
+</main>
+<script type="module" src="/src/race/main.ts"></script>
+</body>
+</html>

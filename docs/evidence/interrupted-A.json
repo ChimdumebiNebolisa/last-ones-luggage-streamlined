@@ -1,0 +1,155 @@
+{
+  "mode": "A",
+  "variant": "A",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "browser": "161.0.8219.4",
+  "origin": "http://127.0.0.1:4176",
+  "errors": [],
+  "transitions": [
+    {
+      "sector": 0,
+      "pass": 0,
+      "startMs": 320,
+      "activeMs": 320
+    },
+    {
+      "sector": 0,
+      "pass": 1,
+      "startMs": 12274,
+      "activeMs": 12691
+    },
+    {
+      "sector": 0,
+      "pass": 2,
+      "startMs": 24690,
+      "activeMs": 25084
+    }
+  ],
+  "hits": [
+    {
+      "ms": 2218,
+      "sector": 0,
+      "pass": 0,
+      "tick": 104,
+      "score": 100,
+      "gain": 100,
+      "cue": "SOLO +100"
+    },
+    {
+      "ms": 4248,
+      "sector": 0,
+      "pass": 0,
+      "tick": 239,
+      "score": 200,
+      "gain": 100,
+      "cue": "SOLO +100"
+    },
+    {
+      "ms": 5231,
+      "sector": 0,
+      "pass": 0,
+      "tick": 298,
+      "score": 300,
+      "gain": 100,
+      "cue": "SOLO +100"
+    },
+    {
+      "ms": 7668,
+      "sector": 0,
+      "pass": 0,
+      "tick": 444,
+      "score": 400,
+      "gain": 100,
+      "cue": "SOLO +100"
+    },
+    {
+      "ms": 10049,
+      "sector": 0,
+      "pass": 0,
+      "tick": 587,
+      "score": 500,
+      "gain": 100,
+      "cue": "SOLO +100"
+    },
+    {
+      "ms": 11026,
+      "sector": 0,
+      "pass": 0,
+      "tick": 646,
+      "score": 600,
+      "gain": 100,
+      "cue": "SOLO +100"
+    },
+    {
+      "ms": 14415,
+      "sector": 0,
+      "pass": 1,
+      "tick": 105,
+      "score": 800,
+      "gain": 200,
+      "cue": "PAIR +200"
+    },
+    {
+      "ms": 16658,
+      "sector": 0,
+      "pass": 1,
+      "tick": 240,
+      "score": 1000,
+      "gain": 200,
+      "cue": "PAIR +200"
+    },
+    {
+      "ms": 17634,
+      "sector": 0,
+      "pass": 1,
+      "tick": 298,
+      "score": 1200,
+      "gain": 200,
+      "cue": "PAIR +200"
+    },
+    {
+      "ms": 20078,
+      "sector": 0,
+      "pass": 1,
+      "tick": 445,
+      "score": 1400,
+      "gain": 200,
+      "cue": "PAIR +200"
+    },
+    {
+      "ms": 22443,
+      "sector": 0,
+      "pass": 1,
+      "tick": 587,
+      "score": 1600,
+      "gain": 200,
+      "cue": "PAIR +200"
+    },
+    {
+      "ms": 23434,
+      "sector": 0,
+      "pass": 1,
+      "tick": 646,
+      "score": 1800,
+      "gain": 200,
+      "cue": "PAIR +200"
+    },
+    {
+      "ms": 26832,
+      "sector": 0,
+      "pass": 2,
+      "tick": 106,
+      "score": 2100,
+      "gain": 300,
+      "cue": "TRIO +300"
+    }
+  ],
+  "externalRequests": [],
+  "readyMs": 1003,
+  "firstKeyMs": 320,
+  "firstMotionMs": 379,
+  "error": "Unexpected state at 30878 ms: interrupted\n+ actual - expected\n\n+ 'interrupted'\n- 'play'\n"
+}

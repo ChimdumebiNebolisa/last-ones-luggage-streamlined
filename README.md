@@ -1,0 +1,60 @@
+# Last One’s Luggage! — Streamlined
+
+The player-facing title is **Last One’s Luggage!**. Choose Play, pick a driver, buggy and track, then race three local rivals. Each of the first two gates packs the last racer through. First onto the plane wins. Race Again keeps the setup. Main Menu resets the setup, race and initials for the next player.
+
+The starting point was original commit c02006be4d92cd0979e54e4ac202f70183f922cf and tree 58822a7b2d1764a934cdb8b8db8998d1e1795e4e. The game uses the existing 3D scene, handling, AI, timing and six tracks. The standalone build has one static entry with local records. The original repository, production deployment and Firebase are managed separately. [Pinned source](https://github.com/ChimdumebiNebolisa/last-ones-luggage/tree/c02006be4d92cd0979e54e4ac202f70183f922cf)
+
+## Build and verify
+
+Use Node 24 and npm. Run these commands from the repository root.
+
+~~~powershell
+npm ci
+npm test -- --maxWorkers=2
+npm run build
+python -m http.server 4173 --bind 127.0.0.1 --directory dist
+~~~
+
+The build type-checks the project and writes the complete static game to dist. With the HTTP server running and Playwright Chromium installed, run the browser check in a second terminal.
+
+~~~powershell
+node scripts/booth-race.mjs
+~~~
+
+The browser check drives the real game with deterministic keyboard and touch inputs, blocks off-origin requests and writes evidence under output/booth. The smoke script defaults to the Canvas fallback for portability. To verify the 3D renderer, run the same check with its graphics argument set to balanced. For a comparison against a separately served pinned snapshot, pass its URL after the game URL and graphics preset.
+
+~~~powershell
+node scripts/booth-race.mjs http://127.0.0.1:4173/ balanced
+~~~
+
+The shipped Auto graphics setting starts in Balanced 3D on supported hardware. The original Canvas fallback remains available when WebGL 2 is unavailable.
+
+## Booth setup
+
+1. Build while online. Keep the entire dist directory together on the booth computer.
+2. Run the Python HTTP server above from the project directory. Open <http://127.0.0.1:4173/> in the playing window.
+3. Open **Booth Display** from the main menu, or open <http://127.0.0.1:4173/?display> in a separate window in the same browser profile. Move it to the other monitor, select the track to show, and focus the playing window before starting. Leave it focused during the race.
+
+Both localhost windows work with Wi-Fi disconnected. Use the same hostname and port each time. The hosted site and localhost keep independent scores. The monitor reads this browser profile’s local scores, so another device or profile has its own board.
+
+## Controls
+
+| Device | Steer | Item | Special | Rear view | Pause |
+| --- | --- | --- | --- | --- | --- |
+| Keyboard | Left / Right or A / D | Space | Shift | Hold C | P |
+| Touch | Hold either side of the road | Item | Special | Hold Rear | Pause button |
+| Controller | Left stick or D-pad | South | West | Hold right bumper | Start |
+
+Esc goes back and M toggles mute. The race accelerates automatically. The HUD shows which item is held and when the special is ready.
+
+## Daily winning times
+
+Only a valid first-place result qualifies. A focus loss, pause, graphics interruption or live frame gap above 250 ms makes the current attempt unranked. Restart for a fresh attempt. All six tracks use the existing competitive Open Race seed 9. The selected driver and buggy affect race time.
+
+The game saves a qualifying win immediately as GUEST. A winner in the top 20 can add up to three letters or digits on the result screen. The leaderboard ranks each track separately for the booth device’s local calendar day. It uses exact crossing time, then completion timestamp and run ID for ties. Displayed times have three decimals. IndexedDB keeps the board across reloads and main-menu resets. A localStorage mirror provides the last committed copy. If IndexedDB is unavailable, new scores are held in the playing tab for that session and the display shows when shared storage is unavailable. Clearing the browser’s site data removes saved times.
+
+## Release and attribution
+
+The repository is private and uses main. The independent Vercel project is named **last-ones-luggage-streamlined**. Its static build uses Node 24, Vite and dist. [Private GitHub repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined)
+
+Keep [third-party notices](public/NOTICES.md) and the accompanying licenses with the game. The radio’s 21 CC0 recordings are included locally. The original project had no root open-source license. Publishing the source requires owner approval and an appropriate license. Historic evidence from the original game is retained for reference. It does not establish JetBrains usage for this project or contest eligibility. [Event brief](https://cloud9.devpost.com/details/submission-specifics) · [Official rules](https://cloud9.devpost.com/rules)

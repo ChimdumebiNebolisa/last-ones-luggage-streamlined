@@ -1,0 +1,573 @@
+{
+  "seeds": "1..32 plus 32 per sector since the first. LCG, eight warm-up draws.",
+  "units": "Tier totals in order of miss, solo, pair only, trio. First times include breaks and exclude runs that never reached the tier. p10 uses floor(0.1 * (n - 1)) in sorted zero-based order.",
+  "completion": "After one or two noisy passes in each sector, run the full-sector movement-cost search on remaining pads. These witnessed continuations are estimates, not optimality proofs.",
+  "A": {
+    "ceiling": 3600,
+    "totalTicks": 2208,
+    "static": {
+      "n": 60,
+      "score": {
+        "min": 1200,
+        "p10": 1200,
+        "median": 1650,
+        "max": 2100
+      },
+      "trioCount": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "max": 2
+      },
+      "tierTotals": [
+        0,
+        108,
+        216,
+        36
+      ],
+      "gates": 360,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 16.867,
+          "max": 29.767
+        }
+      },
+      "firstTrio": {
+        "never": 36,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 29.267,
+          "max": 32.183
+        }
+      }
+    },
+    "noisy": {
+      "n": 32,
+      "score": {
+        "min": 1400,
+        "p10": 1900,
+        "median": 2350,
+        "max": 3000
+      },
+      "trioCount": {
+        "min": 1,
+        "p10": 1,
+        "median": 2.5,
+        "max": 4
+      },
+      "tierTotals": [
+        2,
+        32,
+        71,
+        87
+      ],
+      "gates": 192,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 14.133,
+          "max": 17.4
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 26.533,
+          "max": 34.55
+        }
+      }
+    },
+    "greedy": {
+      "n": 1,
+      "score": {
+        "min": 3000,
+        "p10": 3000,
+        "median": 3000,
+        "max": 3000
+      },
+      "trioCount": {
+        "min": 4,
+        "p10": 4,
+        "median": 4,
+        "max": 4
+      },
+      "tierTotals": [
+        0,
+        0,
+        2,
+        4
+      ],
+      "gates": 6,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 14.133,
+          "max": 14.133
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 26.533,
+          "max": 26.533
+        }
+      }
+    },
+    "anticipate": {
+      "n": 1,
+      "score": {
+        "min": 3600,
+        "p10": 3600,
+        "median": 3600,
+        "max": 3600
+      },
+      "trioCount": {
+        "min": 6,
+        "p10": 6,
+        "median": 6,
+        "max": 6
+      },
+      "tierTotals": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "gates": 6,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 14.133,
+          "max": 14.133
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 26.533,
+          "max": 26.533
+        }
+      }
+    },
+    "privileged": {
+      "n": 1,
+      "score": {
+        "min": 3600,
+        "p10": 3600,
+        "median": 3600,
+        "max": 3600
+      },
+      "trioCount": {
+        "min": 6,
+        "p10": 6,
+        "median": 6,
+        "max": 6
+      },
+      "tierTotals": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "gates": 6,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 14.133,
+          "max": 14.133
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 26.533,
+          "max": 26.533
+        }
+      }
+    },
+    "afterFirst": {
+      "n": 32,
+      "score": {
+        "min": 2400,
+        "p10": 2700,
+        "median": 3000,
+        "max": 3300
+      },
+      "trioCount": {
+        "min": 2,
+        "p10": 3,
+        "median": 4,
+        "max": 5
+      },
+      "tierTotals": [
+        0,
+        0,
+        74,
+        118
+      ],
+      "gates": 192,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 14.133,
+          "max": 17.367
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 26.533,
+          "max": 29.767
+        }
+      }
+    },
+    "afterSecond": {
+      "n": 32,
+      "score": {
+        "min": 1900,
+        "p10": 2200,
+        "median": 2650,
+        "max": 3000
+      },
+      "trioCount": {
+        "min": 1,
+        "p10": 2,
+        "median": 3,
+        "max": 4
+      },
+      "tierTotals": [
+        0,
+        22,
+        72,
+        98
+      ],
+      "gates": 192,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 14.133,
+          "p10": 14.133,
+          "median": 14.133,
+          "max": 17.4
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 26.533,
+          "p10": 26.533,
+          "median": 26.533,
+          "max": 29.8
+        }
+      }
+    }
+  },
+  "B": {
+    "ceiling": 5400,
+    "totalTicks": 3432,
+    "static": {
+      "n": 60,
+      "score": {
+        "min": 1700,
+        "p10": 1700,
+        "median": 2400,
+        "max": 3000
+      },
+      "trioCount": {
+        "min": 0,
+        "p10": 0,
+        "median": 1,
+        "max": 2
+      },
+      "tierTotals": [
+        0,
+        162,
+        324,
+        54
+      ],
+      "gates": 540,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 10.867,
+          "max": 17.767
+        }
+      },
+      "firstTrio": {
+        "never": 18,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 33.8,
+          "max": 54.633
+        }
+      }
+    },
+    "noisy": {
+      "n": 32,
+      "score": {
+        "min": 2800,
+        "p10": 3100,
+        "median": 3750,
+        "max": 4600
+      },
+      "trioCount": {
+        "min": 2,
+        "p10": 3,
+        "median": 4,
+        "max": 7
+      },
+      "tierTotals": [
+        2,
+        34,
+        113,
+        139
+      ],
+      "gates": 288,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 8.133,
+          "max": 16.767
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 15.65,
+          "max": 35.917
+        }
+      }
+    },
+    "greedy": {
+      "n": 1,
+      "score": {
+        "min": 4500,
+        "p10": 4500,
+        "median": 4500,
+        "max": 4500
+      },
+      "trioCount": {
+        "min": 6,
+        "p10": 6,
+        "median": 6,
+        "max": 6
+      },
+      "tierTotals": [
+        0,
+        0,
+        3,
+        6
+      ],
+      "gates": 9,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 8.133,
+          "max": 8.133
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 14.533,
+          "max": 14.533
+        }
+      }
+    },
+    "anticipate": {
+      "n": 1,
+      "score": {
+        "min": 5400,
+        "p10": 5400,
+        "median": 5400,
+        "max": 5400
+      },
+      "trioCount": {
+        "min": 9,
+        "p10": 9,
+        "median": 9,
+        "max": 9
+      },
+      "tierTotals": [
+        0,
+        0,
+        0,
+        9
+      ],
+      "gates": 9,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 8.133,
+          "max": 8.133
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 14.533,
+          "max": 14.533
+        }
+      }
+    },
+    "privileged": {
+      "n": 1,
+      "score": {
+        "min": 5400,
+        "p10": 5400,
+        "median": 5400,
+        "max": 5400
+      },
+      "trioCount": {
+        "min": 9,
+        "p10": 9,
+        "median": 9,
+        "max": 9
+      },
+      "tierTotals": [
+        0,
+        0,
+        0,
+        9
+      ],
+      "gates": 9,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 8.133,
+          "max": 8.133
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 14.533,
+          "max": 14.533
+        }
+      }
+    },
+    "afterFirst": {
+      "n": 32,
+      "score": {
+        "min": 4200,
+        "p10": 4500,
+        "median": 4800,
+        "max": 5400
+      },
+      "trioCount": {
+        "min": 5,
+        "p10": 6,
+        "median": 7,
+        "max": 9
+      },
+      "tierTotals": [
+        0,
+        0,
+        61,
+        227
+      ],
+      "gates": 288,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 8.133,
+          "max": 11.367
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 14.533,
+          "max": 17.767
+        }
+      }
+    },
+    "afterSecond": {
+      "n": 32,
+      "score": {
+        "min": 3400,
+        "p10": 3600,
+        "median": 4200,
+        "max": 5100
+      },
+      "trioCount": {
+        "min": 3,
+        "p10": 4,
+        "median": 5,
+        "max": 8
+      },
+      "tierTotals": [
+        0,
+        14,
+        108,
+        166
+      ],
+      "gates": 288,
+      "firstPair": {
+        "never": 0,
+        "seconds": {
+          "min": 8.133,
+          "p10": 8.133,
+          "median": 8.133,
+          "max": 16.767
+        }
+      },
+      "firstTrio": {
+        "never": 0,
+        "seconds": {
+          "min": 14.533,
+          "p10": 14.533,
+          "median": 14.533,
+          "max": 33.8
+        }
+      }
+    }
+  }
+}

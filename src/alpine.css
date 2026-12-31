@@ -1,0 +1,196 @@
+:root { --accent:#ff6106; --face:"Helvetica Neue",Helvetica,Arial,sans-serif }
+:is(#home,header,#flight,#options) { font:400 2cqw/1.2 var(--face); color:#fffaf4 }
+:is(#home,header,#flight,#options) button { font:inherit; background:transparent; padding:0; color:inherit }
+:is(#home,header,#flight,#options) :focus-visible { outline-color:var(--accent) }
+:is(#home,#options) kbd { font:inherit; font-size:.93em; border:1.5px solid; border-radius:.2em; padding:.13em .35em }
+main:not([data-state=result]) #resultRankings,main:not([data-state=home]) #settings,[data-state=play] header { display:none }
+main[data-state=home] header { top:4%; left:4.2%; right:3.2% }
+main header .brand,#options #radioBack { font:500 2.94cqw/1 var(--face); letter-spacing:.005em; display:block }
+.brand span,#radioBack span { color:var(--accent); font-size:1.04em }
+header #settings,#options #radioMix { display:flex; align-items:center; gap:.55em; font-size:1.91cqw }
+:is(#settings,#radioMix) svg { width:1.14em; height:1.14em; stroke:currentColor; stroke-width:1.55; fill:none }
+#settings:hover,#resultRankings:hover,#options :is(button,a):hover { color:#ff985d }
+main[data-renderer=legacy]:not([data-state=home]) header { color:var(--ink) }
+main:has(#mute[aria-pressed=false]) #stationName::before { content:"Muted: "; color:#ffae78 }
+#home { position:absolute; inset:0; background:#061020 }
+#formation { position:absolute; inset:0; pointer-events:none; background:url('./formation.webp') center/cover no-repeat }
+#formation video { display:block; width:100%; height:100%; opacity:0 }
+@media(prefers-reduced-motion:no-preference) { #formation video.ready { opacity:1 } }
+#formation::after { content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg,rgba(4,11,21,.98) 0%,rgba(5,13,22,.87) 22%,rgba(6,12,22,.30) 40%,transparent 56%),
+    linear-gradient(0deg,#030812e8 0%,transparent 23%,transparent 79%,#040f227a 100%) }
+#brief { position:absolute; top:21.5%; left:4.2% }
+#brief h1 { display:flex; align-items:center; height:10cqw; margin:.2cqw 0 .85cqw -.36cqw; font:400 8.3cqw/1 var(--face); letter-spacing:-.04em }
+#brief.long h1 { font-size:5.6cqw }
+#levelName { max-width:37cqw }
+#brief sup { align-self:flex-start; margin:1.26cqw 0 0 .65cqw; font-size:2.78cqw; letter-spacing:-.025em }
+#menu { width:20.3cqw; margin-left:1.5cqw }
+#menu button { position:relative; display:block; text-align:left; width:100%; height:4.14cqw; min-height:0; color:#c1bfbd; font-size:2.16cqw; border-bottom:2px solid transparent; text-shadow:0 1px 5px #051123 }
+#menu:not(:has(button:is(:hover,:focus-visible))) #start,#menu button:hover,#menu:not(:has(button:hover)) button:focus-visible {
+  border-color:var(--accent); color:white; outline:none;
+  &::before { content:""; position:absolute; top:50%; left:-1.85cqw; translate:0 -50%; width:.99cqw; height:.99cqw; border-radius:50%; background:var(--accent) }
+  &::after { content:"→"; position:absolute; right:0; color:var(--accent) }
+}
+#completion,#home #tuned { position:absolute; bottom:5.55%; display:flex; align-items:center; gap:1.5cqw; font-size:1.6cqw; height:4.45cqw; min-height:0 }
+#completion { left:3.8% }
+#completed { width:13.2cqw; height:3px; border:none; appearance:none; background:#babdc4; color:var(--accent) }
+#completed::-webkit-progress-bar { background:#babdc4 }
+#completed::-webkit-progress-value { background:var(--accent) }
+#completed::-moz-progress-bar { background:var(--accent) }
+#home #tuned { text-align:left; right:3.2% }
+#tuned strong { display:block; font-weight:500; margin-bottom:.25em }
+#song { display:block; font-size:.9em }
+#tuned:hover strong { text-decoration:underline }
+#emblem { display:flex; width:4.45cqw }
+#stations button:first-child svg,#emblem svg { border-radius:50% }
+#emblem svg { width:100%; height:auto }
+#emblem { filter:drop-shadow(0 1px 3px #0006) }
+
+#options { container-type:size; color-scheme:dark; border:0; padding:0; width:min(100vw,177.7778dvh); height:min(100dvh,56.25vw); max-height:none; max-width:none; background:#050e1a; isolation:isolate; overflow:auto }
+#options::backdrop { background:#030b16 }
+#options::before,#options::after { position:absolute; content:""; inset:0; background:url('./formation.webp') center/cover no-repeat; z-index:-2 }
+#options::after { z-index:-1; background:linear-gradient(90deg,#020811ec 0%,#020811d9 46%,transparent 70%) }
+#options #closeOptions { margin:1.6cqh 0 0 3.8cqw; font-size:max(16px,2cqw); height:7cqh }
+#options :is(#preferences,#mix) { margin:6.3cqh 4cqw 4cqh; width:41.5cqw }
+#options h2 { font:400 5.95cqw/1 var(--face); letter-spacing:-.043em; margin:0 0 6cqh -.04em }
+#levels label { display:grid; grid-template-columns:35% 48% 17%; align-items:center; height:8.45cqh; font-size:max(15px,2.1cqw); position:relative }
+#levels label span { text-align:right; font-variant-numeric:tabular-nums }
+#levels label:focus-within { --fill:var(--accent) }
+#levels label:focus-within::before { content:""; width:.46em; height:.46em; background:var(--accent); border-radius:50%; position:absolute; left:-.7em }
+#levels label:focus-within span { color:var(--accent) }
+#levels input[type=range] { appearance:none; margin:0; width:100%; padding:0; border:0; height:100%; cursor:pointer; outline:none; background:linear-gradient(90deg,var(--fill,white) var(--value),#ffffff55 var(--value)) center/100% max(3px,.29cqw) no-repeat }
+#levels input::-webkit-slider-thumb { appearance:none; width:max(13px,.98cqw); height:max(13px,.98cqw); background:var(--fill,white); border-radius:50% }
+#levels input::-moz-range-thumb { background:var(--fill,white); border:none }
+#options #resetMix { margin-top:5cqh; font-size:max(15px,1.85cqw) }
+#options #preferences { margin-top:2cqh; width:48% }
+#preferences h2 { margin-bottom:3cqh }
+#settingsList { display:grid; grid-template-columns:1fr 1fr; gap:1cqh 2cqw }
+#settingsList :is(button,a,label) { font:400 max(15px,1.7cqw) var(--face); text-align:left; display:flex; align-items:center; gap:.5em; min-height:max(44px,9cqh); border:0; border-bottom:1px solid #ffffff54; padding:0; margin:0; white-space:normal; max-width:none }
+#settingsList select { font:inherit; font-size:.83em; padding:.35em; background:#0d1926; color:white; border:1px solid #9aacbc }
+#preferences p { margin:1em 0; font-size:max(14px,1.3cqw); line-height:1.4; color:#d6e2ec }
+#options:not([data-view=tuner])::before { background-image:url('./apron.webp'); filter:none }
+#options[data-view=tuner]::before { filter:blur(14px) }
+#options[data-view=tuner]::after { background:linear-gradient(110deg,#040b18bf,#030a17a8 60%,#040a1780) }
+#options #radioBack,#options #radioMix { position:absolute; top:4%; left:3.4%; z-index:1; font-size:2.6cqw }
+#options #radioMix { right:3.1%; left:auto; font-size:1.78cqw }
+#tuner { position:absolute; inset:0 }
+#dial { --size:min(53.8cqh,58cqw); position:absolute; top:46.5%; left:50%; width:var(--size); height:var(--size); transform:translate(-50%,-50%); color:#fff0d7; font-size:calc(var(--size) * .056) }
+#dial>svg { width:100%; height:100%; fill:none; stroke:currentColor }
+#needle { stroke:var(--accent); stroke-width:3.6; transform-origin:center; transition:transform .15s }
+#frequencyInfo { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; pointer-events:none }
+#frequency { font-size:1.15em; color:var(--accent) }
+#channel { font-weight:500; font-size:2.07em; letter-spacing:-.035em; margin:.25em 0 .01em }
+#genre,#artist { color:#ddd6d0; font-size:.95em }
+#track { font-size:1.04em; margin:0 auto .14em; max-width:67% }
+#track:not(:empty)::before { content:""; display:block; margin:.7em auto; width:2.9em; height:1px; background:currentColor }
+#options #stations button { position:absolute; display:grid; place-items:center; left:50%; top:50%; transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-.635 * var(--size))) rotate(calc(-1 * var(--angle))); width:26%; height:26%; min-width:40px; min-height:40px; outline:none }
+#stations svg { width:96%; display:block; transition:scale .15s }
+#stations button.selected svg { scale:1.29 }
+#stations button:focus-visible svg { filter:drop-shadow(0 0 .33em #ff8a3955) }
+#stations button:nth-child(5) svg { width:64% }
+#stations button span { position:absolute; bottom:-3%; white-space:nowrap; font-size:.88em }
+#tuneHint { position:absolute; bottom:5%; width:100%; text-align:center; font-size:max(14px,1.85cqw) }
+#tuneHint kbd { margin:0 .4em }
+@media(prefers-reduced-motion:reduce){ #needle,#stations svg { transition:none } }
+
+.hud { position:absolute; inset:0 0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; padding:1.3cqw 2.8cqw 5cqw; text-shadow:0 1px 4px #041329; background:linear-gradient(#071223b3,transparent); color:white; font-size:2.3cqw; font-variant-numeric:tabular-nums }
+.hud strong,.hud small,#clock { display:block; font:inherit; letter-spacing:normal; text-transform:none }
+.hud>div:first-child { padding-left:2.1cqw }
+.hud strong::before { content:""; display:inline-block; background:var(--accent); width:.5em; height:.5em; margin-left:-.94em; margin-right:.44em; border-radius:50% }
+.hud #phase,#clock { font-size:1.6cqw; margin-top:.3cqw; background:transparent }
+.clock { text-align:center }
+.points { text-align:right; padding-right:max(48px,6cqw) }
+#clock { margin-right:min(-48px,-6cqw) }
+#flight #pause { position:absolute; right:2cqw; top:1.05cqw; display:grid; place-items:center; height:max(44px,3.45cqw); width:max(44px,3.45cqw) }
+#pause svg { height:1.65cqw; min-height:16px }
+#flight #pause:hover { color:var(--accent) }
+#strip { margin-top:.78cqw; display:flex; justify-content:center; gap:.6cqw }
+#strip span { width:4.55cqw; height:max(3px,.31cqw); background:#fffc; font-size:0 }
+#strip .current { background:var(--accent) }
+#strip span:not([data-tier="0"]) { background:#7effce }
+#meter { display:none }
+#notice { top:13%; background:#081425db; color:white; font:400 max(14px,1.55cqw) var(--face); letter-spacing:0; text-transform:none }
+#notice[data-tier="3"] { color:#ffcf92; background:#161e2ada }
+#aim { position:absolute; bottom:9%; left:33.33%; width:33.34%; height:2px; background:white; filter:drop-shadow(0 1px 2px #122034) }
+#aim::after { content:""; position:absolute; top:-.42cqw; width:100%; height:max(8px,.98cqw); background:repeating-linear-gradient(90deg,white 0 2px,transparent 2px 33.33%); border-right:2px solid white }
+#aim span,#aim b { position:absolute; top:50%; translate:-50% -50%; height:max(6px,.65cqw); background:#88ffd3; z-index:1 }
+#aim b { background:#ffb22c; width:max(12px,1.4cqw); height:max(11px,1.27cqw); clip-path:polygon(0 0,100% 0,50% 100%); translate:-50% -65% }
+#flight::before { content:""; position:absolute; inset:75% 0 0; background:linear-gradient(transparent,#040d1c80); pointer-events:none }
+#flight .guidance { font:400 max(14px,1.8cqw)/1.15 var(--face); bottom:3%; text-shadow:0 1px 5px #000,0 1px 9px #091328; letter-spacing:normal }
+#guide { padding:0; background:none }
+#eligibility:not(:empty) { position:absolute; bottom:calc(100% + 4cqw); left:50%; translate:-50% 0; white-space:nowrap; padding:.25em .5em; font-size:.75em }
+#flight #steer button { background:#0d192cb8; border:1px solid #ffffff99 }
+#flight #steer button.held { background:#df4902 }
+main[data-state=play] .pilot .identity { visibility:hidden }
+main[data-state=play] .pilot::before { background:none; border:none; box-shadow:none }
+main[data-state=play] .hardware { font:500 clamp(11px,1.13cqw,19px)/1 var(--face) }
+:is(em,i) { font-style:normal }
+
+@media(orientation:landscape) and (max-height:550px) {
+  #options:not([data-view=tuner])::after { background:linear-gradient(90deg,#0208119e 58%,transparent 83%) }
+  #options #radioBack,#options #radioMix { top:2%; font-size:max(14px,2.3cqw) }
+  #options #closeOptions { min-height:32px }
+  #options :is(#preferences,#mix) { margin-top:3cqh; width:59% }
+  #options h2 { font-size:4.7cqw; margin-bottom:3cqh }
+  #options #resetMix { margin-top:2cqh; min-height:32px }
+  #levels label { height:10cqh }
+  #menu button { height:4.6cqw; font-size:max(15px,2.16cqw) }
+  #home #tuned,#completion { font-size:max(12px,1.6cqw) }
+  #settings { min-height:32px }
+  .hud { font-size:max(15px,2.3cqw) }
+  #notice { top:17% }
+  .hud #phase,#clock { font-size:max(12px,1.6cqw) }
+  #aim { bottom:11% }
+  #flight .guidance { bottom:2%; width:67%; font-size:13px }
+  #tuneHint { bottom:2% }
+  #flight #pause { top:0; right:1cqw }
+  #clock { margin-right:0 }
+}
+@media(orientation:portrait) {
+  #home { background:#030916; overflow:clip }
+  #formation { inset:36% auto auto 50%; width:min(138cqw,81dvh); aspect-ratio:16/9; transform:translate(-63%,-50%);
+    mask-image:linear-gradient(transparent 3%,black 32% 61%,transparent 96%),linear-gradient(90deg,transparent 1%,black 28% 95%,transparent 99.8%); mask-composite:intersect }
+  #formation::after { display:none }
+  main[data-state=home] header { top:var(--top); left:5.8%; right:5.8% }
+  main header .brand,#options #radioBack { font-size:6cqw }
+  header #settings,#options #radioMix { font-size:4.1cqw }
+  #brief { top:calc(var(--top) + 9dvh); left:6%; right:6%; font-size:4.3cqw }
+  #brief h1,#brief.long h1 { height:13cqw; font-size:min(11cqw,6.6dvh); margin-top:.2em }
+  #levelName { max-width:81cqw }
+  #brief.long h1 { font-size:min(8cqw,5dvh) }
+  #brief sup { font-size:4.4cqw; margin-left:1.8cqw }
+  #menu { position:fixed; top:50dvh; width:70vw; left:10vw; margin:0 }
+  #menu button { height:6.7dvh; min-height:36px; font-size:min(5.9cqw,3.9dvh); text-shadow:0 1px 4px black }
+  #menu button::before { width:2.25cqw!important; height:2.25cqw!important; left:-4cqw!important }
+  #completion { bottom:16%; left:6%; font-size:4cqw; gap:4cqw }
+  #completed { width:47cqw }
+  #home #tuned { bottom:calc(var(--bottom) + 1.6dvh); height:8.2dvh; font-size:4.1cqw; left:6%; right:6%; gap:3cqw }
+  #emblem { width:12cqw }
+  #tuned kbd { margin-left:auto }
+  #options { width:100vw; height:100dvh }
+  #options::after { background:#050c19c7 }
+  #options #closeOptions { height:7cqh; margin-left:6%; font-size:4.8cqw }
+  #options :is(#preferences,#mix) { margin:5cqh 6cqw; width:88cqw }
+  #options h2 { font-size:10cqw }
+  #settingsList { grid-template-columns:1fr; gap:0 }
+  #settingsList :is(button,a,label) { min-height:max(44px,7cqh); font-size:4.6cqw }
+  #levels label { font-size:4.35cqw; grid-template-columns:35% 47% 18% }
+  #options #radioMix,#options #radioBack { top:2cqh }
+  #dial { --size:min(59cqw,51cqh); top:48% }
+  #tuneHint { bottom:9%; font-size:4.5cqw }
+  .hud { padding:var(--top) 3cqw 9dvh; grid-template-columns:1fr 1.06fr 1fr; font-size:4.6cqw; background:linear-gradient(#071224 54%,transparent) }
+  .hud>div:first-child { padding-left:3cqw }
+  .hud #task { font-size:4.3cqw }
+  .hud #phase,#clock { font-size:3.8cqw; margin-top:1cqw }
+  #routeName { font-size:4.15cqw }
+  #strip { margin-top:2cqw }
+  #strip span { width:5.4cqw }
+  .points { padding:0; font-size:4.45cqw }
+  #clock { margin-right:0 }
+  #flight #pause { top:calc(var(--top) + 11cqw); right:2cqw }
+  #notice { top:calc(var(--top) + 15cqw); font-size:3.5cqw }
+  #aim { width:70%; left:15%; bottom:calc(var(--bottom) + 14dvh + 54px) }
+  #flight .guidance { bottom:calc(var(--bottom) + 14dvh); width:94%; font-size:4cqw }
+  #eligibility:not(:empty) { bottom:calc(100% + 38px) }
+  #flight #steer button { bottom:var(--bottom); font-size:6cqw }
+}

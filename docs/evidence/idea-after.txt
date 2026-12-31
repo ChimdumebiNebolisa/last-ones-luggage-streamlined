@@ -1,0 +1,30 @@
+Starting up IntelliJ IDEA 2026.3.2 (build IU-263.9005.84)…done.
+Opening project…
+done.
+Initializing project…Loaded the 'Flight review' profile from the file '$PROJECT_DIR$\inspections.xml'
+done.
+Inspecting with the 'Flight review' profile
+
+Detected 0 package.json files under the project to install dependencies
+Scanning scope…
+Processing project usages in …\src\main.ts
+Processing project usages in …\src\track.ts
+Processing project usages in …\src\display.ts
+Processing project usages in …\src\core.ts
+Processing project usages in …\src\game.ts
+Processing project usages in …\src\courses.ts
+Processing project usages in …\src\style.css
+Processing project usages in …\src\board.ts
+Processing project usages in …\src\display.css
+Analyzing code in …\src\courses.ts
+Analyzing code in …\src\main.ts
+Analyzing code in …\src\display.css
+Analyzing code in …\src\style.css
+Analyzing code in …\src\core.ts
+Analyzing code in …\src\board.ts
+Analyzing code in …\src\game.ts
+Analyzing code in …\src\track.ts
+Analyzing code in …\src\display.ts
+
+Done.
+

@@ -1,0 +1,8 @@
+<profile version="1.0">
+  <option name="myName" value="Flight review" />
+  <inspection_tool class="JSUnusedGlobalSymbols" enabled="true" level="WARNING" enabled_by_default="true" />
+  <inspection_tool class="JSUnusedLocalSymbols" enabled="true" level="WARNING" enabled_by_default="true" />
+  <inspection_tool class="JSIgnoredPromiseFromCall" enabled="true" level="WARNING" enabled_by_default="true" />
+  <inspection_tool class="JSUnresolvedReference" enabled="true" level="WARNING" enabled_by_default="true" />
+  <inspection_tool class="JSUnresolvedVariable" enabled="true" level="WARNING" enabled_by_default="true" />
+</profile>

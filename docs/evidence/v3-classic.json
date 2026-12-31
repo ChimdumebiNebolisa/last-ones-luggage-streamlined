@@ -1,0 +1,146 @@
+{
+  "commit": "df7e990d167661d58586cd2e98d6ebfe1bb19a62",
+  "canonical": "9836673c919ed7f2b85c05b05d4d2fe114beb122da9b184d9e87a147a3107f2b",
+  "checks": [
+    {
+      "variant": "A",
+      "policy": "search",
+      "elapsed": 2208,
+      "score": 3600,
+      "tiers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "pathCount": 3,
+      "sha256": "97ab4b881f2546d614931e3bfb19725100984efb2a34f3f34416f7fc115aaa67"
+    },
+    {
+      "variant": "A",
+      "policy": "recovery",
+      "elapsed": 2208,
+      "score": 3300,
+      "tiers": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "pathCount": 3,
+      "sha256": "4a2021774d33127f84466debda56d706a6d44dd8947e67ee9aba9894948df51e"
+    },
+    {
+      "variant": "A",
+      "policy": "greedy",
+      "elapsed": 2208,
+      "score": 3000,
+      "tiers": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        2
+      ],
+      "pathCount": 3,
+      "sha256": "3d45fc6c6def1aa2c5f31ca4a63f9ce1df987a92522e6987ea3ae189f66fbd24"
+    },
+    {
+      "variant": "A",
+      "policy": "idle",
+      "elapsed": 2208,
+      "score": 500,
+      "tiers": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "pathCount": 3,
+      "sha256": "f039a3e20a6c17edc854c83d95061874b6276bc1fcc3cb2733ba139a40295d40"
+    },
+    {
+      "variant": "B",
+      "policy": "search",
+      "elapsed": 3432,
+      "score": 5400,
+      "tiers": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "pathCount": 9,
+      "sha256": "935bee3d03ece82a609e169efbe1aca9315046cd4696a568e847e91787cd4149"
+    },
+    {
+      "variant": "B",
+      "policy": "recovery",
+      "elapsed": 3432,
+      "score": 5100,
+      "tiers": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "pathCount": 9,
+      "sha256": "7e94df771b4f4ba573b69a1f6d754c6a5201c8e7f3f338f1232a042a2b7a2945"
+    },
+    {
+      "variant": "B",
+      "policy": "greedy",
+      "elapsed": 3432,
+      "score": 4500,
+      "tiers": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "pathCount": 9,
+      "sha256": "3481b74e5c9ac5e2fb0f061ba7ecad97516b5b61dd450f91280be38d1e704c91"
+    },
+    {
+      "variant": "B",
+      "policy": "idle",
+      "elapsed": 3432,
+      "score": 700,
+      "tiers": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "pathCount": 9,
+      "sha256": "fd2e2f4389095a450b8342a166b30e146bd536adf0d22e17f3e132edb7d7008c"
+    }
+  ]
+}

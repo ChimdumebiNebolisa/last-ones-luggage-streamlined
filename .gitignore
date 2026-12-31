@@ -1,0 +1,10 @@
+node_modules/
+dist/
+output/
+.idea/
+.air/
+*.local
+.env*
+.firebase/
+*-debug.log*
+/.vercel/
