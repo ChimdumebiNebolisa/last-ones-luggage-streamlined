@@ -55,6 +55,13 @@ The game saves a qualifying win immediately as GUEST. A winner in the top 20 can
 
 ## Release and attribution
 
-The repository is private and uses main. The independent Vercel project is named **last-ones-luggage-streamlined**. Its static build uses Node 24, Vite and dist. [Private GitHub repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined)
+The private repository’s main branch is connected to Vercel project **last-ones-luggage-streamlined** (prj_GHdP2ss8kIglanruShKKHsh7jH8O, Hobby team team_Hbamk0DrxWvUVBm3MGmRW9T0). Its production build uses Node 24, Vite and dist. [Private GitHub repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) · [Production game](https://last-ones-luggage-streamlined.vercel.app/)
 
 Keep [third-party notices](public/NOTICES.md) and the accompanying licenses with the game. The radio’s 21 CC0 recordings are included locally. The original project had no root open-source license. Publishing the source requires owner approval and an appropriate license. Historic evidence from the original game is retained for reference. It does not establish JetBrains usage for this project or contest eligibility. [Event brief](https://cloud9.devpost.com/details/submission-specifics) · [Official rules](https://cloud9.devpost.com/rules)
+
+## Verification
+
+- Node 24 and npm built the static dist. All 213 tests passed across 17 suites with two workers. The Firebase emulator, retired cloud and Relay entry suites were omitted. Race simulation, renderer, course, item, driver and input modules matched the pinned Git blobs.
+- Simulation checks covered all 96 setups and produced valid wins on each track. Chromium verified the offline loop with off-origin requests blocked, including 49.433 s and 50.796 s wins, a 16.637 s survival result, an interrupted attempt, cleanup between players, keyboard and emulated touch, initials, persistence, live monitor updates and local-day rollover. The full static build is about 62 MB with all radio tracks.
+- Chromium started Balanced WebGL 2 on Intel Iris Xe through Direct3D 11. The portable smoke test also exercised the existing Canvas fallback. A physical controller was unavailable for verification.
+- IntelliJ IDEA 2026.3.2 ran its command-line inspections against this project’s race source. An inspection flagged a redundant Boolean conversion in the rear-view input check, which was simplified. The inspection report is saved with the local booth evidence. This records actual JetBrains usage without making a contest eligibility determination. [IntelliJ inspection workflow](https://www.jetbrains.com/help/idea/command-line-code-inspector.html)

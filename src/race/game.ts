@@ -405,7 +405,7 @@ function step(){
   const command=inputDevice.sample()
   game.step(command)
   if(!command.rear)rearLock=false
-  rear=!!command.rear && !rearLock
+  rear=command.rear && !rearLock
 
   for(const {cue,id} of game.events){
     if(cue==='zip'){
