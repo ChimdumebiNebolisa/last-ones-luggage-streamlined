@@ -13,7 +13,7 @@ const $=(id:string)=>document.getElementById(id)!
 export function desk(show:()=>void,open:(selection:Selection)=>void,leave:()=>void,redraw:()=>void){
   let {driver,body,road}=defaultSelection
   let preview=new Race(),touring=false,orbit:number|undefined
-  let selection:Presentation='driver',physicalOpen=false
+  let selection:Presentation='track',physicalOpen=false
   let distance=0
   function tourFrame(){
     const s=[110,755,210,421,79,83][road]+distance
@@ -156,12 +156,12 @@ export function desk(show:()=>void,open:(selection:Selection)=>void,leave:()=>vo
   art.onlostpointercapture=()=>{drag=undefined}
   return {
     advance,
-    enter(){garage();root.scrollTop=0;show();$('selectDriver').focus()},
+    enter(){garage();root.scrollTop=0;show();$('selectTrack').focus()},
     reset(){
       ({driver,body,road}=defaultSelection)
       orbit=undefined
       touring=physicalOpen=false
-      selection='driver'
+      selection='track'
       preview=new Race()
       root.replaceChildren()
     },

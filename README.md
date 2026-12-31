@@ -1,6 +1,6 @@
 # Last One’s Luggage! · Streamlined
 
-Four racers, two elimination gates and one seat. **Quick Race** starts Gate Expectations with Carrie On and Excess Baggage. **Customize** opens the four drivers, four buggies and six tracks. **Race Again** keeps your setup. **Next Player / Main Menu** clears the setup, inputs and initials and keeps device preferences and committed times.
+Four racers, two elimination gates and one seat. **Quick Race** starts Gate Expectations with Carrie On and Excess Baggage. **Standard Race** opens the six-track picker. Choose a track, then press **Race**. The Driver and Vehicle tabs offer four choices each. **Race Again** keeps your setup. **Next Player / Main Menu** clears the setup, inputs and initials and keeps device preferences and committed times.
 
 ## Build and verify
 

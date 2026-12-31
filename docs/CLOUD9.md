@@ -4,7 +4,7 @@
 
 Last One’s Luggage! is an airport kart race for an event queue. Four racers chase the last seat on Flight 009. The last racer through each gate gets packed into a suitcase. Pick up items, use your driver’s rechargeable special and get to the plane first.
 
-Quick Race starts the default race from the home screen. Customize offers four drivers, four buggies and six airport courses. The kart accelerates automatically, with keyboard, controller and touch steering plus optional calibrated tilt. The results screen explains where you were eliminated or how fast you boarded. A qualifying win appears immediately as GUEST on the daily leaderboard. The booth can run offline and keep a separate read-only leaderboard window open for spectators.
+Quick Race starts the default race from the home screen. Standard Race opens the six airport courses, with tabs for four drivers and four buggies. The kart accelerates automatically, with keyboard, controller and touch steering plus optional calibrated tilt. The results screen explains where you were eliminated or how fast you boarded. A qualifying win appears immediately as GUEST on the daily leaderboard. The booth can run offline and keep a separate read-only leaderboard window open for spectators.
 
 The single deterministic simulation is shared by races and tests. Exact winning times are kept per track and local day, and an interrupted race can resume unranked. IntelliJ IDEA inspections found redundant rear-view input logic in the standalone source. Codex helped implement the game changes, replay the browser inputs and qualify the release. [Methodology and IntelliJ evidence](../AI_SHOWCASE.md)
 
@@ -14,7 +14,7 @@ The single deterministic simulation is shared by races and tests. Exact winning 
 
 | Time | Show |
 | --- | --- |
-| 0:00–0:15 | The home screen and Quick Race. Show Customize and the existing choices briefly, then start Gate Expectations. |
+| 0:00–0:15 | The home screen and Quick Race. Open Standard Race to show the track choices, then start Gate Expectations. |
 | 0:15–1:20 | Show one genuine, uninterrupted winning race from countdown to finish. Keep both gates, a collectible and the special in view. Allow the full run if it ends sooner than the budget. |
 | 1:20–1:45 | Show the result, quip, rank and daily best. Show the GUEST row appearing on the separate display, then optionally enter demo initials and show the committed update. Keep the playing window focused until the race has ended. |
 | 1:45–2:05 | Show Race Again and hand off via Next Player / Main Menu. In Settings, show default Touch and the explicit Tilt calibration control. Label any emulated mobile footage. |
