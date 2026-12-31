@@ -10,7 +10,7 @@ import { graphics } from './graphics.ts'
 import { channel,gap,leaderboard,places,time } from './feed.ts'
 import { Records,type Entry } from './records.ts'
 import { guide } from './school.ts'
-import { margin } from './voice.ts'
+import { line,margin } from './voice.ts'
 import { icon,portrait,specialIconId } from './icons.ts'
 import { input } from './input.ts'
 
@@ -77,7 +77,7 @@ function pack(id:number){
   node.hidden=false
 }
 let game=new Race(),ranked=true,last=0,until=0
-let choice=defaultSelection,session=0,runId='',savedEntry:Entry|undefined
+let choice=defaultSelection,session=0,runId='',losses=0,savedEntry:Entry|undefined
 const menu=desk(()=>change('desk'),(selection:Selection)=>{choice=selection;start()},home,()=>screen.draw())
 const live=()=>state()==='play'
 let frames=0,stalls=0,attempts=0
@@ -123,6 +123,7 @@ function reset(){
   until=0
   initials.value=''
   write('saved','')
+  write('joke','')
   $('record').hidden=true
   $('podium').replaceChildren()
   $('resultMetrics').replaceChildren()
@@ -131,6 +132,7 @@ function home(){
   audio.clearRace()
   choice=defaultSelection
   runId=''
+  losses=0
   menu.reset()
   reset()
   change('home')
@@ -298,6 +300,8 @@ function finish(){
   write('cause',win?(r.shared?'Dead heat with '+other+' at the plane.':'You beat '+other+' to the plane by '+margin(r.margin)+'.'):
     (game.judge.tiebreak?'Tied at '+gate+'. '+other+' went through on '+game.judge.tiebreak+'.':
     other+' beat you to '+(gate==='Plane'?'the plane':gate)+' by '+margin(r.margin)+'.')+' Survival time: '+time(r.time)+'.')
+  losses=win?0:losses+1
+  write('joke',line(game,losses))
   write('loadout',roster[game.player.driver].name+' / '+roster[game.player.body].car)
   const metrics=$('resultMetrics'),c=game.player.stats
   metrics.replaceChildren(...([

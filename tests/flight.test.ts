@@ -165,11 +165,25 @@ it('rotates lines across drivers without claiming an assist on the wrong rival',
   next.player.stats.assisted=4
   expect(line(next,1)).not.toContain('assisting')
   next.judge.result={...r.result!,margin:0,shared:true,place:1}
-  expect(line(next,1)).toMatch(/armrest|Two boarding/)
-  expect(line(next,1)).toMatch(/armrest|Two boarding/)
+  const joint=[line(next,1),line(next,1)]
+  expect(joint[0]).not.toBe(joint[1])
+  for(const joke of joint)expect(joke).toMatch(/armrest|Two boarding|half|both/)
   const prix=new Race({prix:true})
   prix.judge.result=r.judge.result
   for(let i=0;i<10;i++)expect(line(prix,i)).not.toMatch(/cargo|assisting|seat|Packed/i)
+})
+
+it('cycles through close-call quips before using the normal elimination lines',()=>{
+  const r=new Race()
+  r.judge.result={time:31,place:3,margin:.45,by:1,shared:false}
+  expect([line(r,0),line(r,0),line(r,0)]).toEqual([
+    'We could see you. We closed the doors anyway.',
+    'Your bumper made a persuasive case. The gate denied it.',
+    'Please direct complaints about that inch to the nearest carousel.'
+  ])
+  const regular=Array.from({length:8},()=>line(r,0))
+  expect(new Set(regular).size).toBe(regular.length)
+  expect(line(r,0)).not.toBe(regular.at(-1))
 })
 
 it('completes every guide variant with the advertised result and no unrelated pickup',()=>{

@@ -85,7 +85,12 @@ async function finish(replay,expected){
   assert.match(await page.locator('#finish').textContent(),new RegExp('^'+['','1st','2nd','3rd','4th'][expected]))
   assert.match(await page.locator(expected===1?'#finish':'#cause').textContent(),new RegExp(time(replay.time).replace('.','\\.')))
   assert.equal(await page.locator('canvas').count(),1)
-  sessions.push({track:await field.getAttribute('data-road'),place:expected,seconds:replay.time,graphics:await frame()})
+  const joke=page.locator('#joke')
+  assert.equal(await joke.isVisible(),true)
+  const quip=(await joke.textContent()).trim()
+  assert.ok(quip)
+  assert.notEqual(quip,sessions.findLast(session=>session.place===expected)?.quip)
+  sessions.push({track:await field.getAttribute('data-road'),place:expected,seconds:replay.time,quip,graphics:await frame()})
 }
 async function frame(){
   return page.locator('canvas').evaluate(canvas=>({
