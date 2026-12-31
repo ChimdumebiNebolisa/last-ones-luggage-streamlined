@@ -58,8 +58,9 @@
       <small class="flight">Flight 009</small>
       <h1>Last One’s<br><em>Luggage!</em></h1>
       <p>Last through the gate? You’re luggage.<br>First onto the plane wins.</p>
-      <button class="primary" id="start">Play <b aria-hidden="true">»</b></button>
-      <div class="boothHelp" id="quickControls">← / → steer · Space item · Shift special · C rear</div>
+      <div class="homeActions"><button class="primary" id="quickRace">Quick Race <b aria-hidden="true">»</b></button>
+      <button id="start">Customize</button></div>
+      <div class="boothHelp" id="quickControls">Auto-accelerates. ← / → steer · Space item · Shift special · C rear</div>
     </div>
     <footer><button id="tuned" aria-label="Radio"><span id="emblem"></span><span><strong id="stationName"></strong><span id="song"></span></span></button>
     <a class="monitorLink" target="_blank" href="?display" rel="noopener">Booth Display ↗</a></footer>
@@ -75,12 +76,12 @@
     <div class="slots"><button id="item" aria-label="Use collectible"></button><button id="special" aria-label="Use special"></button></div>
   </section>
   <section id="paused" class="sheet">
-    <small id="why"></small><h2>Paused</h2><p>Resume unranked or restart to set a time.</p>
+    <small id="why"></small><h2>Paused</h2><p>Continue unranked or restart for a ranked time.</p>
     <button class="primary" id="resume">Resume</button><button id="retry">Restart</button>
     <button id="lighter" hidden>Use Low graphics</button><button id="pauseRadio">Radio</button><button id="back">Main Menu</button>
   </section>
   <div id="confetti" aria-hidden="true"></div>
-  <div hidden id="ceremony"><button id="skipScene">Skip</button><button id="quickRetry">Race Again</button><button id="handoff">Main Menu</button></div>
+  <div hidden id="ceremony"><button id="skipScene">Skip</button><button id="quickRetry">Race Again</button><button id="handoff">Next Player</button></div>
   <section id="result" class="sheet">
     <div class="stub"><small id="tag"></small><b id="flightNumber" aria-label="Flight 009">009</b></div>
     <div id="resultBody" tabindex="0" role="region" aria-label="Race result details">
@@ -90,8 +91,9 @@
       <p id="saved" role="status"></p>
       <form id="record" hidden><label for="initials">Initials (optional)</label><input id="initials" placeholder="Guest" maxlength="3" pattern="[a-zA-Z0-9]{0,3}" autocomplete="off"><button>Update initials</button></form>
     </div>
-    <div class="actions"><button class="primary" id="again">Race Again</button><button id="next">Main Menu</button></div>
+    <div class="actions"><button class="primary" id="again">Race Again</button><button id="next">Next Player / Main Menu</button></div>
   </section>
+  <p id="idleNotice" hidden role="status">Returning to the main menu shortly. <span aria-hidden="true"><b id="idleSeconds"></b> s.</span> Tap or press a key to stay.</p>
   <dialog id="board" aria-label="Daily leaderboard">
     <button id="closeBoard">← Back</button>
     <div id="dailyBoard"></div>
@@ -108,6 +110,12 @@
         <a target="_blank" rel="noopener" href="/NOTICES.md">Credits ↗</a>
       </div>
       <p id="graphicsStatus"></p><p id="hapticStatus"></p>
+      <details id="mobileControls"><summary>Mobile Controls</summary>
+        <label>Steering <select id="mobileSteering"><option value="touch">Touch</option><option value="tilt">Tilt</option></select></label>
+        <label>Tilt sensitivity <select id="tiltSensitivity"><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option></select></label>
+        <button id="enableTilt" type="button" hidden>Enable and calibrate tilt</button>
+        <p id="tiltStatus" role="status"></p>
+      </details>
       <p>Hold either side of the road to steer. Slide across to switch sides. Lift to straighten. On a keyboard use ← → or A and D. Space uses a suitcase item. Shift uses your special. Hold C to look back. P pauses. Esc goes back. M mutes.</p>
       <details id="itemHelp"><summary>Item effects</summary><p>Each pickup row has four cases. A case comes back 1.5 s after someone grabs it. Cross with an empty slot to pick up an item.</p><dl id="itemEffects"></dl></details>
     </div>

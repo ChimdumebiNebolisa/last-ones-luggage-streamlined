@@ -1,7 +1,7 @@
 import { controls,controller } from '../controls.ts'
 
-export function input(active:()=>boolean,back:()=>void,pause:()=>void,usingPad:()=>void){
-  const steering=controls(active,true)
+export function input(active:()=>boolean,back:()=>void,pause:()=>void,usingPad:()=>void,tilt:()=>number){
+  const steering=controls(active,true,tilt)
   const keys=new Set<string>(),pointers=new Map<number,number>()
   const armed=[false,false,false],tap=[false,false,false],prior=[false,false,false]
   const codes=['Space','ShiftLeft','ShiftRight','KeyC']
@@ -36,7 +36,7 @@ export function input(active:()=>boolean,back:()=>void,pause:()=>void,usingPad:(
     }
     button.onpointerup=e=>{pointers.delete(e.pointerId)}
     button.onpointercancel=button.onlostpointercapture=e=>{
-      if(pointers.delete(e.pointerId)){
+      if(pointers.delete(e.pointerId) && ![...pointers.values()].includes(i)){
         tap[i]=false
         if(!i) cancelled=true
       }

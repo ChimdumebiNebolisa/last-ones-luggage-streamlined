@@ -1,9 +1,20 @@
 import { roads } from './course.ts'
-import { Records,key,localDay,trackIds } from './records.ts'
+import { Records,key,localDay,trackIds,type Entry } from './records.ts'
 import type { Race } from './sim.ts'
 
 export const time=(s:number)=>s.toFixed(3)+' s'
 export const places=['','1st','2nd','3rd','4th']
+
+export function winningContext(rows:Entry[],entry:Entry){
+  const rank=rows.findIndex(row=>row.id===entry.id)+1
+  if(!rows.length)return {rank,text:'This winning time is unavailable on the daily board.'}
+  const best='Daily best '+time(rows[0].time)+'.'
+  if(!rank)return {rank,text:'Outside the daily top 20. '+best+' Cutoff '+time(rows.at(-1)!.time)+'.'}
+  const faster=rows.slice(0,rank-1).filter(row=>row.time<entry.time).at(-1)
+  const delta=faster && entry.time-faster.time
+  const gap=delta? ' Next faster time: '+(delta<.001?'<0.001 s':time(delta))+' ahead.':''
+  return {rank,text:'Daily track rank #'+rank+'. '+best+gap}
+}
 
 export function channel(){
   try { return new BroadcastChannel(key) } catch { return undefined }

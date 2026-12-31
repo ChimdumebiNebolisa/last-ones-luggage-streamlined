@@ -73,11 +73,9 @@ h1 em { font-style:normal; color:var(--sun) }
 #notice { font-size:clamp(14px,1.5vw,26px); background:#07172ad9; padding:.5em 1em; border-radius:5px; color:var(--sun); text-align:center }
 .slots { bottom:max(5vh,env(safe-area-inset-bottom)); right:max(3vw,env(safe-area-inset-right)); font-size:clamp(13px,1vw,20px) }
 #steer { display:none; inset:0; gap:0 }
-[data-touch=true] #steer { display:flex }
+[data-touch-capable=true] #steer { display:flex }
 #steer button { width:50%; height:100%; padding:0; background:transparent; -webkit-tap-highlight-color:transparent }
 #steer button:focus-visible { outline-offset:-5px }
-#left.held { background:linear-gradient(90deg,#ffce4155,transparent 12%) }
-#right.held { background:linear-gradient(-90deg,#ffce4155,transparent 12%) }
 .slots button { border:1px solid #a8c3dd85; border-radius:10px; background:#09162bdd; display:grid; justify-items:center; align-items:center; width:9.5em; gap:3px }
 .slots svg { height:2em;width:2em }
 .atGate #notice { position:absolute; top:0;left:15% }
@@ -614,6 +612,24 @@ dialog select,dialog input,dialog button{min-height:44px;max-width:100%;margin:3
 #result #podium .resultDriver>span{min-width:0;overflow-wrap:anywhere}
 
 .boothHelp { margin-top:1.15em; max-width:28ch; font-size:.8em; color:#edf4ff }
+.homeActions { display:flex; flex-wrap:wrap; align-items:center; gap:.7em }
+.homeActions #start { min-height:44px; background:#132941; border:1px solid #a8c3dd85; border-radius:6px }
+#mobileControls { margin:.85em 0 }
+#mobileControls label { display:flex; align-items:center; justify-content:space-between; gap:.65em; margin:.45em 0 }
+#mobileControls select,#enableTilt { min-height:44px }
+#idleNotice { position:absolute; z-index:6; top:max(1em,env(safe-area-inset-top)); right:max(1em,env(safe-area-inset-right)); margin:0; max-width:min(25em,85vw); padding:.6em .85em; background:#08162af5; color:var(--cream); border:1px solid var(--sun); border-radius:6px; pointer-events:none }
+@media (max-aspect-ratio:1/1) {
+  .homeActions { position:absolute; inset:61dvh 0 auto; justify-content:center }
+  .homeActions .primary { position:static; transform:skew(-6deg) }
+  .boothHelp { margin:.6em auto 0 }
+}
+@media (max-height:500px) and (orientation:landscape), (max-aspect-ratio:1/1) {
+  [data-touch=true] .slots { left:max(3vw,env(safe-area-inset-left)); justify-content:space-between; pointer-events:none }
+  [data-touch=true] .slots button { width:clamp(78px,17vw,113px); height:clamp(64px,16vh,91px); font-size:12px; gap:1px }
+  [data-touch=true] .slots kbd { display:none }
+  [data-touch=true] #mirror,[data-touch=true] #pause { min-height:44px }
+  [data-touch=true] #cue { bottom:calc(max(5vh,env(safe-area-inset-bottom)) + clamp(64px,16vh,91px) + 6px) }
+}
 .monitorLink { background:#09172adb; border-radius:6px; font-size:clamp(14px,1.35vw,23px); text-align:center }
 .boardFilters { display:flex; gap:.5em 1em; align-items:center; flex-wrap:wrap; margin:.65em 0 }
 .boardFilters select,#record input { background:#142e47; border:1px solid #80a2bd; border-radius:4px }
@@ -623,10 +639,14 @@ dialog select,dialog input,dialog button{min-height:44px;max-width:100%;margin:3
 .boardTimes li::marker { color:var(--sun) }
 .boardTimes li span { margin-right:1em }
 .boardTimes li strong { float:right }
-#monitorBoard { max-width:22em; margin:1em auto }
-#monitorBoard h2 { font-size:1.5em }
+#monitorBoard { max-width:25em; margin:.8em auto }
+#monitorBoard h2 { font-size:1.65em }
 #monitorBoard select { max-width:min(65vw,15em) }
 #monitorBoard p { font-size:.8em }
+#monitorBoard .boardFilters { justify-content:space-between; padding-bottom:.45em; border-bottom:1px solid #57738c }
+#monitorBoard .boardTimes li { padding:.25em .62em; background:#132c46 }
+#monitorBoard .boardTimes li:nth-child(even) { background:#162f4b }
+#monitorBoard .boardTimes li:first-child strong { color:var(--sun) }
 .display .departures h1 { margin:0; font-size:1.35em }
 #board #dailyBoard { min-width:min(76vw,20em) }
 #itemHelp { margin-top:.8em }

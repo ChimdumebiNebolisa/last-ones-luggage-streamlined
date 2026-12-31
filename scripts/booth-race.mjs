@@ -102,7 +102,8 @@ try{
   await page.goto(url.href)
   await page.waitForSelector('main[data-state=home]',{timeout:45000})
   assert.equal(await page.title(),'Last One’s Luggage!')
-  assert.equal(await page.getByRole('button',{name:'Play',exact:true}).count(),1)
+  assert.equal(await page.getByRole('button',{name:'Quick Race',exact:true}).count(),1)
+  assert.equal(await page.getByRole('button',{name:'Customize',exact:true}).count(),1)
   assert.equal(await page.getByRole('button',{name:/Passport|Campaign|Trophies/}).count(),0)
   assert.equal(await page.getAttribute('main','data-renderer'),quality,await page.locator('#fallback').textContent())
   await shot(page,'home')
@@ -125,6 +126,7 @@ try{
   assert.equal(await field.getAttribute('data-seed'),'9')
   await finish(replay(0),1)
   await page.getByText('Daily track rank #1',{exact:false}).waitFor()
+  assert.match(await page.locator('#saved').textContent(),/Daily best 49\.460 s/)
   await rows.filter({hasText:'GUEST'}).waitFor()
   await page.locator('#initials').fill('a9')
   await d.click('#record button')
@@ -160,7 +162,7 @@ try{
   await page.keyboard.up('c')
   await d.jump(251)
   await d.wait('paused')
-  assert.match(await page.locator('#why').textContent(),/Frame gap/)
+  assert.match(await page.locator('#why').textContent(),/The game was interrupted/)
   await d.click('#back')
   assert.equal(await state(),'home')
 
@@ -234,8 +236,9 @@ try{
       site.searchParams.set('graphics',quality)
       await sample.goto(site.href)
       await sample.waitForSelector('main[data-state=home]',{timeout:45000})
-      await sample.locator(target===control?'#garage':'#start').click()
-      if(target===control)await sample.locator('#openRace').evaluate(button=>{
+      const original=target===control && await sample.locator('#garage').count()>0
+      await sample.locator(original?'#garage':'#start').click()
+      if(original)await sample.locator('#openRace').evaluate(button=>{
         const random=Math.random
         try { Math.random=()=>0;button.click() }
         finally { Math.random=random }

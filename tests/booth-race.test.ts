@@ -7,6 +7,8 @@ import { items } from '../src/race/items.ts'
 import { defaultSelection,singleRace } from '../src/race/open.ts'
 import { Records,localDay,sorted,trackIds,type Entry } from '../src/race/records.ts'
 import { Race } from '../src/race/sim.ts'
+import { winningContext } from '../src/race/feed.ts'
+import { lateralTilt,mobilePreferences,tiltIntent } from '../src/race/mobile.ts'
 
 const day=new Date(2026,11,31,23,59,59)
 const nextDay=new Date(2027,0,1)
@@ -98,4 +100,23 @@ it('sorts by exact time, completion and ID, discards malformed entries, and boun
   expect(scores.slice(0,4).map(row=>row.id)).toEqual(['fast','z','a','b'])
   expect(scores).toHaveLength(20)
   expect(scores.at(-1)?.id).toBe('x15')
+  expect(winningContext(scores,base)).toEqual({rank:3,text:'Daily track rank #3. Daily best 49.000 s. Next faster time: <0.001 s ahead.'})
+  expect(winningContext([earlier,base],base).text).not.toMatch(/next faster/i)
+  expect(winningContext(scores,sameDisplay).text).toBe('Daily track rank #1. Daily best 49.000 s.')
+  expect(winningContext(scores,filler[20])).toEqual({rank:0,text:'Outside the daily top 20. Daily best 49.000 s. Cutoff 52.500 s.'})
+})
+
+it('validates mobile preferences and maps the lateral tilt into bounded steering',()=>{
+  expect(mobilePreferences(null)).toEqual({steering:'touch',sensitivity:'normal',neutral:undefined})
+  expect(mobilePreferences({steering:'tilt',sensitivity:'high',neutral:{angle:90,value:.25}}))
+    .toEqual({steering:'tilt',sensitivity:'high',neutral:{angle:90,value:.25}})
+  expect(mobilePreferences({neutral:{angle:60,value:2}}).neutral).toBeUndefined()
+  expect(lateralTilt(0,30,0)).toBeCloseTo(.5)
+  expect(lateralTilt(0,30,180)).toBeCloseTo(-.5)
+  expect(lateralTilt(30,0,90)).toBeCloseTo(.5)
+  expect(lateralTilt(30,0,270)).toBeCloseTo(-.5)
+  expect(tiltIntent(-.04,'high')).toBe(0)
+  expect(tiltIntent(.2,'high')).toBeGreaterThan(tiltIntent(.2,'normal'))
+  expect(tiltIntent(.2,'normal')).toBeGreaterThan(tiltIntent(.2,'low'))
+  expect(tiltIntent(-.85,'normal')).toBe(-1)
 })

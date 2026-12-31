@@ -497,8 +497,12 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
         ;(marker.material as T.MeshBasicMaterial).color.setHex(marked?0xffbd55:k.braced?0xdc97ff:p.immunity || p.flash?0x73ddff:0xfff4c9)
         const sideways=Math.abs(p.side)>Math.abs(p.push)
         reaction.visible=!bay && !!p.wave
-        reaction.position.set(sideways?Math.sign(p.side)*1.24:0,2.4,0)
-        reaction.rotation.z=sideways?-Math.sign(p.side)*Math.PI/2:p.push<0?Math.PI:0
+        if(reaction.visible){
+          const onset=reduce?0:shoveWeight(p.wave)
+          reaction.position.set(sideways?Math.sign(p.side)*(1.24+.38*onset):0,2.02+k.height,p.push*-.15)
+          reaction.rotation.z=sideways?-Math.sign(p.side)*Math.PI/2:p.push<0?Math.PI:0
+          reaction.scale.setScalar(1+.55*onset)
+        }
         shade.position.y=.053
         shade.material.opacity=.97/(1+k.height)
         const lift=show || home || k.height?0:road.ramp(k.s,k.d)

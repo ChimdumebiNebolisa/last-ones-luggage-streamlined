@@ -1,43 +1,41 @@
-# Last One’s Luggage! — Streamlined
+# Last One’s Luggage! · Streamlined
 
-The player-facing title is **Last One’s Luggage!**. Choose Play, pick a driver, buggy and track, then race three local rivals. Each of the first two gates packs the last racer through. First onto the plane wins. Race Again keeps the setup. Main Menu resets the setup, race and initials for the next player.
-
-The starting point was original commit c02006be4d92cd0979e54e4ac202f70183f922cf and tree 58822a7b2d1764a934cdb8b8db8998d1e1795e4e. The game uses the existing 3D scene, handling, AI, timing and six tracks. The standalone build has one static entry with local records. The original repository, production deployment and Firebase are managed separately. [Pinned source](https://github.com/ChimdumebiNebolisa/last-ones-luggage/tree/c02006be4d92cd0979e54e4ac202f70183f922cf)
+Four racers, two elimination gates and one seat. **Quick Race** starts Gate Expectations with Carrie On and Excess Baggage. **Customize** opens the four drivers, four buggies and six tracks. **Race Again** keeps your setup. **Next Player / Main Menu** clears the setup, inputs and initials and keeps device preferences and committed times.
 
 ## Build and verify
 
-Use Node 24 and npm. Run these commands from the repository root.
+Use Node 24 and npm. Run from the repository root.
 
 ~~~powershell
 npm ci
-npm test -- --maxWorkers=2
+npm test -- --maxWorkers=1 --testTimeout=60000
 npm run build
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 ~~~
 
-The build type-checks the project and writes the complete static game to dist. With the HTTP server running and Playwright Chromium installed, run the browser check in a second terminal.
+The build type-checks and writes a self-contained `dist` directory. With the server running and Playwright Chromium installed, run the two browser checks from a second terminal.
 
 ~~~powershell
 node scripts/booth-race.mjs
-~~~
-
-The browser check drives the real game with deterministic keyboard and touch inputs, blocks off-origin requests and writes evidence under output/booth. The smoke script defaults to the Canvas fallback for portability. To verify the 3D renderer, run the same check with its graphics argument set to balanced. For a comparison against a separately served pinned snapshot, pass its URL after the game URL and graphics preset.
-
-~~~powershell
+node scripts/booth-mobile.mjs
 node scripts/booth-race.mjs http://127.0.0.1:4173/ balanced
 ~~~
 
-The shipped Auto graphics setting starts in Balanced 3D on supported hardware. The original Canvas fallback remains available when WebGL 2 is unavailable.
+The first two checks exercise the static build with off-origin requests blocked. The first uses Legacy Canvas for portability. The third requests Balanced WebGL 2. The tests drive the actual simulation and use a controlled frame clock. Evidence is written under `output/`.
 
 ## Booth setup
 
-1. Build while online. Keep the entire dist directory together on the booth computer.
-2. Run the Python HTTP server above from the project directory. Open <http://127.0.0.1:4173/> in the playing window.
-3. Open **Booth Display** from the main menu, or open <http://127.0.0.1:4173/?display> in a separate window in the same browser profile. Move it to the other monitor, select the track to show, and focus the playing window before starting. Leave it focused during the race.
+1. Build while online and keep the entire `dist` directory. Start the HTTP server above.
+2. Open [the playing window](http://127.0.0.1:4173/) and the [booth display](http://127.0.0.1:4173/?display) in the same browser profile. Move the display to the other monitor and select the track.
+3. Focus the playing window before a race. The display shares committed local winning times, shows the local day and uses no 3D renderer.
 
-Both localhost windows work with Wi-Fi disconnected. Use the same hostname and port each time. The hosted site and localhost keep independent scores. The monitor reads this browser profile’s local scores, so another device or profile has its own board.
+Both localhost windows work without Wi-Fi. Keep the same hostname, port and profile to retain results. The hosted URL, localhost, other profiles and other devices have independent boards.
+
+An unattended setup or result returns to the menu after two minutes plus a visible 20-second countdown. Tap or press a key to stay. There is no inactivity timer during the race. A valid record is saved when the race ends.
 
 ## Controls
+
+The buggy accelerates automatically.
 
 | Device | Steer | Item | Special | Rear view | Pause |
 | --- | --- | --- | --- | --- | --- |
@@ -45,27 +43,20 @@ Both localhost windows work with Wi-Fi disconnected. Use the same hostname and p
 | Touch | Hold either side of the road | Item | Special | Hold Rear | Pause button |
 | Controller | Left stick or D-pad | South | West | Hold right bumper | Start |
 
-Esc goes back and M toggles mute. The race accelerates automatically. The HUD shows which item is held and when the special is ready.
+On touch, slide across to switch directions and lift to straighten. Opposite steering touches cancel while both are held. Item, Special, Rear and Pause have their own targets. Esc goes back and M toggles mute.
 
-Pickup rows have four cases. Each case respawns 1.5 seconds after collection. When racers reach the same case in one simulation tick, the first crossing gets it. Skidney’s Sleet Feet freezes a rival for half a second. The updated pickup rules and effects come from the fuller game. [Upstream revision](https://github.com/ChimdumebiNebolisa/last-ones-luggage/tree/00d8a78184570e6a2a86cc887ca9e9b7fea27532)
+Touch is the default. In Settings → Mobile Controls, select Tilt, hold the device comfortably and enable it. The browser may prompt for sensor permission. Recalibrate in the same panel and choose Low, Normal or High tilt sensitivity. The browser stores those preferences and the calibrated neutral angle for the current screen orientation. After reload, enable Tilt when you want it. It requires sensor support on a secure connection such as HTTPS or localhost. Touch works after denial, missing readings or rotation. Losing an active tilt sensor pauses the race and leaves it unranked.
 
 ## Daily winning times
 
-Only a valid first-place result qualifies. A focus loss, pause, graphics interruption or live frame gap above 250 ms makes the current attempt unranked. Restart for a fresh attempt. All six tracks use the existing competitive Open Race seed 9. The selected driver and buggy affect race time.
+Only valid first place qualifies. The board uses race rules 12.0 and the fixed Open Race seed 9. A pause, focus loss, graphics interruption or live frame gap above 250 ms invalidates ranking for that attempt. Restart for a ranked time. The game logs measured frame gaps in the browser console.
 
-The current board uses race rules 12.0. Times earned under earlier rules are kept in their original local storage.
-
-The game saves a qualifying win immediately as GUEST. A winner in the top 20 can add up to three letters or digits on the result screen. The leaderboard ranks each track separately for the booth device’s local calendar day. It uses exact crossing time, then completion timestamp and run ID for ties. Displayed times have three decimals. IndexedDB keeps the board across reloads and main-menu resets. A localStorage mirror provides the last committed copy. If IndexedDB is unavailable, new scores are held in the playing tab for that session and the display shows when shared storage is unavailable. Clearing the browser’s site data removes saved times.
+The local day's top 20 for each track are ordered by exact crossing time, then completion timestamp and run ID. Displayed times have three decimals. A qualifying run commits as GUEST and a top-20 finisher can enter up to three letters or digits. Results show the daily best and space to the next faster time when one exists. IndexedDB persists scores, with a localStorage mirror of the last committed copy. If IndexedDB is unavailable, new scores stay in the playing tab and the display reports when it cannot access shared storage.
 
 ## Release and attribution
 
-The private repository’s main branch is connected to Vercel project **last-ones-luggage-streamlined** (prj_GHdP2ss8kIglanruShKKHsh7jH8O, Hobby team team_Hbamk0DrxWvUVBm3MGmRW9T0). Its production build uses Node 24, Vite and dist. [Private GitHub repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) · [Production game](https://last-ones-luggage-streamlined.vercel.app/)
+Auto starts in Balanced WebGL 2 on supported hardware. Graphics settings and the Canvas fallback remain available. [Cloud9 release evidence and submission draft](docs/CLOUD9.md) · [Build methodology](AI_SHOWCASE.md)
 
-Keep [third-party notices](public/NOTICES.md) and the accompanying licenses with the game. The radio’s 21 CC0 recordings are included locally. The original project had no root open-source license. Publishing the source requires owner approval and an appropriate license. Historic evidence from the original game is retained for reference. It does not establish JetBrains usage for this project or contest eligibility. [Event brief](https://cloud9.devpost.com/details/submission-specifics) · [Official rules](https://cloud9.devpost.com/rules)
+The GitHub project is private and has no root open-source license. Source publication and a public demonstration need owner approval and rights review. Keep the [third-party notices and CC0 credits](public/NOTICES.md) with the build. [Private repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) · [Production game](https://last-ones-luggage-streamlined.vercel.app/)
 
-## Verification
-
-- On the initial standalone release, Node 24 and npm built the static dist and all 213 tests passed across 17 suites. The Firebase emulator, retired cloud and Relay entry suites were omitted. The pickup update replaces the relevant race simulation, renderer, course, item and driver code with the fuller game’s rules 12.0 implementation.
-- Under rules 12.0, all 217 tests passed with one worker and a 12-second per-test limit. Simulation checks covered all 96 setups and produced valid wins on each track. Chromium verified the offline loop with off-origin requests blocked, including 49.460 s and 49.319 s wins, a 16.955 s survival result, an interrupted attempt, cleanup between players, keyboard and emulated touch, initials, persistence, live monitor updates and local-day rollover. The full static build is about 62 MB with all radio tracks.
-- Chromium started Balanced WebGL 2 on Intel Iris Xe through Direct3D 11. The portable smoke test also exercised the existing Canvas fallback. A physical controller was unavailable for verification.
-- IntelliJ IDEA 2026.3.2 ran its command-line inspections against this project’s race source. An inspection flagged a redundant Boolean conversion in the rear-view input check, which was simplified. The inspection report is saved with the local booth evidence. This records actual JetBrains usage without making a contest eligibility determination. [IntelliJ inspection workflow](https://www.jetbrains.com/help/idea/command-line-code-inspector.html)
+On Windows 11 with Intel Iris Xe and Balanced WebGL 2, eight of ten real-time sessions finished, including a 49.607 s win shown on the second display. Two frame gaps triggered unranked pauses. See the [release evidence](docs/CLOUD9.md#release-qualification) for the baseline comparison and remaining hardware checks.

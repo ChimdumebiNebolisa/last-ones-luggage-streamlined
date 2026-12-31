@@ -4,7 +4,7 @@ function gamepad() {
 
 const codes = ['ArrowLeft','ArrowRight','KeyA','KeyD']
 
-export function controls(active:()=>boolean,analog=false) {
+export function controls(active:()=>boolean,analog=false,tilt=()=>0) {
   const keys = new Set<string>()
   const held = new Map<number | string, number>()
   const arrows = ['left','right'].map(id=>document.getElementById(id)!)
@@ -13,7 +13,7 @@ export function controls(active:()=>boolean,analog=false) {
     arrows[0].classList.toggle('held',pointers.includes(-1))
     arrows[1].classList.toggle('held',pointers.includes(1))
   }
-  let centerStick=false
+  let centerStick=false,midpoint=0
   function clear() {
     centerStick=true
     keys.clear()
@@ -35,13 +35,17 @@ export function controls(active:()=>boolean,analog=false) {
     button.onpointerdown = e => {
       if (!active() || e.button !== 0) return
       e.preventDefault()
+      if(analog && !held.size){
+        const bounds=button.parentElement!.getBoundingClientRect()
+        midpoint=bounds.left+bounds.width/2
+      }
       button.setPointerCapture(e.pointerId)
       held.set(e.pointerId,i===0 ? -1 : 1)
       paint()
     }
     if(analog)button.onpointermove = e => {
       if(!held.has(e.pointerId)) return
-      const direction=e.clientX<window.innerWidth/2 ? -1 : 1
+      const direction=e.clientX<midpoint ? -1 : 1
       if(held.get(e.pointerId)===direction) return
       held.set(e.pointerId,direction)
       paint()
@@ -74,7 +78,7 @@ export function controls(active:()=>boolean,analog=false) {
         const x=pad.axes[0]||0
         const digital=Number(!!pad.buttons[15]?.pressed)-Number(!!pad.buttons[14]?.pressed)
         if(!digital && Math.abs(x)<=.16) centerStick=false
-        if(!centerStick && !left && !right) return digital || Math.sign(x)*Math.max(0,Math.abs(x)-.16)/.84
+        if(!centerStick && !left && !right) return digital || Math.sign(x)*Math.max(0,Math.abs(x)-.16)/.84 || tilt()
         return Number(right)-Number(left)
       }
       const l=pad.buttons[14]?.pressed || pad.axes[0]<-.35
@@ -82,7 +86,7 @@ export function controls(active:()=>boolean,analog=false) {
       if(!l && !r) centerStick=false
       if(!centerStick){ left ||= l; right ||= r }
     }
-    return Number(right)-Number(left)
+    return left || right?Number(right)-Number(left):tilt()
   }
   return { clear, intent }
 }
@@ -105,7 +109,7 @@ export function controller(menu:boolean,back:()=>void,pause:()=>void,usingPad?:(
       selected.valueAsNumber+=pressed(14)?-5:5
       selected.dispatchEvent(new Event('input'))
     } else if(dir && buttons.length) buttons[(index+dir+buttons.length)%buttons.length].focus()
-    if(pressed(0)) (selected??buttons.find(b=>b.id==='start')??buttons[0])?.click()
+    if(pressed(0)) (selected??buttons.find(b=>b.id==='quickRace')??buttons.find(b=>b.id==='start')??buttons[0])?.click()
   }
   previous=down
 }

@@ -7,17 +7,19 @@ import { items,aim } from './items.ts'
 import { desk } from './desk.ts'
 import { defaultSelection,singleRace,type Selection } from './open.ts'
 import { graphics } from './graphics.ts'
-import { channel,gap,leaderboard,places,time } from './feed.ts'
+import { channel,gap,leaderboard,places,time,winningContext } from './feed.ts'
 import { Records,type Entry } from './records.ts'
 import { guide } from './school.ts'
 import { itemFeedback,itemReason,line,margin } from './voice.ts'
 import { icon,portrait,specialIconId } from './icons.ts'
 import { input } from './input.ts'
+import { mobileControls } from './mobile.ts'
 
 const main=document.querySelector('main')!
-let touch=navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches
+let touch=matchMedia('(pointer: coarse)').matches
 main.dataset.touch=String(touch)
-let pad=false
+main.dataset.touchCapable=String(touch || navigator.maxTouchPoints>0)
+let pad=false,tiltOn=false
 const $=(id:string)=>document.getElementById(id)!
 const write=(id:string,text:string)=>{if($(id).textContent!==text) $(id).textContent=text}
 const state=()=>main.dataset.state!
@@ -40,15 +42,16 @@ for(const [name,description,stats] of guide){
 function bindings(){
   write('resume',touch?'Resume':pad?'Resume: Start':'Resume: P')
   write('mirror',touch?'Rear':pad?'Rear: RB':'Rear: C')
-  write('quickControls',touch?'Hold either side to steer · Tap Item or Special · Hold Rear':
+  write('quickControls','Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer')+' · Tap Item or Special · Hold Rear':
     pad?'Stick or D-pad to steer · South item · West special · RB rear':
-      '← / → steer · Space item · Shift special · C rear')
+      '← / → steer · Space item · Shift special · C rear'))
 }
 function useDevice(screen:boolean,controller=false){
   if(touch===screen && pad===controller)return
   touch=screen
   pad=controller
-  if(touch)main.dataset.touch='true'
+  main.dataset.touch=String(touch)
+  if(touch)main.dataset.touchCapable='true'
   bindings()
 }
 bindings()
@@ -78,10 +81,12 @@ function pack(id:number){
 }
 let game=new Race(),ranked=true,last=0,until=0
 let choice=defaultSelection,session=0,runId='',losses=0,savedEntry:Entry|undefined
+let taughtItem=false,taughtSpecial=false,taughtGate=false,hintEnd=0,hintKind='',idleTimer=0
 const menu=desk(()=>change('desk'),(selection:Selection)=>{choice=selection;start()},home,()=>screen.draw())
 const live=()=>state()==='play'
 let frames=0,stalls=0,attempts=0
-const inputDevice=input(()=>live() || state()==='grid',back,()=>pause('Paused'),()=>useDevice(false,true))
+const mobile=mobileControls(on=>{tiltOn=on;bindings()},message=>{if(touch)interrupt(message)})
+const inputDevice=input(()=>live() || state()==='grid',back,()=>pause('Paused'),()=>useDevice(false,true),()=>touch?mobile.intent():0)
 const screen=graphics(main,()=>({
   game:state()==='desk'?menu.preview():game,preview:state()==='desk',
   bay:state()==='desk' && menu.bay(),tour:state()==='desk' && menu.tour(),
@@ -90,9 +95,29 @@ const screen=graphics(main,()=>({
   finishScene:state()==='result'?arrivalScene:undefined,alpha:state()==='desk' || game.result?1:clock.bank
 }),()=>interrupt('Graphics interrupted'))
 motion.addEventListener('change',()=>screen.draw())
+function scheduleHandoff(){
+  clearTimeout(idleTimer)
+  const notice=$('idleNotice')
+  notice.hidden=true
+  if(document.hidden || !['desk','result'].includes(state()))return
+  idleTimer=window.setTimeout(()=>{
+    const idleEnd=performance.now()+20000
+    function countdown(){
+      const remaining=Math.ceil((idleEnd-performance.now())/1000)
+      if(remaining<=0){home();return}
+      write('idleSeconds',String(remaining))
+      notice.hidden=false
+      idleTimer=window.setTimeout(countdown,1000)
+    }
+    countdown()
+  },120000)
+}
+for(const event of ['pointerdown','keydown','focusin','input','click','wheel'] as const)addEventListener(event,scheduleHandoff,{passive:true})
+document.addEventListener('visibilitychange',scheduleHandoff)
 function change(next:string){
   rear=false
   inputDevice.clear()
+  mobile.clear()
   clock.bank=0
   last=performance.now()
   radio.close()
@@ -102,6 +127,7 @@ function change(next:string){
   if(next!=='result')$('confetti').replaceChildren()
   audio.active(live())
   if(!live()) rumble.cancel()
+  scheduleHandoff()
   screen.draw()
 }
 
@@ -120,6 +146,10 @@ function reset(){
   $('pack').replaceChildren()
   $('cue').replaceChildren()
   until=0
+  hintEnd=0
+  hintKind=''
+  write('danger','')
+  write('why','')
   initials.value=''
   write('saved','')
   write('joke','')
@@ -132,10 +162,11 @@ function home(){
   choice=defaultSelection
   runId=''
   losses=0
+  taughtItem=taughtSpecial=taughtGate=false
   menu.reset()
   reset()
   change('home')
-  $('start').focus()
+  $('quickRace').focus()
   screen.adapt()
 }
 function start(){
@@ -161,7 +192,7 @@ function interrupt(reason:string){
   resumeGrid=state()==='grid'
   ranked=false
   write('why',reason)
-  $('lighter').hidden=stalls<2
+  $('lighter').hidden=stalls<2 && attempts<=120
   change('paused')
 }
 function pause(reason:string){
@@ -171,6 +202,7 @@ function pause(reason:string){
 }
 
 $('start').onclick=()=>{if(state()==='home')menu.enter()}
+$('quickRace').onclick=()=>{if(state()==='home'){choice=defaultSelection;start()}}
 $('again').onclick=$('retry').onclick=start
 $('skipScene').onclick=()=>{
   main.classList.remove('packing')
@@ -189,7 +221,7 @@ $('lighter').onclick=()=>{
 }
 $('pause').onclick=()=>interrupt('Paused')
 $('pause').onpointerdown=e=>{
-  if(e.pointerType==='touch' && !e.isPrimary){
+  if(e.button===0 && (e.pointerType==='touch' || e.pointerType==='pen')){
     e.preventDefault()
     interrupt('Paused')
   }
@@ -203,11 +235,11 @@ addEventListener('keydown',e=>{
   if(e.key==='Enter' && ['home','result','paused'].includes(state())){
     if(e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement)return
     e.preventDefault()
-    if(!e.repeat)$(state()==='home'?'start':state()==='result'?'again':'resume').click()
+    if(!e.repeat)$(state()==='home'?'quickRace':state()==='result'?'again':'resume').click()
   }
 })
-addEventListener('blur',()=>interrupt('Focus lost'))
-document.addEventListener('visibilitychange',()=>{if(document.hidden) interrupt('Race hidden')})
+addEventListener('blur',()=>interrupt('The game window lost focus.'))
+document.addEventListener('visibilitychange',()=>{if(document.hidden) interrupt('You switched away from the game.')})
 $('options').addEventListener('toggle',()=>{
   if(radio.open() && (live() || state()==='grid')){
     resumeGrid=state()==='grid'
@@ -233,12 +265,12 @@ $('record').onsubmit=async e=>{
   const rows=await saved
   if(!records.memory)updates?.postMessage('times')
   if(savedEntry!==entry || state()!=='result')return
-  showRank(rows.findIndex(row=>row.id===entry.id),true)
+  showRank(rows,entry,true)
 }
-function showRank(index:number,renamed=false){
-  $('record').hidden=index<0
-  write('saved',(index<0?'This winning time is outside the daily top 20.':
-    (renamed?'Initials updated. ':'')+'Daily track rank #'+(index+1)+(index===0?' · Track best':''))+
+function showRank(rows:Entry[],entry:Entry,renamed=false){
+  const {rank,text}=winningContext(rows,entry)
+  $('record').hidden=!rank
+  write('saved',(renamed && rank?'Initials updated. ':'')+text+
     (records.memory?' Times are in this tab only.':''))
 }
 function finish(){
@@ -250,7 +282,7 @@ function finish(){
     if(!records.memory)updates?.postMessage('times')
     if(attempt!==game || state()!=='result')return
     savedEntry=entry
-    showRank(rows.findIndex(row=>row.id===entry.id))
+    showRank(rows,entry)
   })
   const data=$('play').dataset
   data.tick=String(game.tick)
@@ -387,7 +419,20 @@ function hud(){
     p.wave?(p.assisted?'Help ':'Push ')+seconds(p.wave):''].filter(Boolean).join(', ')
   write('status',[rear?'Rear view':'',status,p.bubble?'Shield '+seconds(p.bubble):'',p.swap?'Car Swap '+seconds(p.swap):'',p.coffee?'Coffee '+seconds(p.coffee):'',p.belt?'Belt boost':'',
     impacts?impacts+' by '+short(p.source):'',p.drag?'Heavy '+seconds(p.drag)+' by '+short(p.heavySource):''].filter(Boolean).join(', '))
-  write('danger',state()==='grid'?'':swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':game.tick<64?(touch?'Hold either side to steer':pad?'Steer with the stick':'← Steer →'):'')
+  if(live() && !swapWarning && !warning){
+    if(!taughtGate && stage===0 && dist<=44){
+      taughtGate=true;hintKind='gate';hintEnd=game.tick+220
+    }else if(game.tick>=64 && game.tick>=hintEnd && !taughtItem && p.slot){
+      taughtItem=true;hintKind='item';hintEnd=game.tick+180
+    }else if(game.tick>=64 && game.tick>=hintEnd && !taughtSpecial && game.tick>=k.ready){
+      taughtSpecial=true;hintKind='special';hintEnd=game.tick+180
+    }
+  }
+  const hint=game.tick<64?'Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer'):pad?'Steer with the stick or D-pad':'Steer with ← / →'):
+    game.tick>=hintEnd?'':hintKind==='gate'?'Last racer through Gate 1 is eliminated.':
+      hintKind==='item' && p.slot?(touch?'Tap Item':pad?'Press South':'Press Space')+' to use '+items[p.slot]+'.':
+        hintKind==='special' && game.tick>=k.ready?(touch?'Tap Special':pad?'Press West':'Press Shift')+' to use '+roster[k.driver].boost+'.':''
+  write('danger',state()==='grid'?'':swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':hint)
   const cue=$('cue')
   if(game.tick>=until && cue.firstChild){
     cue.replaceChildren()
@@ -403,7 +448,7 @@ function hud(){
   const caption=p.swap?'Swapping…':reason?itemReason(reason)+'. Use it to clear the slot':p.slot?'Ready':''
   slot('item',p.slot,touch?'':pad?'South':'Space',items[p.slot] || 'Item',false,caption)
   const wait=k.ready-game.tick
-  slot('special',specialIconId(k.driver),touch?'':pad?'West':'Shift',roster[k.driver].boost,wait>0,k.timer?'Active '+seconds(k.timer):wait>0?'Special '+Math.ceil(wait/60)+' s':'Special ready')
+  slot('special',specialIconId(k.driver),touch?'':pad?'West':'Shift',roster[k.driver].boost,wait>0,k.timer?'Active '+seconds(k.timer):wait>0?'Ready in '+Math.ceil(wait/60)+' s':'Special ready')
   const style=$('special').style,ready=Math.min(1,1-wait/(k.ready===300?300:900))*360+'deg'
   if(style.getPropertyValue('--ready')!==ready)style.setProperty('--ready',ready)
 }
@@ -454,11 +499,15 @@ function frame(now:number){
   const wasLive=live()
   inputDevice.menu()
   if(!wasLive && live()) dt=0
+  if((live() || state()==='grid') && !document.hidden)mobile.check()
   if(state()==='grid' && !document.hidden){
     inputDevice.sample()
-    if(dt>250 && frames<3){ frames=0;stalls++ }
+    if(dt>250 && frames<3){
+      console.warn('Race launch frame gap',Math.round(dt),'ms')
+      frames=0;stalls++
+    }
     if(frames<3 && (stalls>=2 || ++attempts>120)){
-      interrupt('Launch stalled. Try Low graphics.')
+      interrupt('The race could not start smoothly. Restart or try Low graphics.')
     }else if(screen.ready()){
       screen.draw()
       if(++frames>=3){
@@ -489,7 +538,10 @@ function frame(now:number){
   }else if(live() && !document.hidden){
     if(game.tick>=22 && !$('lights').hidden)$('lights').hidden=true
     screen.sample(dt)
-    if(!clock.advance(dt,step)) interrupt('Frame gap: '+Math.round(dt)+' ms')
+    if(!clock.advance(dt,step)){
+      console.warn('Race frame gap',Math.round(dt),'ms')
+      interrupt('The game was interrupted.')
+    }
     else if(game.result) finish()
     else {
       hud()
