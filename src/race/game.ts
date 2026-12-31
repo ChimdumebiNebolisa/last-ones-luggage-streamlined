@@ -10,7 +10,7 @@ import { graphics } from './graphics.ts'
 import { channel,gap,leaderboard,places,time } from './feed.ts'
 import { Records,type Entry } from './records.ts'
 import { guide } from './school.ts'
-import { line,margin } from './voice.ts'
+import { itemFeedback,itemReason,line,margin } from './voice.ts'
 import { icon,portrait,specialIconId } from './icons.ts'
 import { input } from './input.ts'
 
@@ -113,7 +113,6 @@ function reset(){
   $('lights').hidden=true
   $('ceremony').hidden=true
   main.classList.remove('packing')
-  $('cue').removeAttribute('aria-label')
   for(const key of ['outcome','activation','source'])delete $('cue').dataset[key]
   ranked=true
   rearLock=false
@@ -378,10 +377,10 @@ function hud(){
   write('place',game.tick<12?'—':places[game.place])
   const warning=game.powers.shots.find(b=>b.life && b.target===0)
   const swapWarning=game.field.some(a=>a.active && a.power.swap && a.power.swapTarget===0)
-  const status=p.freeze?'Frozen '+seconds(p.freeze):k.braced?'Invulnerable':game.road.safe(k.s)?'Pickup attacks off':p.immunity?'Guarded':k.draft?'Draft':''
+  const status=p.freeze?'Frozen '+seconds(p.freeze):k.braced?'Immune to attacks':game.road.safe(k.s)?'Safe from item attacks':p.immunity?'Protected':k.draft?'Draft boost':''
   const dist=Math.max(0,Math.ceil(lines[stage]-k.s))
   const cap=3-stage
-  const next=stage<2?'Gate '+(stage+1)+': '+cap+' through':'Plane: 1 seat'
+  const next=stage<2?'Gate '+(stage+1)+': '+cap+' get through':'Plane: 1 seat'
   write('notice',next+', '+dist+' m')
   write('gap',gap(game))
   const impacts=[p.hit?(p.attack===9?'Barrier ':'Bag ')+seconds(p.hit):'',p.slip?'Slick '+seconds(p.slip):'',
@@ -389,7 +388,11 @@ function hud(){
   write('status',[rear?'Rear view':'',status,p.bubble?'Shield '+seconds(p.bubble):'',p.swap?'Car Swap '+seconds(p.swap):'',p.coffee?'Coffee '+seconds(p.coffee):'',p.belt?'Belt boost':'',
     impacts?impacts+' by '+short(p.source):'',p.drag?'Heavy '+seconds(p.drag)+' by '+short(p.heavySource):''].filter(Boolean).join(', '))
   write('danger',state()==='grid'?'':swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':game.tick<64?(touch?'Hold either side to steer':pad?'Steer with the stick':'← Steer →'):'')
-  if(game.tick>=until && $('cue').firstChild){$('cue').replaceChildren();$('cue').removeAttribute('aria-label')}
+  const cue=$('cue')
+  if(game.tick>=until && cue.firstChild){
+    cue.replaceChildren()
+    delete cue.dataset.outcome
+  }
   const hideMarker=game.tick>64 || rear
   if($('you').hidden!==hideMarker)$('you').hidden=hideMarker
   if(game.tick<=64){
@@ -397,7 +400,7 @@ function hud(){
     $('you').style.left=50+game.road.spawn[game.setup.lane]*5.7/width*(1-game.tick/100)+'%'
   }
   const reason=p.slot>2 && !p.swap?aim(game,k).reason:''
-  const caption=p.swap?'Swapping…':reason?reason+'. Tap to discard':p.slot?'Ready':''
+  const caption=p.swap?'Swapping…':reason?itemReason(reason)+'. Use it to clear the slot':p.slot?'Ready':''
   slot('item',p.slot,touch?'':pad?'South':'Space',items[p.slot] || 'Item',false,caption)
   const wait=k.ready-game.tick
   slot('special',specialIconId(k.driver),touch?'':pad?'West':'Shift',roster[k.driver].boost,wait>0,k.timer?'Active '+seconds(k.timer):wait>0?'Special '+Math.ceil(wait/60)+' s':'Special ready')
@@ -421,29 +424,28 @@ function step(){
     audio.race(cue==='boost'?['boost','bread','ram','sleet'][game.player.driver]:cue)
     if(['stamp','land','hit','pickup','boost','pop','bump'].includes(cue)) rumble.pulse(cue==='stamp'?3:1)
   }
-  for(const f of game.facts){
-    const {source,target,outcome,item,effect,signature}=f
-    const ability=signature===3?roster[3].boost:items[item]
-    const abilityIcon=signature===3?18:item
-    const node=$('cue')
-    if(source===0 && outcome==='rejected'){
-      node.dataset.outcome=outcome
-      node.dataset.source='0'
-      node.setAttribute('aria-label',items[item]+': '+effect)
-      node.innerHTML=icon(item)
-      const label=document.createElement('span')
-      label.textContent=effect;node.append(label)
-      until=game.tick+64
-      continue
-    }
-    if(target!==0 || source===0 || source<0 || !['shielded','hit','assisted','resisted'].includes(outcome))continue
-    node.dataset.outcome=outcome
-    node.dataset.activation=String(f.activation)
-    node.dataset.source=String(source)
-    node.setAttribute('aria-label',name(source)+', '+ability+': '+effect)
-    node.innerHTML=icon(abilityIcon)+'<svg viewBox="0 0 48 24" aria-hidden="true"><path fill="currentColor" d="M1 12 19 1v6l28 4v2l-28 4v6z"/></svg>'+portrait(game.field[source].driver)
-    until=game.tick+64
+  if(!game.facts.length)return
+  const impacts=['shielded','hit','assisted','resisted']
+  const incoming=game.facts.find(f=>f.target===0 && f.source>0 && impacts.includes(f.outcome))
+  const feedback=incoming??game.facts.find(f=>f.source===0 && f.outcome==='hit')??
+    game.facts.find(f=>f.source===0 && (impacts.includes(f.outcome) || f.outcome==='missed' || f.outcome==='rejected'))
+  if(!feedback)return
+  const {source,target,outcome,item,effect,signature,activation}=feedback
+  const node=$('cue'),label=document.createElement('span')
+  const ability=signature===3?roster[3].boost:items[item]
+  node.dataset.outcome=outcome
+  node.dataset.activation=String(activation)
+  node.dataset.source=String(source)
+  node.innerHTML=icon(signature===3?18:item)
+  if(incoming){
+    node.insertAdjacentHTML('beforeend','<svg viewBox="0 0 48 24" aria-hidden="true"><path fill="currentColor" d="M1 12 19 1v6l28 4v2l-28 4v6z"/></svg>'+portrait(game.field[source].driver))
+    label.className='cueSummary'
+    label.textContent=name(source)+', '+ability+': '+effect
+  }else{
+    label.textContent=itemFeedback(feedback,short(target))
   }
+  node.append(label)
+  until=game.tick+64
 }
 function frame(now:number){
   let dt=Math.max(0,now-last)

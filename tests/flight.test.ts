@@ -143,7 +143,21 @@ it('clears both gates and requires only the driver’s native special',()=>{
   expect(coach.done).toBe(true)
 })
 
-import { line,margin,summary } from '../src/race/voice.ts'
+import { itemFeedback,itemReason,line,margin,summary } from '../src/race/voice.ts'
+import type { Fact } from '../src/race/drivers.ts'
+
+it('describes confirmed item outcomes and explains why an item was discarded',()=>{
+  const fact:Fact={session:1,seq:1,tick:500,source:0,target:1,item:3,signature:-1,activation:4,
+    outcome:'hit',effect:'Bag',duration:28}
+  expect(itemFeedback(fact,'Crumbs')).toBe('Hit Crumbs')
+  expect(itemFeedback({...fact,outcome:'shielded'},'Crumbs')).toBe('Crumbs’s shield blocked it')
+  expect(itemFeedback({...fact,outcome:'missed'},'Crumbs')).toBe('Suitcase missed')
+  expect(itemFeedback({...fact,item:10,outcome:'missed'},'Crumbs')).toBe('Car Swap fell through')
+  expect(itemFeedback({...fact,item:0,signature:3},'Crumbs')).toBe('Froze Crumbs')
+  expect(itemFeedback({...fact,outcome:'fired'},'Crumbs')).toBe('')
+  expect(itemFeedback({...fact,outcome:'rejected',effect:'Discarded: Attacks off'},'')).toBe('Item discarded. Item attacks are off near the gate')
+  expect(itemReason('Target guarded')).toBe('That racer is protected')
+})
 
 it('keeps assists and blocks out of the three on-screen race counters',()=>{
   const r=new Race()

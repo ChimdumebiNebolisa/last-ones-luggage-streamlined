@@ -165,7 +165,7 @@ select { background:#162d48 }
 #cue,#you { left:50%; transform:translateX(-50%); text-align:center; max-width:86vw; width:max-content }
 #cue { bottom:4%; color:#fff2c2 }
 #you { top:39%; left:43%; background:#fe6722; font-weight:bold }
-#cue:empty { display:none }
+#cue:empty { padding:0 }
 #telemetry { top:max(14vh,80px); left:max(3vw,env(safe-area-inset-left)); max-width:65% }
 #status { display:block; color:#94f5ff }
 #pack { top:24%; right:3%; color:var(--sun) }
@@ -174,17 +174,18 @@ select { background:#162d48 }
 @media(max-width:760px),(pointer:coarse) {
   .slots button { width:clamp(94px,24vw,112px); height:96px; font-size:12px; gap:1px }
   .slots svg { height:19px; width:19px }
+  #cue { bottom:calc(6vh + 104px) }
 }
 @media(max-width:600px){
   #notice { top:53px; font-size:14px }
   #telemetry { top:calc(4vh + 96px); font-size:13px; max-width:90% }
   #pack { top:30%; font-size:13px }
-  #cue { bottom:calc(6vh + 104px) }
   #you { left:39% }
 }
 
 #pack svg,#cue svg { width:2.2em; vertical-align:middle }
 #cue span { display:block }
+#cue .cueSummary { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 #pack svg:first-child { position:absolute }
 #result {
   --band:#ff873c; --edge:#ffbb77; --pad:clamp(16px,2.5vw,42px);

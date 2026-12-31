@@ -1,4 +1,5 @@
 import type { Race } from './sim.ts'
+import type { Fact } from './drivers.ts'
 const lines=[
   ['Two boarding passes. One very confused seat.','Please share the armrest.',
     'The agent cut the boarding pass in half.','Security says you both get priority boarding. Customs says pick one.'],
@@ -55,6 +56,24 @@ export function line(game:Race,losses:number){
 }
 export function margin(value:number){
   return value<=0?'tiebreak':value<.01?'<0.01 m':value.toFixed(2)+' m'
+}
+
+export function itemReason(reason:string){
+  if(reason==='Target guarded')return 'That racer is protected'
+  if(reason==='Attacks off')return 'Item attacks are off near the gate'
+  return reason
+}
+
+export function itemFeedback(fact:Fact,rival:string){
+  switch(fact.outcome){
+    case 'hit': return fact.signature===3?'Froze '+rival:fact.item===10?'Swapped with '+rival:'Hit '+rival
+    case 'shielded': return rival+'’s shield blocked it'
+    case 'resisted': return fact.effect==='Invulnerable'?rival+' is immune to attacks':'Attack didn’t land'
+    case 'assisted': return 'Boosted '+rival
+    case 'missed': return fact.item===10?'Car Swap fell through':fact.item===3?'Suitcase missed':'Item missed'
+    case 'rejected': return 'Item discarded. '+itemReason(fact.effect.replace(/^Discarded: /,''))
+    default: return ''
+  }
 }
 export function summary(game:Race){
   const c=game.player.stats
