@@ -339,7 +339,7 @@ it('collects only an empty slot on a valid crossing, never changes occupied inve
   for(const mode of ['jump','miss','occupied','empty']){
     const r=setup(32,28),k=r.player
     if(mode!=='occupied')k.power.slot=0
-    k.prev=63.8;k.s=64.13;k.d=k.lateral=mode==='miss'?2:0
+    k.prev=63.8;k.s=64.13;k.d=k.lateral=mode==='miss'?5.8:0
     k.height=mode==='jump'?1.3:0
     expect(r.powers.collect(k,r.field,r.tick)).toBe(mode==='empty')
     if(mode==='occupied')expect(k.power.slot).toBe(5)

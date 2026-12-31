@@ -30,6 +30,7 @@ it('uses the competitive Open Race grid across all 96 setups',()=>{
     const race=new Race(setup)
     expect(race.road).toBe(roads[road])
     expect(race.road.lines).toHaveLength(3)
+    expect(race.powers.rows.every(row=>row.length===5)).toBe(true)
     expect(race.field.filter(k=>k.bot)).toHaveLength(3)
     expect(race.field.filter(k=>k.active)).toHaveLength(4)
     expect([race.player.driver,race.player.body,race.tick,race.player.power.slot]).toEqual([driver,body,0,0])
@@ -64,7 +65,7 @@ it('uses terminal simulation results, preserves exact time, and updates initials
 
 it('keeps completed wins on separate tracks and local days when a fresh race starts',async()=>{
   const records=new Records()
-  const runs=[[0,0,5],[1,1,5],[2,0,5],[3,0,5],[4,0,5],[5,0,9]]
+  const runs=[[0,0,5],[1,1,5],[2,0,5],[3,0,5],[4,0,5],[5,0,5]]
   for(const [road,body,policy] of runs){
     const win=finish(road,policy,body)
     expect(win.result?.place).toBe(1)
@@ -90,7 +91,7 @@ it('sorts by exact time, completion and ID, discards malformed entries, and boun
   expect(sameDisplay.time.toFixed(3)).toBe(base.time.toFixed(3))
   const filler=Array.from({length:24},(_,i)=>({...base,id:'x'+i,time:51+i/10}))
   const scores=sorted([other,base,base,earlier,sameDisplay,...filler,
-    {...base,id:'old',rules:'9.0'},{...base,id:'bad',driver:4},
+    {...base,id:'old',rules:'10.0'},{...base,id:'bad',driver:4},
     {...base,id:'wrong-day',day:localDay(nextDay)},{...base,id:'wrong-track',track:trackIds[1]},
     {...base,id:'impossible',time:5},{...base,id:'over-limit',time:400},null
   ],first)

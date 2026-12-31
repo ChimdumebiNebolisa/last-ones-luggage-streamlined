@@ -1,9 +1,9 @@
 import { expect,it } from 'vitest'
 import assert from 'node:assert/strict'
 import { crossings,Judge } from '../src/race/score.ts'
-import { segment,point,lines,surface,rail } from '../src/race/course.ts'
+import { segment,point,lines,surface,rail,roads } from '../src/race/course.ts'
 import { Clock,Race } from '../src/race/sim.ts'
-import { choose,clusters,protectedAt,weights } from '../src/race/items.ts'
+import { choose,clusters,protectedAt,tune,weights } from '../src/race/items.ts'
 import { sorted,trackIds,localDay,type Entry } from '../src/race/records.ts'
 import { rules } from '../src/race/drivers.ts'
 import { run,pilot } from '../scripts/race-sweep.ts'
@@ -109,9 +109,9 @@ it('gives a useful belt gain, bounded draft, handling penalties, ballistic jump 
   expect(jump.landed).toBe(1)
 })
 it('reaches every place with legal input and wins with steering alone after a mistake',()=>{
-  expect(run(0,11)).toMatchObject({place:1,early:true})
-  expect(run(1,11).place).toBe(1)
-  expect([run(7,11).place,run(6,9).place,run(3,9).place]).toEqual([2,3,4])
+  expect(run(0,12)).toMatchObject({place:1,early:true,comeback:true})
+  expect(run(1,14)).toMatchObject({place:1,comeback:true})
+  expect([run(7,10).place,run(6,9).place,run(3,9).place]).toEqual([2,3,4])
 })
 it('matches full authoritative state at 30–144 Hz and under jitter, and rejects a 251 ms gap',()=>{
   const controls=run(5,9,true).trace
@@ -237,12 +237,12 @@ it('checks every item from every active position, including two-driver target re
   }
 })
 
-it('uses the same cluster for all drivers and keeps an occupied inventory untouched',()=>{
+it('gives each driver their own case and keeps an occupied inventory untouched',()=>{
   const r=new Race()
   for(const k of r.field){
     k.prev=63.74
     k.s=64.17
-    k.d=k.lateral=0
+    k.d=k.lateral=clusters[0][k.id+1]
     assert(r.powers.collect(k,r.field,0))
     const slot=k.power.slot
     k.prev=196.8;k.s=197.2
@@ -250,6 +250,46 @@ it('uses the same cluster for all drivers and keeps an occupied inventory untouc
     assert.equal(k.power.slot,slot)
     assert.equal(k.power.cluster,2)
   }
+})
+
+it('keeps one collected case empty for exactly 90 ticks without affecting its neighbor',()=>{
+  const r=new Race(),[a,b,c,d]=r.field
+  const [s,lane,neighbor]=clusters[0]
+  for(const k of r.field){
+    k.prev=s-.2;k.s=s+.2;k.d=k.lateral=k===d?neighbor:lane
+  }
+  expect(tune.pickupRespawn).toBe(90)
+  expect(r.powers.collect(a,r.field,100)).toBe(true)
+  expect(r.powers.pickupAge(0,0,100)).toBe(0)
+  expect(r.powers.collect(d,r.field,100)).toBe(true)
+  expect(r.powers.collect(b,r.field,189)).toBe(false)
+  expect(b.power.slot).toBe(0)
+  expect(r.powers.collect(c,r.field,190)).toBe(true)
+  expect(r.powers.pickupAge(0,0,190)).toBe(0)
+})
+
+it('awards a contested case to the racer who reached it first within the tick',()=>{
+  const r=new Race(),[a,b,c,d]=r.field
+  c.active=d.active=false
+  const [s,lane]=clusters[0]
+  for(const k of [a,b]){
+    k.bot=false;k.d=k.lateral=lane
+    k.s=s-(k===a?.3:.1)
+  }
+  r.step(idle)
+  expect(a.power.slot).toBe(0)
+  expect(b.power.slot).toBeGreaterThan(0)
+  expect(r.facts.filter(f=>f.outcome==='picked up').map(f=>f.source)).toEqual([b.id])
+})
+
+it('does not collect a nearby case through a lane divider',()=>{
+  const road=roads[2],r=new Race({road}),k=r.player
+  const row=road.rows.findIndex(([s])=>road.separated(s))
+  const [s]=road.rows[row]
+  k.power.cluster=row
+  k.prev=s-.2;k.s=s+.2;k.d=k.lateral=road.divider[2]-.01
+  expect(r.powers.collect(k,r.field,100,road)).toBe(false)
+  expect(k.power.slot).toBe(0)
 })
 
 it('prevents traps and shots bypassing protection or re-hitting an immune driver',()=>{

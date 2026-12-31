@@ -242,7 +242,8 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
     const bottle=part.mesh()
     const cups=karts.map(()=>cup.clone()),bottles=karts.map(()=>bottle.clone())
     scene.add(...cups,...bottles)
-    const sparks=new T.InstancedMesh(new T.BoxGeometry(.068,.068,.22),new T.MeshBasicMaterial(),32)
+    const pickupParticles=6,pickupSparkLimit=4*pickupParticles
+    const sparks=new T.InstancedMesh(new T.BoxGeometry(.068,.068,.22),new T.MeshBasicMaterial(),32+pickupSparkLimit)
     const particle=new T.Object3D(),tint=new T.Color()
     sparks.setColorAt(0,tint)
     scene.add(sparks)
@@ -378,15 +379,32 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       mist.group.rotation.y=Math.atan2(viewAxis.x,viewAxis.z)
       for(let i=0;i<2;i++) for(let j=0;j<gates[i].length;j++)
         gates[i][j].material.color.setHex(game.fullField || j<game.judge.tickets[i].length?0x12efaa:0xffce37)
-      for(const {group,s:at} of pickups){
+      sparks.count=0
+      for(const [row,{group,s:at}] of pickups.entries()){
         group.visible=!home && (!preview || inspect) && !!game.powers.rows.length && (at-s)*sign>-5 && (at-s)*sign<184
-        if(group.visible) for(let i=0;i<group.children.length;i+=2){
+        if(!group.visible)continue
+        const yaw=point(at).yaw
+        for(let i=0;i<group.children.length;i+=2){
           const pack=group.children[i]
-          pack.rotation.y=-point(at).yaw+.42*Math.sin(anim*2+i)
-          pack.children[0].rotation.z=-.53+.28*Math.sin(anim*4+i)
+          const age=game.powers.pickupAge(row,i/2,visualTick)
+          pack.visible=group.children[i+1].visible=age>=tune.pickupRespawn
+          if(pack.visible){
+            pack.rotation.y=-yaw+.42*Math.sin(anim*2+i)
+            pack.children[0].rotation.z=-.53+.28*Math.sin(anim*4+i)
+          }else if(!reduce && age>=0 && age<tune.pickupPop){
+            const u=age/tune.pickupPop,spread=.27+1.04*u
+            for(let n=0;n<pickupParticles && sparks.count<pickupSparkLimit;n++){
+              const angle=n*2*Math.PI/pickupParticles+i*.21
+              particle.position.set(pack.position.x+Math.cos(angle)*spread,pack.position.y+.44*Math.sin(Math.PI*u),pack.position.z+Math.sin(angle)*spread)
+              particle.rotation.set(.6+2*u,angle,angle)
+              particle.scale.setScalar(1.8*(1-u))
+              particle.updateMatrix()
+              sparks.setMatrixAt(sparks.count,particle.matrix)
+              sparks.setColorAt(sparks.count++,tint.setHex(n%2?0xbffff6:0xffcd56))
+            }
+          }
         }
       }
-      sparks.count=0
 
       for(const k of game.field){
         const {group,body,shade,wheels,gear,launcher,checks,frost,flames,pulse,shield,trunk,marker,reaction}=karts[k.body]

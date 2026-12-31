@@ -47,9 +47,13 @@ Both localhost windows work with Wi-Fi disconnected. Use the same hostname and p
 
 Esc goes back and M toggles mute. The race accelerates automatically. The HUD shows which item is held and when the special is ready.
 
+Pickup rows have four cases. Each case respawns 1.5 seconds after collection. When racers reach the same case in one simulation tick, the first crossing gets it. Skidney’s Sleet Feet freezes a rival for half a second. The updated pickup rules and effects come from the fuller game. [Upstream revision](https://github.com/ChimdumebiNebolisa/last-ones-luggage/tree/00d8a78184570e6a2a86cc887ca9e9b7fea27532)
+
 ## Daily winning times
 
 Only a valid first-place result qualifies. A focus loss, pause, graphics interruption or live frame gap above 250 ms makes the current attempt unranked. Restart for a fresh attempt. All six tracks use the existing competitive Open Race seed 9. The selected driver and buggy affect race time.
+
+The current board uses race rules 12.0. Times earned under earlier rules are kept in their original local storage.
 
 The game saves a qualifying win immediately as GUEST. A winner in the top 20 can add up to three letters or digits on the result screen. The leaderboard ranks each track separately for the booth device’s local calendar day. It uses exact crossing time, then completion timestamp and run ID for ties. Displayed times have three decimals. IndexedDB keeps the board across reloads and main-menu resets. A localStorage mirror provides the last committed copy. If IndexedDB is unavailable, new scores are held in the playing tab for that session and the display shows when shared storage is unavailable. Clearing the browser’s site data removes saved times.
 
@@ -61,7 +65,7 @@ Keep [third-party notices](public/NOTICES.md) and the accompanying licenses with
 
 ## Verification
 
-- Node 24 and npm built the static dist. All 213 tests passed across 17 suites with two workers. The Firebase emulator, retired cloud and Relay entry suites were omitted. Race simulation, renderer, course, item, driver and input modules matched the pinned Git blobs.
-- Simulation checks covered all 96 setups and produced valid wins on each track. Chromium verified the offline loop with off-origin requests blocked, including 49.433 s and 50.796 s wins, a 16.637 s survival result, an interrupted attempt, cleanup between players, keyboard and emulated touch, initials, persistence, live monitor updates and local-day rollover. The full static build is about 62 MB with all radio tracks.
+- On the initial standalone release, Node 24 and npm built the static dist and all 213 tests passed across 17 suites. The Firebase emulator, retired cloud and Relay entry suites were omitted. The pickup update replaces the relevant race simulation, renderer, course, item and driver code with the fuller game’s rules 12.0 implementation.
+- Under rules 12.0, all 217 tests passed with one worker and a 12-second per-test limit. Simulation checks covered all 96 setups and produced valid wins on each track. Chromium verified the offline loop with off-origin requests blocked, including 49.460 s and 49.319 s wins, a 16.955 s survival result, an interrupted attempt, cleanup between players, keyboard and emulated touch, initials, persistence, live monitor updates and local-day rollover. The full static build is about 62 MB with all radio tracks.
 - Chromium started Balanced WebGL 2 on Intel Iris Xe through Direct3D 11. The portable smoke test also exercised the existing Canvas fallback. A physical controller was unavailable for verification.
 - IntelliJ IDEA 2026.3.2 ran its command-line inspections against this project’s race source. An inspection flagged a redundant Boolean conversion in the rear-view input check, which was simplified. The inspection report is saved with the local booth evidence. This records actual JetBrains usage without making a contest eligibility determination. [IntelliJ inspection workflow](https://www.jetbrains.com/help/idea/command-line-code-inspector.html)

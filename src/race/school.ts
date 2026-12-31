@@ -17,7 +17,7 @@ const descriptions=[
   'Get a burst of speed and recover faster from a crash or suitcase hit. Use it to get back up to speed after a hit or pull ahead out of a bend. A Heavy Trunk still weighs you down.',
   'Launch your kart into the air and steer over traffic, spills and loose bags. Time your hop to clear a chasing suitcase. You need to be on the ground to take off.',
   'You’re invulnerable to attacks from power-ups and specials for 4 seconds.',
-  'Freeze the closest rival ahead in place for one second. If you’re leading, freeze the closest rival behind instead. It works at any distance, even at gates. A bubble shield or Hugh’s active special can stop it.'
+  'Freeze the closest rival ahead in place for half a second. If you’re leading, freeze the closest rival behind instead. It works at any distance, even at gates. A bubble shield or Hugh’s active special can stop it.'
 ]
 export const specialCards:Card[]=roster.map((r,i)=>[r.boost,descriptions[i],[
   [i===1?'Air control lasts up to':i===3?'Freeze duration':'Effect duration',seconds(r.ticks)],['First use after',seconds(specialReady)],['Cooldown',seconds(specialCooldown)]

@@ -84,6 +84,7 @@ it('allows two drivers to collect their own items from the same row',()=>{
   r.powers.rows=[[93,0,2]]
   for(const k of [a,b]){
     k.power.slot=0;k.prev=92.9;k.s=93.1
+    k.d=k.lateral=k===a?0:2
     expect(r.powers.collect(k,r.field,20)).toBe(true)
     expect(k.power.cluster).toBe(1)
     expect(k.power.slot).toBeGreaterThan(0)

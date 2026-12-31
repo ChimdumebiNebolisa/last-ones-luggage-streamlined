@@ -10,7 +10,7 @@ export function defensive(item:number){
 export const clusters=standardRows
 export const tune={coffee:84,bubble:300,immunity:75,slip:42,drag:90,hit:28,trap:260,range:29,
   radius:5,wave:30,pulse:20,push:10.5,shotSpeed:37,shotLife:138,homing:3.4,dragCost:2.8,
-  stripLength:14,stripLife:120,stripLead:1.6,stripWidth:2.9,stripBoost:12,
+  stripLength:14,stripLife:120,stripLead:1.6,stripWidth:2.9,stripBoost:12,pickupRespawn:90,pickupPop:12,
   exitDistance:3.3,barrierLife:180,barrierHit:26,swap:30,swapRange:18}
 export function shoveWeight(wave:number){
   return Math.min(1,wave/22)
@@ -124,18 +124,30 @@ export class Powers {
   strips=pool()
   barriers=pool()
   private streams:number[]
+  private takenAt:number[][]=[]
   rows:number[][]
   constructor(seed:number,rows=clusters){
     this.rows=rows
     this.streams=[1,2,3,4].map(i=>Math.imul(seed+1,0x9e3779b1)^Math.imul(i,0x51ed270b))
   }
-  collect(k:Kart,field:Kart[],tick:number){
-    const p=k.power,c=this.rows[p.cluster]
+  pickupAge(row:number,box:number,tick:number){
+    return tick-(this.takenAt[row]?.[box]??-Infinity)
+  }
+  collect(k:Kart,field:Kart[],tick:number,road=standard){
+    const p=k.power,row=p.cluster,c=this.rows[row]
     if(!c || k.s<c[0]) return false
     p.cluster++
     if(p.slot || k.prev>=c[0] || k.height>1.2) return false
     const d=mix(k.lateral,k.d,(c[0]-k.prev)/(k.s-k.prev))
-    if(!c.some((x,i)=>i>0 && Math.abs(x-d)<=1.38)) return false
+    let box=-1,distance=Infinity
+    for(let i=1;i<c.length;i++){
+      if(road.separated(c[0]) && (d<road.divider[2])!==(c[i]<road.divider[2]))continue
+      const gap=Math.abs(c[i]-d)
+      if(gap<distance){distance=gap;box=i-1}
+    }
+    if(distance>1.38 || this.pickupAge(row,box,tick)<tune.pickupRespawn)return false
+    const taken=this.takenAt[row]??=[]
+    taken[box]=tick
     this.grant(k,field,tick)
     return true
   }

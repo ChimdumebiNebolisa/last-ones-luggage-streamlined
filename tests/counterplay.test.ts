@@ -139,7 +139,7 @@ it('makes Hugh invulnerable to pickups for exactly four seconds, without spendin
   expect(k.timer).toBe(0)
   expect(k.power.drag).toBeGreaterThan(0)
 })
-it('freezes exactly one rival for one second across the course, through gate and item immunity',()=>{
+it('freezes exactly one rival for half a second across the course, through gate and item immunity',()=>{
   const r=scene(3,450),[k,a,b]=r.field
   a.s=a.prev=1082
   b.active=true;b.s=b.prev=1077;b.d=b.lateral=3
@@ -147,7 +147,7 @@ it('freezes exactly one rival for one second across the course, through gate and
   b.control.steer=1
   r.step({...coast,boost:true})
   const position=[b.s,b.d,b.height]
-  expect(freezeTicks).toBe(60)
+  expect(freezeTicks).toBe(30)
   expect([a.power.freeze,b.power.freeze]).toEqual([0,freezeTicks])
   expect(r.facts.find(f=>f.signature===3 && f.outcome==='hit')).toMatchObject({target:2,duration:freezeTicks})
   for(let t=1;t<freezeTicks;t++)r.step(coast)

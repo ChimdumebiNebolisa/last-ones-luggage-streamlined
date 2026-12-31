@@ -1,6 +1,6 @@
-export const rules='10.0'
+export const rules='12.0'
 export const specialReady=300,specialCooldown=900
-export const freezeTicks=60
+export const freezeTicks=30
 export const drivers=[
   {name:'Carrie On',car:'Excess Baggage',color:0xff571e,boost:'Priority Boarding',ticks:72,
     body:[8,8,9,5,6,9,5],
@@ -16,7 +16,7 @@ export const drivers=[
     storyCar:'The dent in the bumper is older than the airport. Maintenance paints around it.'},
   {name:'Skidney',car:'Cold Feet',color:0x36ebc4,boost:'Sleet Feet!',ticks:freezeTicks,
     body:[5,5,8,7,9,7,9],
-    story:'Skidney practises in the walk-in freezer before breakfast.',
+    story:'Skidney practises drifting on the airport’s icy service roads so he can take corners at speed. He calls it warming up.',
     storyCar:'Someone swapped the de-icer for a pair of slush machines.'}
 ]
 export function tuneStats([speed,accel,handling,strength,stability,recovery,grip]:number[]){

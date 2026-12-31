@@ -334,12 +334,22 @@ export class Race {
       }
     }
     this.powers.collide(this)
-    for(const k of field) if(k.active){
-      if(this.powers.collect(k,field,tick)){
+    let approaching:{kart:Kart,fraction:number}[]|undefined
+    for(const k of field)if(k.active){
+      const row=this.powers.rows[k.power.cluster]
+      if(row && k.s>=row[0]){
+        const fraction=k.prev>=row[0]?0:(row[0]-k.prev)/(k.s-k.prev)
+        ;(approaching??=[]).push({kart:k,fraction})
+      }
+    }
+    if(approaching)for(const {kart:k} of approaching.sort((a,b)=>a.fraction-b.fraction || a.kart.priority-b.kart.priority)){
+      if(this.powers.collect(k,field,tick,road)){
         this.log('picked up',k.id,-1,k.power.slot)
         k.stats.pickups++
         this.events.push({cue:'pickup',id:k.id})
       }
+    }
+    for(const k of field) if(k.active){
       if(tick>60)for(const a of field) if(a.active && a!==k){
         const i=k.id*4+a.id
         if(k.s<a.s-.18)this.passes[i]=1

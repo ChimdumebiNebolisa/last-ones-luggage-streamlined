@@ -147,6 +147,7 @@ try{
 
   await d.click('#start')
   await d.click('#pilot3')
+  assert.match(await page.locator('.abilityCard').textContent(),/Freeze duration.*0\.5 s/)
   await d.click('#body2')
   await d.click('#road4')
   await d.click('#openRace')
@@ -169,7 +170,7 @@ try{
   assert.equal(await page.locator('#road0').getAttribute('aria-pressed'),'true')
   await d.click('#road5')
   await d.click('#openRace')
-  await finish(replay(9,5),1)
+  await finish(replay(5,5),1)
   await page.getByText('Daily track rank #1',{exact:false}).waitFor()
   assert.equal(await rows.count(),1)
   await monitor.locator('#monitorBoard select').selectOption({index:5})

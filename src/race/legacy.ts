@@ -279,11 +279,26 @@ export function legacy(image:HTMLImageElement){
       }
     }))
     for(const [s,d] of bags) at(s,d,()=>box('#f45622',0,0,1.15,.95))
-    for(const [s,...ds] of clusters) for(const d of ds) at(s,d,()=>{
-      box('#962ef2',0,-.36,1.16,.93)
-      box('#34ffcc',.45,-.91,.28,.48)
-      ctx.fillStyle='white';ctx.font='bold .82px Arial';ctx.fillText('?',-.22,-.53)
-    })
+    for(const [row,cluster] of clusters.entries()){
+      for(let i=1;i<cluster.length;i++){
+        const age=game.powers.pickupAge(row,i-1,visualTick)
+        if(age<tune.pickupRespawn && (reduce || age<0 || age>=tune.pickupPop))continue
+        at(cluster[0],cluster[i],()=>{
+          if(age>=tune.pickupRespawn){
+            box('#962ef2',0,-.36,1.16,.93)
+            box('#34ffcc',.45,-.91,.28,.48)
+            ctx.fillStyle='white';ctx.font='bold .82px Arial';ctx.fillText('?',-.22,-.53)
+          }else{
+            const u=age/tune.pickupPop,r=.28+1.05*u
+            ctx.globalAlpha=1-u
+            for(let j=0;j<6;j++){
+              const angle=j*Math.PI/3+i*.21
+              box(j%2?'#bffff6':'#ffcd56',Math.cos(angle)*r,-.9+Math.sin(angle)*r,.16,.15)
+            }
+          }
+        })
+      }
+    }
     for(const b of game.powers.barriers)if(b.life)for(const side of [-1,1]){
       const edge=side*7.2,gap=b.d+side*2
       at(b.s,(edge+gap)/2,()=>box('#ff423a',0,0,Math.abs(edge-gap),.94))
