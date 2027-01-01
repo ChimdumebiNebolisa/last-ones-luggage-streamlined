@@ -448,8 +448,10 @@ function hud(){
   const hideMarker=game.tick>64 || rear
   if($('you').hidden!==hideMarker)$('you').hidden=hideMarker
   if(game.tick<=64){
-    const width=Math.max(.65,Math.min(2.5,innerWidth/innerHeight))
-    $('you').style.left=50+game.road.spawn[game.setup.lane]*5.7/width*(1-game.tick/100)+'%'
+    // Canvas follows the player. WebGL starts wide and limits its field of view on narrow screens.
+    const width=Math.max(1.06,Math.min(2.5,innerWidth/innerHeight))
+    const lane=main.dataset.renderer==='legacy'?0:game.road.spawn[game.setup.lane]
+    $('you').style.left=50+lane*5.7/width*(1-game.tick/100)+'%'
   }
   const reason=p.slot>2 && !p.swap?aim(game,k).reason:''
   const caption=p.swap?'Swapping…':reason?itemReason(reason)+'. Use it to clear the slot':p.slot?'Ready':''

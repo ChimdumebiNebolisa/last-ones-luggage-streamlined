@@ -61,6 +61,9 @@ const start=async()=>{
   assert.match(await cue.textContent(),/Hold either side to steer/)
   const tip=await cue.boundingBox(),signal=await lights.boundingBox()
   assert.ok(tip && signal && tip.y+tip.height<=signal.y,'Steering tip must clear the starting lights')
+  const marker=await page.locator('#you').boundingBox()
+  assert.ok(marker && signal.y+signal.height<=marker.y,'Starting lights must clear the player marker')
+  assert.ok(Math.abs(marker.x+marker.width/2-page.viewportSize().width/2)<1,'Canvas centers the player kart')
   await d.ready()
   await d.wait('play')
 }

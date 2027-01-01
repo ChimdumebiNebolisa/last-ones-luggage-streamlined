@@ -14,13 +14,15 @@ We checked that diagnosis in Chromium. The cue was already there. The game popul
 
 | Before | After |
 | --- | --- |
-| ![The touch tip covers the red light and Ready sign](docs/evidence/grid-before.jpg) | ![The tip and red Ready light are both visible](docs/evidence/grid-after.jpg) |
+| ![The tip covers the red light and part of the YOU marker is off screen](docs/evidence/grid-before.jpg) | ![The tip and Ready light are visible, with YOU above the orange kart](docs/evidence/grid-after.jpg) |
 
 Both images show the same moment in Quick Race using a 390 × 844 emulated touch screen.
 
 We put the tip and lights in [one vertical layout](src/race/style.css) with a six-pixel gap. The [steering cue](src/race/game.ts) follows the active controls, including a switch to a controller during the countdown. The race still starts on the same tick.
 
-The [mobile browser test](scripts/booth-mobile.mjs) failed against the old build and passed after the change. We checked seven viewport sizes from 568 × 320 landscape to 1920 × 1080, including two portrait phones. The next question needs real players. Can more people steer through the first bend without clipping a rail or asking for help?
+The screenshots also showed a second problem. The orange **YOU** marker pointed off the left edge of the phone. The Canvas camera centers the player, while the 3D camera starts with a view of all four lanes. The marker now follows the camera in use and stays clear of the lights.
+
+The [mobile browser test](scripts/booth-mobile.mjs) failed against the old build and passed after the change. We checked the countdown in Canvas and WebGL at ten viewport sizes, from 320 × 568 to 1920 × 1080. The next question needs real players. Can more people steer through the first bend without clipping a rail or asking for help?
 
 ## Why a faster race failed a test
 
