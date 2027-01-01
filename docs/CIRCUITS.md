@@ -1,4 +1,6 @@
-# Flight records and circuit validation
+# Archived formation flight records and circuit validation
+
+This record covers the formation prototype’s circuit upgrade and its historical engine tests. The [current booth edition](../README.md) uses a separate racing simulation.
 
 ## What stayed the same
 
@@ -30,7 +32,7 @@ On Convergence, gates three and six assign marked pads to flights. A wrong ident
 
 ## Reproduce the engine evidence
 
-From the repository root with locked dependencies and Node 24, run the following. The first command compares committed data to fresh computation. The second rewrites only the new simulated ladder and route archive when regenerating them intentionally.
+The historical formation checkout used Node 24 and locked dependencies for these commands. The first command compares committed data to fresh computation. The second rewrites only the new simulated ladder and route archive when regenerating them intentionally.
 
 ```sh
 npm test -- tests/core.test.ts tests/preservation.test.ts tests/circuits.test.ts

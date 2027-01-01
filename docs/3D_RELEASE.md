@@ -1,4 +1,6 @@
-# Archived Alpine preview
+# Archived Alpine formation-game preview
+
+This protected preview and its verification archive cover the earlier YOUx3 formation game. The setup and checks below belong to the preview checkout. [Current booth build instructions](../README.md#build-and-verify)
 
 This document records the formation preview. Follow the [campaign instructions](../README.md) for the current game, production policy and recovery.
 
@@ -95,7 +97,7 @@ This is delay from scripted key dispatch to the next changed position seen in a 
 
 ### Recheck and decide
 
-See [README](../README.md) for setup. With the built game running on loopback, run checks individually. Copy the supplemental scripts from the verification ZIP to `output/` in a checkout. Use separate control and preview dist directories for the paired check.
+The recorded setup ran the preview build on loopback, with supplemental scripts from the verification ZIP in `output/`. The paired check used separate control and preview build directories.
 
 ```sh
 node scripts/graphics-layouts.mjs "http://127.0.0.1:4174/?graphics=balanced" mobile-final

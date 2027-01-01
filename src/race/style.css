@@ -25,6 +25,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { 
 #loading { position:absolute; inset:0; background:radial-gradient(ellipse at center,#15395a,var(--ink) 75%); padding:1em; align-content:center; text-align:center; overflow:auto }
 .wordmark { display:inline-block; font:800 clamp(23px,5vw,64px)/1 var(--title); text-transform:uppercase; transform:skew(-8deg); letter-spacing:-.02em }
 .wordmark em { font-style:normal; color:var(--sun) }
+.edition { display:block; font-size:clamp(12px,.5em,20px); line-height:1.1; letter-spacing:.08em; margin-top:.28em }
 .departures .wordmark { font-size:1.26em }
 .departures { flex-wrap:wrap }
 #loading svg { display:block; margin:2vh auto; max-width:85%; max-height:32vh }

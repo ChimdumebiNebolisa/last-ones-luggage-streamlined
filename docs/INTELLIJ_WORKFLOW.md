@@ -1,4 +1,6 @@
-# Debugging Flight 009 in IntelliJ IDEA
+# Archived IntelliJ IDEA work on the full game
+
+These Flight 009 debugger, test and Firebase notes cover the separate full-game line, including work based on `70c68a4`. Test counts describe the individual checkpoints below. The submitted booth edition’s IntelliJ IDEA and read-only Codex-in-Air work is documented in the [workflow story](../AI_SHOWCASE.md).
 
 ## A glance after the block
 
@@ -23,13 +25,13 @@ Codex operated IntelliJ for the regression example, item helper edits, debugger 
 
 ## Local checks and Firebase boundaries
 
-Run `npm test`, `npm run build` and `npm run test:firebase` separately. The emulator project is demo-youx3-test. It uses loopback Auth and Firestore. A local Google chooser simulation covered cancellation, profile sync, an interrupted race, sign-out, a second identity and deletion. This does not validate production Google login.
+The full-game checkout ran `npm test`, `npm run build` and `npm run test:firebase` separately. The emulator project is demo-youx3-test. It uses loopback Auth and Firestore. A local Google chooser simulation covered cancellation, profile sync, an interrupted race, sign-out, a second identity and deletion. This does not validate production Google login.
 
-The dedicated Firebase project is lol-last-ones-luggage on Spark. The Google provider is enabled. Firestore uses us-east1 and denies all direct client reads and writes. The production API uses a Google workload identity pool bound to the youx3 production subject, project ID and team ID. The server reads the public web configuration on demand. Opening the passport starts the sign-in setup. Guest play has no cloud dependency. No service account key is required. The VITE_RACE_FIREBASE override is reserved for the isolated browser harness. The local preview serves the guest game.
+The historical configuration used the dedicated Firebase project lol-last-ones-luggage on Spark. The Google provider is enabled. Firestore uses us-east1 and denies all direct client reads and writes. The production API uses a Google workload identity pool bound to the youx3 production subject, project ID and team ID. The server reads the public web configuration on demand. Opening the passport starts the sign-in setup. Guest play has no cloud dependency. No service account key is required. The VITE_RACE_FIREBASE override is reserved for the isolated browser harness. The local preview serves the guest game.
 
-Keep the production API separate from the Relay emulator. Do not deploy the Relay test rules to the racing database. A production deployment still needs an end-to-end identity check. Verify the support name, Google consent, profile isolation, saved progress, read-only score views, sign-out and handoff with test identities before announcing online features. Never publish test scores.
+The historical handoff kept the production API separate from the Relay emulator and its rules. It recorded the need for an end-to-end identity check with test identities, covering the support name, Google consent, profile isolation, saved progress, read-only score views, sign-out and handoff. Test scores were to stay private.
 
-Each verified attempt records its board, rules and setup, uses server time bounds and verifies input through the race simulation. Championship rounds advance transactionally. A server identity and replay constrain submissions but cannot prove the absence of all interruptions or automation. Validate the configured service with isolated identities before enabling public results.
+Each verified attempt records its board, rules and setup, uses server time bounds and verifies input through the race simulation. Championship rounds advance transactionally. A server identity and replay constrain submissions but cannot prove the absence of all interruptions or automation. The handoff called for isolated-identity verification before enabling public results.
 
 ## Course and podium checkpoint
 

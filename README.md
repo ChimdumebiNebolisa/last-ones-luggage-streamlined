@@ -1,21 +1,35 @@
-# Last One’s Luggage! · Streamlined
+# Last One’s Luggage!
 
-Four racers, two elimination gates and one seat. **Quick Race** starts Gate Expectations with Carrie On and Excess Baggage. **Standard Race** opens the six-track picker. Choose a track, then press **Race**. The Driver and Vehicle tabs offer four choices each. **Race Again** keeps your setup. **Next Player / Main Menu** clears the setup, inputs and initials and keeps device preferences and committed times.
+<sub>Carry-On Edition</sub>
 
-Every race and retry opens with a 3.6-second boarding screen. The first tip covers steering. Later tips cover power-ups, your driver’s special, elimination gates, rear view and the selected track. The race clock starts at **Go**.
+- [**Play the game**](https://last-ones-luggage-streamlined.vercel.app/)
+- [**Official Gameplay Trailer**](https://youtu.be/AvOZ16Hl8_U)
+- [**Implementation Showcase**](https://youtu.be/6DVlhxzbgXQ)
+- [**Devpost submission**](https://devpost.com/software/last-one-s-luggage)
+
+A single-player airport kart mini-game built for quick turns at a Cloud9 event booth. Race three autonomous opponents for the last seat on Flight 009. The last racer through each of two elimination gates gets packed into a suitcase. Use track pickups and your driver’s rechargeable special to reach the plane first. No account is required.
+
+## Race modes
+
+**Quick Race** starts Gate Expectations with Carrie On and Excess Baggage. **Standard Race** opens the six-track picker. Choose a track, then press **Race**. The Driver and Vehicle tabs offer four choices each. **Race Again** keeps your setup. **Next Player / Main Menu** clears the setup, inputs and initials and keeps device preferences and committed times.
+
+Choose Carrie On, Captain Crumbs, Hugh Turn or Skidney, and pair them with Excess Baggage, Frequent Flyer, Ram Van or Cold Feet. The six tracks are Gate Expectations, Carousel 6, Last Connection, Terminal Rush, Frozen Freight and Duty Free-for-All.
+
+Every race and retry opens with a 3.6-second boarding screen. The initial race after loading teaches steering with the active controls. Subsequent races rotate tips about power-ups, your driver’s special, elimination gates, rear view and the selected track. The race clock starts at **Go**.
 
 ## Build and verify
 
-Use Node 24 and npm. Run from the repository root.
+Use Node.js 24 with npm and Python 3 for the static server. Run from the repository root. Install Playwright’s Chromium before running the browser checks.
 
 ~~~powershell
 npm ci
+npx playwright install chromium
 npm test -- --maxWorkers=1 --testTimeout=60000
 npm run build
 python -m http.server 4173 --bind 127.0.0.1 --directory dist
 ~~~
 
-The build type-checks and writes a self-contained `dist` directory. With the server running and Playwright Chromium installed, run the two browser checks from a second terminal.
+The build type-checks and writes a self-contained `dist` directory. With the static server running, run the three browser checks from a second terminal. The Balanced check requires a browser environment that can initialize WebGL 2.
 
 ~~~powershell
 node scripts/booth-race.mjs
@@ -23,7 +37,7 @@ node scripts/booth-mobile.mjs
 node scripts/booth-race.mjs http://127.0.0.1:4173/ balanced
 ~~~
 
-The first two checks exercise the static build with off-origin requests blocked. The first uses Legacy Canvas for portability. The third requests Balanced WebGL 2. The tests drive the actual simulation and use a controlled frame clock. Evidence is written under `output/`.
+All three checks block off-origin requests. The first runs the race suite in Legacy Canvas, the second exercises emulated mobile controls and layout, and the third runs the race suite in Balanced WebGL 2. These functional checks drive the actual simulation with a controlled frame clock. They measure behavior under scripted input. Evidence is written under `output/`.
 
 ## Booth setup
 
@@ -57,8 +71,8 @@ The local day's top 20 for each track are ordered by exact crossing time, then c
 
 ## Release and attribution
 
-Auto starts in Balanced WebGL 2 on supported hardware. Graphics settings and the Canvas fallback remain available. [Cloud9 release evidence and submission draft](docs/CLOUD9.md) · [Build methodology](AI_SHOWCASE.md)
+Auto starts in Balanced WebGL 2 on supported hardware. Graphics settings and the Canvas fallback remain available. [Cloud9 submission and test evidence](docs/CLOUD9.md) · [JetBrains workflow story](AI_SHOWCASE.md)
 
-The original game code is available under the [MIT License](LICENSE). Bundled libraries, fonts and radio tracks retain their own terms. Keep the [third-party notices and CC0 credits](public/NOTICES.md) with the build. [Source code](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) · [Production game](https://last-ones-luggage-streamlined.vercel.app/)
+The original game code is available under the [MIT License](LICENSE). Bundled libraries, fonts and radio tracks retain their own terms. Keep the [third-party notices and CC0 credits](public/NOTICES.md) with the build. [Source code](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined)
 
-On Windows 11 with Intel Iris Xe and Balanced WebGL 2, eight of ten real-time sessions finished, including a 49.607 s win shown on the second display. Two frame gaps triggered unranked pauses. See the [release evidence](docs/CLOUD9.md#release-qualification) for the baseline comparison and remaining hardware checks.
+On December 31, 2026, a desktop-polish candidate completed eight of ten real-time browser sessions on a Windows 11 PC with Intel Iris Xe. Two sessions triggered protective pauses. The [release evidence](docs/CLOUD9.md#release-qualification) records the baseline, setup and limits.

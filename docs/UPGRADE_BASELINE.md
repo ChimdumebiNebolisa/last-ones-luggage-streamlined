@@ -1,6 +1,6 @@
-# Upgrade baseline
+# Archived formation upgrade baseline
 
-The starting point was private main at df7e990, tag v0.2.0 and production deployment dpl_F5iXJSTinb6JMaPTv827XmfQxSDd. The two served JavaScript files matched local dist by SHA-256. Vercel retained this build while we worked on upgrade/v3. The original test suite passed 15/15. See [the trace comparison](CIRCUITS.md) for the exact canonical representation and [the original study](PROTOTYPE_DECISION.md) for historical evidence.
+This record covers the YOUx3 formation upgrade before the booth racer. The historical starting point was the formation repository’s private main at df7e990, tag v0.2.0 and production deployment dpl_F5iXJSTinb6JMaPTv827XmfQxSDd. The two served JavaScript files matched local dist by SHA-256. Vercel retained this build while we worked on upgrade/v3. The original test suite passed 15/15. See [the trace comparison](CIRCUITS.md) for the exact canonical representation and [the original study](PROTOTYPE_DECISION.md) for historical evidence.
 
 | Before | Release check |
 |---|---|

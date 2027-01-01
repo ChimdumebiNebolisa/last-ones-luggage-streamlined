@@ -69,7 +69,7 @@ export function display(){
   const main=document.querySelector('main')!
   main.className='display'
   main.dataset.state='display'
-  main.innerHTML='<div class="departures"><h1 class="wordmark">Last One’s <em>Luggage!</em></h1></div>'+
+  main.innerHTML='<div class="departures"><h1 class="wordmark">Last One’s <em>Luggage!</em><span class="edition">Carry-On Edition</span></h1></div>'+
     '<div id="monitorBoard"></div>'
   leaderboard(main.querySelector('#monitorBoard')!,new Records(),true)()
 }

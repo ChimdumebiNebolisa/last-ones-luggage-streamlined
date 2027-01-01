@@ -1,6 +1,8 @@
-# 3D reference build
+# Archived formation-game 3D baseline
 
-The clean local checkout, origin/main and the Vercel Git deployment at [youx3.vercel.app](https://youx3.vercel.app/) all identified **533faef6897bd80e09ac7e28bf85e9ef47f6372a**, v0.3.0. Production was READY, deployment `dpl_H68VkG3dQ36c8bf57SyhbAa4hosS` ([immutable deployment](https://youx3-a68dfwz2z-chimdumebinebolisagmailcoms-projects.vercel.app)). Keep this deployment for rollback. A detached worktree at that SHA supplied the control build. The feature branch is `upgrade/alpine-3d`.
+This reference predates the booth racer. It records the YOUx3 formation build served at the time of capture. [Current booth build instructions](../README.md#build-and-verify)
+
+At the time, the clean local checkout, origin/main and the Vercel deployment at `youx3.vercel.app` all identified **533faef6897bd80e09ac7e28bf85e9ef47f6372a**, v0.3.0. Production was READY, deployment `dpl_H68VkG3dQ36c8bf57SyhbAa4hosS` ([immutable deployment](https://youx3-a68dfwz2z-chimdumebinebolisagmailcoms-projects.vercel.app)). The notes retained this deployment for rollback. A detached worktree at that SHA supplied the control build. The feature branch was `upgrade/alpine-3d`.
 
 ## Source inventory
 

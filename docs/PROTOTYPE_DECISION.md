@@ -1,4 +1,6 @@
-# Formation prototype decision
+# Archived formation prototype decision
+
+This decision record covers the continuous and sector-based YOUx3 formation layouts. [Current Cloud9 booth edition](../README.md)
 
 **GO with A provisionally.** Its completed keyboard run returned to the start screen 20.4 seconds sooner, with two transitions instead of eight. Both courses supported full scores, meaningful route choices and recovery. A keeps one course and both recordings in play until the end.
 
@@ -44,11 +46,11 @@ Both online strategies saw the same 145-tick preview and recorded pad occupancy.
 
 After preserving one or two noisy passes per sector, a bounded search steered the remaining passes. A reached median trio counts of 4 and 3 respectively (10th percentiles 3 and 2). B reached 7 and 5 (10th percentiles 6 and 4). These are witnessed continuations, with no guarantee of optimality.
 
-## Reproduce
+## Historical reproduction commands
 
 Commit `2923401` preserves the comparison scripts and captures. Recording preceded an equivalent rewrite of the demo skip loop for TypeScript. The captures document the prototype UI. Later presentation changes need separate checks.
 
-After `npm ci` with Chromium available to Playwright, run these commands from the repository root.
+The comparison used the following commands from the prototype checkout, after `npm ci` and `npx playwright install chromium`.
 
 ```sh
 npm run compare
@@ -56,4 +58,4 @@ npx vite build --mode comparison --outDir output/comparison
 npm run preview -- --outDir output/comparison --port 4176 --strictPort
 ```
 
-In another terminal, run `npm run browser -- http://127.0.0.1:4176 A` and repeat with `B`. New captures go under `output/playwright/`. Browser timings will vary.
+A second terminal ran `npm run browser -- http://127.0.0.1:4176 A` and repeated it with `B`. Captures went under `output/playwright/`.

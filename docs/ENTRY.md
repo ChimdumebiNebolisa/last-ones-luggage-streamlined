@@ -1,10 +1,18 @@
-# Last One’s Luggage!
+# Booth handoff
 
-[Board Flight 009](https://youx3.vercel.app/) · [Departures board](https://youx3.vercel.app/?display) · [Source](https://github.com/ChimdumebiNebolisa/last-ones-luggage)
+[Play the booth edition](https://last-ones-luggage-streamlined.vercel.app/) · [Spectator leaderboard](https://last-ones-luggage-streamlined.vercel.app/?display) · [Cloud9 submission and videos](CLOUD9.md)
+
+Start with **Quick Race** for the default track and setup, or use **Standard Race** to choose a track, driver and buggy. **Race Again** keeps the same setup. Use **Next Player / Main Menu** to hand off to the next player. Keep the game and spectator window on the same origin and in the same browser profile. The spectator shows the local day’s committed winning times.
+
+For an offline booth, use the [localhost setup](../README.md#booth-setup). The [independent playtest plan](CLOUD9.md#independent-playtest-plan) covers this edition.
+
+## Historical full-game handoff plan
+
+The following demo, workflow and participant worksheet were drafted for the separate full-game edition that used `youx3.vercel.app`. See its [archived release record](RACE_RELEASE.md).
 
 Four drivers race across Mount Mayday International for the last seat on Barely Air Flight 009. In Standard Race, the last driver through each elimination gate becomes a suitcase. Every driver has their own rechargeable Special. Collect cases on the course to use power-ups such as Personal Space, which pushes rivals away from you.
 
-## Booth demo · 2 min 35 s
+### Full-game demo plan (2:35)
 
 Use a real run for each shot. Keep the live positions and gate distances visible. Record a new attempt if the intended event doesn't happen.
 
@@ -17,11 +25,11 @@ Use a real run for each shot. Keep the live positions and gate distances visible
 | 120–145 s | Cut to the departures board as a rival gets packed. Hand off with Next player and show the fresh grid. |
 | 145–155 s | End on the race URL. Leave time for the next player to press Race. |
 
-## Optional workflow story
+### Proposed full-game workflow story
 
 Show the failing mirror check first. Freeze the debugger on ticks 106 and 128. Cut to the corrected prompt, then show the successful shield. End on the lap-two comparison in the [development notes](INTELLIJ_WORKFLOW.md). Keep the bonus story separate from the main 155-second game demo. Review usernames and local paths before sharing any recording.
 
-## Ten first-time players
+### Proposed first-time player worksheet
 
 Ask each person to try the game and leave it ready for the next person. Give no instructions about the controls. Observe through the first result before prompting. Ask who was hit, who got cut and what the bag does. Leave a cell blank if the situation didn't happen. Record no names.
 
@@ -40,6 +48,6 @@ Ask each person to try the game and leave it ready for the next person. Give no 
 
 Internal targets are eight of ten understanding both cut and bag and six of ten choosing to retry. No human observations have been recorded for this build.
 
-## Owner review before entry
+### Pre-entry review checklist
 
-Check eligibility, registration, category, deadlines and media requirements against the [current event brief](https://cloud9.devpost.com/details/submission-specifics) and [rules](https://cloud9.devpost.com/rules). Confirm licensing, visibility, [asset rights and attribution](../public/NOTICES.md) and the actual JetBrains work you can demonstrate for this entry. The historical [IDE evidence](../AI_SHOWCASE.md) concerns an earlier game. This handoff grants no license and makes no submission.
+The historical checklist called for reviewing eligibility, registration, category, deadlines, media, licensing, visibility, attribution and the IDE work available to demonstrate. Its [IDE evidence](INTELLIJ_WORKFLOW.md) concerns the full game. [Event brief](https://cloud9.devpost.com/details/submission-specifics) · [Rules](https://cloud9.devpost.com/rules)

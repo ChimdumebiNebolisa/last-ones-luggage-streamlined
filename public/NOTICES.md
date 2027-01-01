@@ -11,7 +11,7 @@ Keep this file and the accompanying `licenses/` directory with the distributed b
 
 Both Barlow packages include the same license from The Barlow Project Authors. The browser loads the WOFF2 fonts locally.
 
-The original hovercraft, deck, gates and structures are built locally from project code. The distant alpine panorama is original generated scenery. Historical Phaser and bundled component notices remain in licenses/ for prior builds.
+The booth edition builds its luggage karts, airport structures and gates from project code and uses the Mount Mayday SVG backdrop. The hovercraft, flight deck and generated alpine JPEG panorama belong to the earlier formation and Alpine Relay prototypes. Historical notices for Phaser and other components remain in `licenses/` for those builds.
 
 
 ## Alpine radio

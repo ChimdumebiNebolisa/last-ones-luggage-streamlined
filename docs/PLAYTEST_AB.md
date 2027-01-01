@@ -1,4 +1,6 @@
-# ten-minute comparison
+# Archived formation A/B playtest protocol
+
+This worksheet applies to the two layouts in the [formation prototype comparison](PROTOTYPE_DECISION.md). Its local commands and URLs assume the historical A/B checkout.
 
 **Facilitator copy.** Use at least five new players with varied gaming experience. Test one person at a time on the same keyboard, display, zoom and sound setting. Keep the decision memo and the other players’ results out of view.
 

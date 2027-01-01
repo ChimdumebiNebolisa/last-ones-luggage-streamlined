@@ -1,6 +1,8 @@
-# Last One’s Luggage! · Flight 009 release checks
+# Archived Flight 009 full-game release checks
 
-## Rules 4.0 local qualification
+These records cover the separate full-game line at `youx3.vercel.app`, including championships, practice, accounts and Alpine Relay. They describe the cited revisions and working builds. The commands below use that environment and its scripts. Some referenced evidence is local or private. See the [Cloud9 booth edition’s release evidence](CLOUD9.md#release-qualification) for the submitted game.
+
+## Full-game rules 4.0 local qualification
 
 Base `70c68a44cdd8e4bf4d49914c8cdb5db18afd6969`. The release handoff records the final Git tree, the serving commit and the production checks separately. See [IntelliJ and account evidence](INTELLIJ_WORKFLOW.md) and the private Flight 009 gallery. Earlier results below are dated checkpoints.
 
@@ -81,7 +83,7 @@ On Windows, Chromium 161.0.8219.4 reported ANGLE using Intel Iris Xe and Direct3
 | Flight School | A 30.5 s wait used to trigger Pause. Both renderers now retain the six prompts until input, including after a short Item hold. The live race cutoff remains 250 ms. | `hold-before.log`, `hold-balanced.log`, `hold-legacy.log` |
 | Current checks | Build passed. Five timeouts while testing concurrently. All 352 tests passed with two workers and again with default concurrency. Both games and displays, four reloads, 62 static files and launch recovery passed. | `hold-build.log`, `hold-tests.log`, `retest.log`, `plain.log`, `hold-routes.log`, `hold-guards.log` |
 
-The spectator harness now counts sessions only after GO. It resets the sample count for each session and fails a stopped launch separately. Run `node scripts/race-touch-school.mjs "http://127.0.0.1:4174/?graphics=balanced" output/upgrade/<run>/school` against the offline build and repeat with Legacy in a fresh folder. To measure the interrupted trials, use the profile commands in the README with a visible display on an idle 60 Hz machine. The owner later cancelled the full-hour check. Physical phone review remains unverified. No production release or rollback occurred.
+The spectator harness now counts sessions only after GO. It resets the sample count for each session and fails a stopped launch separately. Run `node scripts/race-touch-school.mjs "http://127.0.0.1:4174/?graphics=balanced" output/upgrade/<run>/school` against the offline build and repeat with Legacy in a fresh folder. The timing follow-up specified profiling with a visible display on an idle 60 Hz machine. The owner later cancelled the full-hour check. Physical phone review remains unverified. No production release or rollback occurred.
 
 ### Flight 009 course and ceremony review
 
@@ -108,13 +110,13 @@ The paired runs on Frozen Freight and Duty Free-for-All paused after 1684 and 41
 ## Historical results before rules 4.0
 
 
-[Race](https://youx3.vercel.app/) · [Departures](https://youx3.vercel.app/?display) · [Relay](https://youx3.vercel.app/relay/) · [Relay display](https://youx3.vercel.app/relay/?display) · [Source](https://github.com/ChimdumebiNebolisa/youx3) · [Demo and owner review](ENTRY.md)
+[Separate full-game deployment](https://youx3.vercel.app/) · [Full-game departures](https://youx3.vercel.app/?display) · [Alpine Relay](https://youx3.vercel.app/relay/) · [Relay display](https://youx3.vercel.app/relay/?display) · [Historical demo plan](ENTRY.md#historical-full-game-handoff-plan)
 
 ## Scope and reproduction
 
 The production reference was `629e9b85bc936e49b28004cdc67ca7ed0918c512`, deployment `dpl_H2ZwkMkhPTnwSNsq6RR2iajd82JT`. The single-course checkpoint is `f7b8ff8`. The application tested for release is `c5ae0b5a54c5a50ecd3b80a4e62d1a3b0f9099a2`. Later evidence and documentation commits can be compared with `git diff c5ae0b5 -- index.html relay public src package.json package-lock.json`. The production SHA, alias and smoke results belong to the post-deployment handoff.
 
-Windows, Core i7-1355U, 16 GB RAM, Node 24.14.1, npm 11, Playwright Chromium 161.0.8219.4. WebGL 2 reported ANGLE, Intel Iris Xe and Direct3D 11. The reference ran from an isolated checkout on port 4274. Candidate servers used 4174, 4176–4180 and finally 4181, each restarted after building. Use the [README commands](../README.md#build-and-verify) with one fresh offline server per build. Run timing in isolation with capture off. Raw evidence lives under ignored `output/` on the test machine. Paths below omit that prefix. Keep real races, controlled browser clocks, lab probes and the four-car graphics stress fixture separate.
+Windows, Core i7-1355U, 16 GB RAM, Node 24.14.1, npm 11, Playwright Chromium 161.0.8219.4. WebGL 2 reported ANGLE, Intel Iris Xe and Direct3D 11. The reference ran from an isolated checkout on port 4274. Candidate servers used 4174, 4176–4180 and finally 4181, each restarted after building. The comparison used a fresh offline server per build, with timing in isolation and capture off. Raw evidence lives under ignored `output/` on the test machine. Paths below omit that prefix. Keep real races, controlled browser clocks, lab probes and the four-car graphics stress fixture separate.
 
 | Requirement | Reproducible check | Evidence |
 | --- | --- | --- |
@@ -126,7 +128,7 @@ Windows, Core i7-1355U, 16 GB RAM, Node 24.14.1, npm 11, Playwright Chromium 161
 | 3,766 / 1,433 / 1,266 ms launch gaps, 249/250/251 ms boundary, double start and unranked resume | `race-launch.mjs`, `race-guard.mjs` and browser handoffs | `v21/start12.png`, `v21/final12/launch.log` |
 | Art, inputs in rear view, item effects, packing sequence, result and spectator | `race-evidence.mjs`, `race-scenes.mjs`, gallery of controlled frames | `v21/visuals.html`, `v21/base/`, `v21/flight12/`, `v21/fallback12/`, `v21/ui12/` |
 | Offline hashes, MIME, byte ranges, routes and independent channels | `race-routes.mjs` against offline, dev and preview | `v21/qa1/`, `v21/final12/` |
-| Alpine Relay archive | README runs for scoring, radio, controls, progression, display, graphics, storage and recovery | `v21/relay/`, `v21/relayRetry/`, `v21/relay-*/checks.json` |
+| Alpine Relay archive | Historical Relay runs for scoring, radio, controls, progression, display, graphics, storage and recovery | `v21/relay/`, `v21/relayRetry/`, `v21/relay-*/checks.json` |
 | Public domain and retry | `node scripts/race-routes.mjs https://youx3.vercel.app/` and `node scripts/race-live.mjs https://youx3.vercel.app/ output/v21/production` in disposable profiles | Post-deployment smoke JSON and captures |
 
 ## Driving and balance · simulated
@@ -229,6 +231,6 @@ In a separate control, two blank tabs ran without the game. A 550 ms gap was mea
 
 The three completed spectator wins sampled 25–88 calls and 22,214–53,598 triangles with 221–224 geometries, seven textures and 11 programs. An interleaved retest on ports 4274 and 4181 produced two reference wins (solo, display) at p95 16.9 ms. The two release runs paused at ticks 982 and 1,940, with frame gaps of 1,334 and 1,501 ms. See `v21/recheck/index.log` for the commands and server identities. The baseline script in this pair was launched from the candidate directory, so its recorded working-directory revision is the candidate's. The server and test script were the reference. `v21/measurements.json` and `v21/timing-table.md` include the stopped trials.
 
-No reliable solo winning comparison or across-the-board hardware pass is claimed. The successful spectator runs met the target of p95 ≤20 ms, p99 ≤33.4 ms and keyboard-to-submission ≤50 ms on Balanced at 1280×720. The test windows reported visible in Chromium. No second physical monitor or dedicated GPU was tested. The one-hour soak was not completed. The owner designated hardware timing and the full hour as best-effort checks. Rerun the [race checks](../README.md#race-checks) on an idle 60 Hz host with hardware WebGL 2 and a visible spectator. The 3,600-second command should advance each race and feed without interruption or resource growth.
+No reliable solo winning comparison or across-the-board hardware pass is claimed. The successful spectator runs met the target of p95 ≤20 ms, p99 ≤33.4 ms and keyboard-to-submission ≤50 ms on Balanced at 1280×720. The test windows reported visible in Chromium. No second physical monitor or dedicated GPU was tested. The one-hour soak was not completed. The owner designated hardware timing and the full hour as best-effort checks. The archived retest plan called for an idle 60 Hz host with hardware WebGL 2, a visible spectator and one hour of uninterrupted races and feed updates without resource growth.
 
 Relay's five-run echo hardware batch had three interruptions and two clean passes. Slip Joint passed with 3,600 points. Summit and emulated phone touch passed on retry with the original assertions. See `v21/relayTiming/` and `v21/recheck/{summit0,phone0}.log`. The host timing failures remain part of the evidence.
