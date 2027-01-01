@@ -49,7 +49,7 @@ Touch is the default. In Settings → Mobile Controls, select Tilt, hold the dev
 
 ## Daily winning times
 
-Only valid first place qualifies. The board uses race rules 12.0 and the fixed Open Race seed 9. A pause, focus loss, graphics interruption or live frame gap above 250 ms invalidates ranking for that attempt. Restart for a ranked time. The game logs measured frame gaps in the browser console.
+Only valid first place qualifies. The board uses race rules 13.1 and the fixed Open Race seed 9. A pause, focus loss, graphics interruption or live frame gap above 250 ms invalidates ranking for that attempt. Restart for a ranked time. The game logs measured frame gaps in the browser console.
 
 The local day's top 20 for each track are ordered by exact crossing time, then completion timestamp and run ID. Displayed times have three decimals. A qualifying run commits as GUEST and a top-20 finisher can enter up to three letters or digits. Results show the daily best and space to the next faster time when one exists. IndexedDB persists scores, with a localStorage mirror of the last committed copy. If IndexedDB is unavailable, new scores stay in the playing tab and the display reports when it cannot access shared storage.
 
@@ -57,6 +57,6 @@ The local day's top 20 for each track are ordered by exact crossing time, then c
 
 Auto starts in Balanced WebGL 2 on supported hardware. Graphics settings and the Canvas fallback remain available. [Cloud9 release evidence and submission draft](docs/CLOUD9.md) · [Build methodology](AI_SHOWCASE.md)
 
-The GitHub project is private and has no root open-source license. Source publication and a public demonstration need owner approval and rights review. Keep the [third-party notices and CC0 credits](public/NOTICES.md) with the build. [Private repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) · [Production game](https://last-ones-luggage-streamlined.vercel.app/)
+The original game code is available under the [MIT License](LICENSE). Bundled libraries, fonts and radio tracks retain their own terms. Keep the [third-party notices and CC0 credits](public/NOTICES.md) with the build. [Source code](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) · [Production game](https://last-ones-luggage-streamlined.vercel.app/)
 
 On Windows 11 with Intel Iris Xe and Balanced WebGL 2, eight of ten real-time sessions finished, including a 49.607 s win shown on the second display. Two frame gaps triggered unranked pauses. See the [release evidence](docs/CLOUD9.md#release-qualification) for the baseline comparison and remaining hardware checks.

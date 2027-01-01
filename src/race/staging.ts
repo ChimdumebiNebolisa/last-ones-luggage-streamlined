@@ -6,6 +6,11 @@ export const arrivalsAt=1.82
 export const resultAt=2.82
 export const boardingApproach=100
 
+export function departureDuration(game:Race){
+  if(!game.result || game.result.shared || game.fullField)return 0
+  return game.result.place===1?7.1:2.74
+}
+
 export type FinishScene={
   mode:'arrival'|'cup'|'prix'|'campaign'
   title:string

@@ -109,8 +109,8 @@ it('gives a useful belt gain, bounded draft, handling penalties, ballistic jump 
   expect(jump.landed).toBe(1)
 })
 it('reaches every place with legal input and wins with steering alone after a mistake',()=>{
-  expect(run(0,12)).toMatchObject({place:1,early:true,comeback:true})
-  expect(run(1,14)).toMatchObject({place:1,comeback:true})
+  expect(run(0,24,false,{lane:1})).toMatchObject({place:1,early:true,comeback:true})
+  expect(run(1,2)).toMatchObject({place:1,comeback:true})
   expect([run(7,10).place,run(6,9).place,run(3,9).place]).toEqual([2,3,4])
 })
 it('matches full authoritative state at 30–144 Hz and under jitter, and rejects a 251 ms gap',()=>{

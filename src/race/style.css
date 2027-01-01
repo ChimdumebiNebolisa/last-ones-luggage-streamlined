@@ -174,7 +174,7 @@ select { background:#162d48 }
   .slots svg { height:19px; width:19px }
   #cue { bottom:calc(6vh + 104px) }
 }
-@media(max-width:600px){
+@media(max-width:520px){
   #notice { top:53px; font-size:14px }
   #telemetry { top:calc(4vh + 96px); font-size:13px; max-width:90% }
   #pack { top:30%; font-size:13px }
@@ -297,14 +297,16 @@ select { background:#162d48 }
 
 #home h1 em:after,.wordmark em:after{content:"";display:inline-block;width:.87em;height:.54em;margin-left:.08em;background:repeating-conic-gradient(#fffae4 0 25%,#0c1a33 0 50%) 0 0/.36em .36em;clip-path:polygon(0 0,79% 0,79% 33%,100% 33%,100% 66%,59% 66%,59% 100%,0 100%)}
 #steer>div{flex:1;height:100%;pointer-events:auto;touch-action:none}
-#lights,#danger,#ceremony{position:absolute;left:50%;transform:translateX(-50%);background:#071629ec;border-radius:7px;padding:.5em .86em;text-align:center;z-index:3}
-#lights{top:21%;font:800 clamp(22px,4.4vw,70px)/1 var(--title);text-transform:uppercase;min-width:5em}
+#signals,#ceremony{position:absolute;left:50%;transform:translateX(-50%);z-index:3}
+#signals{top:max(16%,4vh + 52px);width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+#lights,#danger,#ceremony{background:#071629ec;border-radius:7px;padding:.5em .86em;text-align:center}
+#lights{font:800 clamp(22px,min(4.4vw,8vh),70px)/1 var(--title);text-transform:uppercase;min-width:5em}
 #lights:before{content:"";display:block;margin:auto auto .18em;width:2.8em;height:.69em;background:radial-gradient(circle closest-side at 16.66%,var(--red,#443945) 84%,transparent 90%),radial-gradient(circle closest-side at 50%,var(--amber,#443945) 84%,transparent 90%),radial-gradient(circle closest-side at 83.33%,var(--green,#443945) 84%,transparent 90%)}
 #lights[data-phase=Ready]{--red:#ff534b}
 #lights[data-phase=Set]{--amber:#ffca37}
 #lights[data-phase=Go]{--green:#54efae}
 #lights[data-phase=Grid]{font-size:clamp(14px,2vw,30px);width:max-content;max-width:95vw}
-#danger{top:16%;font-weight:700;color:#fff1be;width:max-content;max-width:90%}
+#danger{font-weight:700;color:#fff1be;width:max-content;max-width:90%}
 #danger:empty{display:none}
 #cue[data-outcome=shielded]{border:3px solid #7eefed;border-radius:3em}
 #cue[data-outcome=resisted]{border:2px dashed #7eefed}
@@ -339,8 +341,11 @@ select { background:#162d48 }
  #desk .guide button{min-width:28%}
  #dispatch button{font-size:14px}
  #passport,nav button{font-size:14px;padding:.5em}
- #danger{top:21%}
+ #danger{font-size:15px}
  #lessonNote{font-size:14px}
+}
+@media(max-width:520px){
+ #signals{top:max(21%,4vh + 128px)}
 }
 @media(prefers-reduced-motion:no-preference){
  .rating b,.route polyline,#home h1 em:after{animation:trace .37s ease-out}

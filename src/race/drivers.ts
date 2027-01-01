@@ -1,6 +1,6 @@
-export const rules='12.0'
+export const rules='13.1'
 export const specialReady=300,specialCooldown=900
-export const freezeTicks=30
+export const freezeTicks=36
 export const drivers=[
   {name:'Carrie On',car:'Excess Baggage',color:0xff571e,boost:'Priority Boarding',ticks:72,
     body:[8,8,9,5,6,9,5],

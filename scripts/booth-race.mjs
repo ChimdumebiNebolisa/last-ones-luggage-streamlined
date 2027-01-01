@@ -82,6 +82,11 @@ async function finish(replay,expected){
   await drive(replay.trace,Math.ceil(replay.time*60)+5)
   await d.wait('result')
   await d.jump(3000)
+  if(quality!=='legacy' && !await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    assert.equal(await page.locator('#skipScene').isVisible(),true)
+    assert.equal(await page.locator('#result').isVisible(),false)
+    await d.jump(expected===1?5300:900)
+  }
   assert.match(await page.locator('#finish').textContent(),new RegExp('^'+['','1st','2nd','3rd','4th'][expected]))
   assert.match(await page.locator(expected===1?'#finish':'#cause').textContent(),new RegExp(time(replay.time).replace('.','\\.')))
   assert.equal(await page.locator('canvas').count(),1)
@@ -125,9 +130,10 @@ try{
   const grid=await frame()
   await shot(page,'race')
   assert.equal(await field.getAttribute('data-seed'),'9')
-  await finish(replay(0),1)
+  const firstRun=replay(0)
+  await finish(firstRun,1)
   await page.getByText('Daily track rank #1',{exact:false}).waitFor()
-  assert.match(await page.locator('#saved').textContent(),/Daily best 49\.460 s/)
+  assert.equal(await page.locator('#saved').textContent(),'Daily track rank #1. Daily best '+time(firstRun.time)+'.')
   await rows.filter({hasText:'GUEST'}).waitFor()
   await page.locator('#initials').fill('a9')
   await d.click('#record button')
@@ -150,7 +156,7 @@ try{
 
   await d.click('#start')
   await d.click('#pilot3')
-  assert.match(await page.locator('.abilityCard').textContent(),/Freeze duration.*0\.5 s/)
+  assert.match(await page.locator('.abilityCard').textContent(),/Freeze duration.*0\.6 s/)
   await d.click('#body2')
   await d.click('#road4')
   await d.click('#openRace')

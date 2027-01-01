@@ -14,6 +14,7 @@ export class Kart {
   active=true; draft=false; scrub=0; effect=-1; timer=0; held=false; ready=specialReady; cast=0
   stats=counters()
   driver:number; body:number; policy:number; bot:boolean; statsTune:ReturnType<typeof resolve>
+  startLane=0; passLane=0; passUntil=0; followSince=0; recoverUntil=0; easeOff=0
   lastPlace=1
   get flying(){return this.effect===1 && !!(this.height || this.rise)}
   get braced(){return this.effect===2}
@@ -25,13 +26,68 @@ export class Kart {
     this.id=id
     this.priority=priority
     this.plan=plan
-    this.d=this.lateral=road.spawn[lane]
+    this.startLane=this.d=this.lateral=road.spawn[lane]
     this.driver=driver
     this.body=body
     this.policy=policy
     this.bot=id!==0
     this.statsTune=resolve(body)
   }
+}
+
+// Choose space at a projected meeting point. No change to the player's controls or contacts.
+function traffic(k:Kart,game:Race,line:number){
+  const {road,field,tick}=game
+  const rivals=field.filter(o=>o!==k && o.active && road.connected(k,o) && o.s-k.s>-6 && o.s-k.s<12)
+  const until=road.lines[game.judge.stage]-k.s
+  const attack=until<58 || k.braced || k.flying || k.effect===0 && k.timer>0
+  k.easeOff=0
+  const close=rivals.filter(o=>Math.abs(o.s-k.s)<3.35)
+  const launch=clamp((tick-32)/96,0,1)
+  line=k.startLane*(1-launch)+line*launch
+  if(road.separated(k.s) || road.separated(k.s+13) || road.jumps.some(([a])=>a-k.s>0 && a-k.s<38))return line
+  if(!rivals.length){k.passUntil=0;return line}
+  // Hold a flank once committed. Losing the gap cancels the move.
+  const leader=rivals.filter(o=>o.s>k.s+.05 && Math.abs(o.d-k.d)<2.18).sort((a,b)=>a.s-b.s)[0]
+  const space=(d:number)=>Math.abs(d)<=4.94 && !rivals.some(o=>o.s-k.s>-3.9 && o.s-k.s<7.1 &&
+    Math.abs(o.d+clamp(o.slip*.24,-.7,.7)-d)<2.27 && !(o===leader && o.s>k.s+4.1)) &&
+    !road.bags.some(([s,x])=>s>k.s && s<k.s+11 && Math.abs(x-d)<1.35)
+  const gap=leader?leader.s-k.s:99
+  let desired=line
+  if(k.passUntil>tick && space(k.passLane)){
+    desired=k.passLane
+  }else{
+    k.passUntil=0
+    if(leader && gap<9.1){
+      const options=[leader.d-2.84,leader.d+2.84].filter(d=>space(d) &&
+        !close.some(o=>(o.d-k.d)*(o.d-d)<0))
+      const cost=(d:number)=>Math.abs(d-line)*.5+Math.abs(d-k.d)*.8+Math.abs(d)*.12
+      options.sort((a,b)=>cost(a)-cost(b))
+      const closing=k.speed-leader.speed
+      const ready=attack || gap<4.12 || closing>[.55,.94,.84,1.25][k.driver] || tick-k.followSince>46
+      if(options.length && ready && (k.recoverUntil<tick || attack)){
+        k.passLane=desired=options[0]
+        k.passUntil=tick+(attack?30:48)
+      }else if(gap>3.05){
+        desired=leader.d
+        if(gap<5.75 && !attack)k.easeOff=clamp(closing+(5.2-gap)*1.18,0,2.75)
+      }else if(gap<3.05 && !attack) k.easeOff=1.45
+    }else k.followSince=tick
+  }
+  // Never choose a line through someone already alongside, including a third kart.
+  let lo=-5.23,hi=5.23
+  for(const o of rivals){
+    if(o.s-k.s>4.4 || o.s-k.s< -3.5 || k.flying && k.height>1.1)continue
+    const width=attack?2.15:2.49
+    const x=o.d+clamp(o.slip*.22,-.47,.47)
+    if(k.d<o.d || k.d===o.d && k.id<o.id)hi=Math.min(hi,x-width)
+    else lo=Math.max(lo,x+width)
+  }
+  if(lo>hi){
+    if(!attack)k.easeOff=1.65
+    return clamp((lo+hi)*.5,-5.2,5.2)
+  }
+  return clamp(desired,lo,hi)
 }
 
 function driveBot(k:Kart,game:Race) {
@@ -64,14 +120,7 @@ function driveBot(k:Kart,game:Race) {
   }
   for(const [at,d] of bags) if(at-s>-13 && at-s<12 && Math.abs(target-d)<1.3)
     target+=target<d?-1.8:1.8
-  for(const other of field){
-    const ds=other.s-k.s
-    if(other!==k && other.active && road.connected(k,other) && ds>=0 && ds<(kind===1?8:5) && Math.abs(other.d-target)<2.1){
-      const side=k.d<other.d?-1:1
-      const pass=k.driver===0?2.65:2.25
-      target=other.d+(Math.abs(other.d+side*pass)>5?-side:side)*pass
-    }
-  }
+  target=traffic(k,game,target)
   if(road.dusk)for(const [at,x,width] of road.jumps)
     if(k.s>at-40 && k.s<at)target=clamp(target,x-width*.55,x+width*.55)
   if(Math.abs(k.d)>5.25)target=Math.sign(k.d)*2.1
@@ -235,7 +284,7 @@ export class Race {
     const thrust=k.effect===0?4.6:0
     const boosted=p.coffee || p.belt
     const turnGain=mat==='belt' && this.road.belts.length>1?0:clamp(turn*d*31,-2,1.86)
-    const pace=stats.cruise-(k.bot?.15:0)+turnGain-.52*Math.abs(k.steer)
+    const pace=stats.cruise-(k.bot?.15+k.easeOff:0)+turnGain-.52*Math.abs(k.steer)
       -(mat==='shoulder'?3.9:ice && !p.slip?1.75:0)+(mat==='belt'?2.35:0)
       +(k.draft?.58:0)+Math.max(boosted?6:0,thrust)-Math.max(k.scrub?4.6:0,p.hit?4:0,p.drag?tune.dragCost:0)
     const accel=thrust || boosted?.32:stats.accel
@@ -327,6 +376,7 @@ export class Race {
         if(!left.power.freeze)left.slip=Math.max(-8,left.slip-kick*left.resistance*right.statsTune.force)
         if(!right.power.freeze)right.slip=Math.min(8,right.slip+kick*right.resistance*left.statsTune.force)
         this.pairs[pair]=1
+        for(const hit of [a,b]){hit.recoverUntil=this.tick+25;hit.passUntil=0}
         a.stats.contacts++
         b.stats.contacts++
         this.log('contact',a.id,b.id,0,'Bump')

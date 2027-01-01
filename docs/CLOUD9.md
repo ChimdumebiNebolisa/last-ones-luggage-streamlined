@@ -6,7 +6,7 @@ Last One’s Luggage! is an airport kart race for an event queue. Four racers ch
 
 Quick Race starts the default race from the home screen. Standard Race opens the six airport courses, with tabs for four drivers and four buggies. The kart accelerates automatically, with keyboard, controller and touch steering plus optional calibrated tilt. The results screen explains where you were eliminated or how fast you boarded. A qualifying win appears immediately as GUEST on the daily leaderboard. The booth can run offline and keep a separate read-only leaderboard window open for spectators.
 
-The single deterministic simulation is shared by races and tests. Exact winning times are kept per track and local day, and an interrupted race can resume unranked. IntelliJ IDEA inspections found redundant rear-view input logic in the standalone source. Codex helped implement the game changes, replay the browser inputs and qualify the release. [Methodology and IntelliJ evidence](../AI_SHOWCASE.md)
+Races and tests use the same simulation. Each track has a daily leaderboard, and interrupted races can resume unranked. We used IntelliJ IDEA for inspections, editing and debugging, and Codex for implementation and browser tests. In the JetBrains Air plugin for IntelliJ IDEA, Codex reviewed the bots and reproduced a 69 ms discrepancy in a leaderboard test. [Read the workflow story](../AI_SHOWCASE.md).
 
 [Working game](https://last-ones-luggage-streamlined.vercel.app/)
 
@@ -29,7 +29,7 @@ Give 3–5 consenting players the home screen and observe without coaching. Note
 
 ## Public-release review
 
-GitHub currently lists this repository as private and there is no root project license. The owner must approve publication, license choice and rights clearance, then provide a public YouTube demo and submit through Devpost. The default branch and hosted demo are independent of the original game. A repo-history Gitleaks scan flagged two `campaignPrefix+id` assignments in dormant Relay code. Both construct local preference keys. The repo also carries historical evidence and original-project references that need review before public sharing. The static build retains [third-party dependency, font and 21 CC0 recording notices](../public/NOTICES.md). Review first-party art provenance, dormant assets and historical evidence before declaring public-source rights cleared.
+The [source repository](https://github.com/ChimdumebiNebolisa/last-ones-luggage-streamlined) includes the [MIT license](../LICENSE) for our original code. The static build retains the [third-party notices for dependencies, fonts and 21 CC0 recordings](../public/NOTICES.md). Devpost asks for a public YouTube gameplay demo and a separate link for the optional workflow story.
 
 [Official rules](https://cloud9.devpost.com/rules) · [Category 3 submission specifics](https://cloud9.devpost.com/details/submission-specifics)
 

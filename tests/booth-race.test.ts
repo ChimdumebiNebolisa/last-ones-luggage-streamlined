@@ -21,6 +21,19 @@ function finish(road:number,policy:number,body=0){
   return race
 }
 
+it('gives the Quick Race field room to launch without suppressing an overtake',()=>{
+  const race=new Race(singleRace(defaultSelection))
+  const start=race.field.map(k=>k.d)
+  for(let tick=0;tick<30;tick++)race.step({steer:0,boost:false})
+  for(const k of race.field.filter(k=>k.bot)){
+    expect(Math.abs(k.d-start[k.id])).toBeLessThan(.5)
+    expect(k.stats.contacts).toBe(0)
+  }
+  const place=race.place
+  for(let tick=0;tick<30;tick++)race.step({steer:0,boost:false})
+  expect(race.place).toBeLessThan(place)
+})
+
 it('uses the competitive Open Race grid across all 96 setups',()=>{
   expect(items.slice(1)).toHaveLength(10)
   expect(roads).toHaveLength(trackIds.length)

@@ -48,7 +48,7 @@ describe('race presentation cues',()=>{
     }
   })
   it('deploys each bot’s own gear when it casts and retracts gear without extending the effect',()=>{
-    const race=new Race(),seen=new Set<number>()
+    const race=new Race({seed:10}),seen=new Set<number>()
     while(!race.result){
       const tick=race.tick
       race.step(pilot(race,5))

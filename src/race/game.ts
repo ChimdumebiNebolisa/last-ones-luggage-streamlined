@@ -1,4 +1,4 @@
-import { arrivalScene,resultAt } from './staging.ts'
+import { arrivalScene,arrivalsAt,departureDuration,resultAt } from './staging.ts'
 import { flightSound } from '../sound.ts'
 import { haptics } from '../haptics.ts'
 import { radioMenu } from '../radio.ts'
@@ -39,7 +39,9 @@ for(const [name,description,stats] of guide){
   $('itemEffects').append(title,effect)
 }
 
+const steeringHint=()=>'Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer'):pad?'Steer with the stick or D-pad':'Steer with ← / →')
 function bindings(){
+  if(state()==='grid')write('danger',steeringHint())
   write('resume',touch?'Resume':pad?'Resume: Start':'Resume: P')
   write('mirror',touch?'Rear':pad?'Rear: RB':'Rear: C')
   write('quickControls','Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer')+' · Tap Item or Special · Hold Rear':
@@ -61,7 +63,7 @@ addEventListener('keydown',e=>{
 })
 addEventListener('gamepaddisconnected',()=>{if(pad)useDevice(false)})
 addEventListener('resize',()=>inputDevice.clear())
-let rear=false,rearLock=false,finished=0
+let rear=false,rearLock=false,finished=0,extraTime=0
 const packedCards=roster.map((driver,i)=>{
   const card=document.createElement('div')
   card.innerHTML=portrait(i)+icon(3)+'<strong>'+driver.name+': Packed</strong><span></span>'
@@ -94,7 +96,10 @@ const screen=graphics(main,()=>({
   reduce:motion.matches,clock:performance.now(),rear,elapsed:(performance.now()-finished)/1000,
   finishScene:state()==='result'?arrivalScene:undefined,alpha:state()==='desk' || game.result?1:clock.bank
 }),()=>interrupt('Graphics interrupted'))
-motion.addEventListener('change',()=>screen.draw())
+motion.addEventListener('change',()=>{
+  if(motion.matches && state()==='result')$('skipScene').click()
+  else screen.draw()
+})
 function scheduleHandoff(){
   clearTimeout(idleTimer)
   const notice=$('idleNotice')
@@ -208,7 +213,7 @@ $('skipScene').onclick=()=>{
   main.classList.remove('packing')
   $('ceremony').hidden=true
   $('confetti').replaceChildren()
-  finished=performance.now()-4600
+  finished=performance.now()-4600-extraTime
   screen.draw()
 }
 
@@ -351,6 +356,8 @@ function finish(){
   }
 
   $('resultBody').scrollTop=0
+  const duration=main.dataset.renderer==='legacy' || motion.matches?0:departureDuration(game)
+  extraTime=Math.max(0,duration-arrivalsAt)*1000
   finished=performance.now()
   change('result')
   if(win && !motion.matches){
@@ -364,7 +371,7 @@ function finish(){
       piece.style.setProperty('--spin',(i%2?-1:1)*(260+i*73%620)+'deg')
       const secondWave=i>=26
       piece.style.setProperty('--time',((secondWave?2.3:2.7)+i*21%18*.064)+'s')
-      piece.style.animationDelay=((secondWave?1.37:0)+i*17%21*.026)+'s'
+      piece.style.animationDelay=(duration+(secondWave?1.37:0)+i*17%21*.026)+'s'
       pieces.append(piece)
     }
     $('confetti').append(pieces)
@@ -428,11 +435,11 @@ function hud(){
       taughtSpecial=true;hintKind='special';hintEnd=game.tick+180
     }
   }
-  const hint=game.tick<64?'Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer'):pad?'Steer with the stick or D-pad':'Steer with ← / →'):
+  const hint=game.tick<64?steeringHint():
     game.tick>=hintEnd?'':hintKind==='gate'?'Last racer through Gate 1 is eliminated.':
       hintKind==='item' && p.slot?(touch?'Tap Item':pad?'Press South':'Press Space')+' to use '+items[p.slot]+'.':
         hintKind==='special' && game.tick>=k.ready?(touch?'Tap Special':pad?'Press West':'Press Shift')+' to use '+roster[k.driver].boost+'.':''
-  write('danger',state()==='grid'?'':swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':hint)
+  write('danger',swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':hint)
   const cue=$('cue')
   if(game.tick>=until && cue.firstChild){
     cue.replaceChildren()
@@ -495,7 +502,7 @@ function step(){
 function frame(now:number){
   let dt=Math.max(0,now-last)
   last=now
-  if(state()==='result' && now-finished>=5000 && main.classList.contains('packing'))$('skipScene').click()
+  if(state()==='result' && now-finished>=5000+extraTime && main.classList.contains('packing'))$('skipScene').click()
   const wasLive=live()
   inputDevice.menu()
   if(!wasLive && live()) dt=0
@@ -551,8 +558,8 @@ function frame(now:number){
   }else if(state()==='desk' && !motion.matches && !document.hidden){
     menu.advance(dt)
     screen.draw()
-  }else if(state()==='result' && now-finished<5000){
-    if(now-finished>=resultAt*1000){main.classList.remove('packing');$('ceremony').hidden=true}
+  }else if(state()==='result' && now-finished<5000+extraTime){
+    if(now-finished>=resultAt*1000+extraTime){main.classList.remove('packing');$('ceremony').hidden=true}
     screen.draw()
   }else if(state()==='home' && !motion.matches && !document.hidden && !radio.open() && !board.open)screen.draw()
   requestAnimationFrame(frame)

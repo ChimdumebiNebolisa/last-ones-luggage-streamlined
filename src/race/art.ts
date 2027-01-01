@@ -233,6 +233,12 @@ export function standingPilot(id:number){
 export function gadget(id:number){
   const p=new Parts()
   if(id===0) for(const s of [-1,1]){
+      p.part(new T.BoxGeometry(1.93,.139,.78),0xf8521b,s*1.62,.57,.82,0,-.43*s,.17*s)
+      p.part(new T.BoxGeometry(1.88,.074,.13),white,s*1.62,.661,.82,0,-.43*s,.17*s)
+      p.box(0x123854,s*2.39,1.05,1.16,.107,.62,.81,.035,-.2*s)
+      p.box(0x27edff,s*2.43,1.4,1.16,.137,.133,.42)
+      p.rod(0x243950,s*1.69,.42,1.03,.28,.98,0,Math.PI/2)
+      p.rod(0x75f9ff,s*1.69,.42,1.54,.213,.075,0,Math.PI/2)
     p.box(0xff8e1e,s*.87,.34,.73,1.03,.15,.79,.07,-s*.13)
     p.box(white,s*1.31,.53,.73,.09,.36,.74,.035,-s*.13)
     p.box(0x123454,s*1.14,.33,1.15,.52,.15,.1,.02)
@@ -240,6 +246,10 @@ export function gadget(id:number){
       p.box((j+row)%2?shadow:white,s*(.78+row*.175),.435,.5+j*.22,.163,.044,.209)
   }
   if(id===1) for(const s of [-1,1]){
+      p.box(0xb85b23,s*1.67,.37,.28,1.39,.39,1.23,.17,s*.23)
+      p.box(0xffc569,s*1.67,.547,.28,1.29,.25,1.12,.12,s*.23)
+      p.box(0xfff3b0,s*1.74,.694,.28,.49,.106,.41,.044,s*.23)
+      p.box(0xffe39b,s*1.69,.54,.89,1.22,.156,.13,.04,s*.23)
     const x=s*1.04
     p.box(shadow,x,.05,.76,.51,.27,1.02,.07)
     p.rod(0xff9f30,x,.32,.83,.283,1.32,0,Math.PI/2)
@@ -251,6 +261,19 @@ export function gadget(id:number){
   }
   if(id===2){
     p.box(0xffc321,0,-.36,-1.73,2.53,.67,.4,.1,0,.3)
+    for(const end of [-1,1]){
+      for(let i=0;i<7;i++){
+        const x=(i-3)*.442,z=end*(1.58-.083*Math.abs(i-3))
+        p.box(0x392359,x,.17,z,.427,.82,.247,.045)
+        p.box(0xffb329,x,.56,z,.431,.147,.297,.04)
+        p.box(0xe27bff,x,.27,z+end*.135,.303,.085,.046)
+      }
+      for(let j=0;j<4;j++){
+        p.box(0x702ba0,end*1.39,.29,-.92+.61*j,.31,.92,.575,.052)
+        p.box(0xffb738,end*1.39,.74,-.92+.61*j,.35,.14,.6,.034)
+      }
+      for(let z of [-1,1])p.part(new T.ConeGeometry(.258,.72,7),0xffebba,end*1.29,.91,z*1.41,0,0,-end*.29)
+    }
     p.box(0xc87623,0,-.69,-1.76,2.63,.15,.51,.065)
     for(const s of [-1,1]){
       p.box(steel,s*.88,-.26,-.93,.25,.25,1.53,.065)
@@ -268,6 +291,192 @@ export function gadget(id:number){
   }
   return p.mesh()
 }
+// A single rigid shell with oversized webbing, hardware and a double weight mark.
+function heavyCase(p:Parts){
+  const ink=0x152336,amber=0xff9b12,lime=0xffd943
+  p.box(amber,0,0,0,2.57,1.56,1.1,.18)
+  p.box(ink,0,0,0,2.59,1.57,.13,.06)
+  for(const side of [-1,1]){
+    p.box(ink,side*.85,0,0,.25,1.62,1.15,.045)
+    p.box(lime,side*.85,.02,.605,.34,.34,.09,.035)
+    p.box(ink,side*.85,.02,.665,.21,.19,.035)
+    p.box(lime,side*.85,.04,.692,.07,.14,.04)
+    p.box(ink,side*.34,.9,0,.12,.27,.19,.03)
+    p.box(ink,side*1.297,0,0,.09,.43,.24,.04)
+    for(const y of [-.59,.59]){
+      p.box(0xad391d,side*1.14,y,.44,.28,.32,.27,.085)
+      p.box(0xffecbd,side*1.14,y,.59,.082,.082,.034,.016)
+    }
+    for(const x of [.34,.53])p.box(0xffca38,x*side,0,.557,.083,1.24,.07,.03)
+  }
+  p.box(ink,0,1.05,0,.85,.155,.2,.05)
+  p.box(0xd72e1e,0,.03,.595,1.16,.95,.13,.065)
+  for(const y of [.25,-.085])for(const side of [-1,1]){
+    p.box(white,.194*side,y,.68,.516,.15,.055,.01,.52*side)
+  }
+  return p.mesh()
+}
+
+// A thin soap film. Keep the centre clear so the driver stays readable.
+function bubbleFilm(){
+  return new T.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    uniforms:{age:{value:0},burst:{value:0},fade:{value:1}},
+    vertexShader:`
+      varying vec3 n,eye;
+      void main(){
+        n=normalMatrix*normal;
+        vec4 mv=modelViewMatrix*vec4(position,1.);
+        eye=-mv.xyz;
+        gl_Position=projectionMatrix*mv;
+      }`,
+    fragmentShader:`
+      varying vec3 n,eye;
+      uniform float age,burst,fade;
+      void main(){
+        vec3 v=normalize(n);
+        float edge=1.-abs(dot(normalize(eye),v));
+        float tilt=v.x*.8-v.y*.6;
+        float gloss=smoothstep(.35,.86,edge);
+        float band=sin(6.*tilt+4.*v.z+age*2.);
+        vec3 hue=mix(vec3(.01,.42,.99),vec3(.06,1.,.78),.5+.5*band);
+        hue=mix(hue,vec3(1.,.34,.91),smoothstep(.46,1.,-v.y)*.85);
+        float arc=smoothstep(.96,.977,dot(v,normalize(vec3(-.53,.61,.54))));
+        float shine=arc*(1.-smoothstep(.04,.115,abs(v.z-.54)));
+        shine+=smoothstep(.994,.999,dot(v,normalize(vec3(-.28,.74,.60))));
+        shine+=smoothstep(.971,.982,dot(v,normalize(vec3(.57,-.62,.54))))*(1.-smoothstep(.01,.055,abs(v.z-.54)));
+        float glint=clamp(shine+smoothstep(.69,.85,edge),0.,1.);
+        float a=clamp(.09+.78*edge*edge+.54*gloss+shine,0.,1.);
+        float breakup=smoothstep(.1,.9,burst);
+        a*=1.-breakup;
+        vec3 c=mix(hue,vec3(1.),max(glint,smoothstep(.02,.24,burst)*.84));
+        gl_FragColor=vec4(c,a*fade);
+        #include <colorspace_fragment>
+      }`
+  })
+}
+export function iceBlock(p:Parts){
+  const shell=new RoundedBoxGeometry(2.8,2.96,3.72,1,.47)
+  const pos=shell.attributes.position
+  const tint=new T.Color(),colors=[]
+  for(let i=0;i<pos.count;i++){
+    const y=pos.getY(i)
+    tint.setHex(y>1.04?0xbcffff:y<-.93?0x0077fe:0x32d7ff)
+    tint.multiplyScalar(.8+.2*Math.cos(Math.floor(i/3)*7))
+    colors.push(tint.r,tint.g,tint.b)
+  }
+  shell.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  shell.translate(0,1.51,0)
+  const block=new T.Mesh(shell,new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.58,depthWrite:false}))
+  // A single flake stays legible through the transparent ice.
+  for(const side of [-1,1]){
+    for(let i=0;i<5;i++){
+      const h=[1.46,2.37,1.32,2.1,1.02][i],z=i*.77-1.54
+      p.part(new T.OctahedronGeometry(1).scale(.32,h*.63,.42),[0x3ac4ff,0x97ffff,0x14a9ff][i%3],1.36*side,h*.45,z,0,.4,-.31*side)
+    }
+    if(side>0)for(let i=0;i<6;i++){
+      const a=i*tau/6,c=Math.cos(a),s=Math.sin(a)
+      p.box(0xffffff,.37*c,1.58+.37*s,side*1.89,.8,.093,.048,0,a)
+      for(const dir of [-1,1]){
+        p.box(0xffffff,.51*c-.081*dir*s,1.58+.51*s+.081*dir*c,side*1.89,.3,.082,.05,0,a+dir*.77)
+      }
+    }
+    for(const x of [-1,1]){
+      p.box(0xb5ffff,.9*x,1.47,1.846*side,.049,1.98,.052)
+      p.box(0xf4ffff,.73*x,2.29,1.89*side,.075,.38,.03,0,-.57)
+    }
+  }
+  block.add(p.mesh(light()))
+  return block
+}
+// One shared mesh per moving effect. Clone the finished meshes for each racer.
+export function raceEffects(){
+  const p=new Parts(),cream=0xfff6dd,ink=0x17213d
+  // Espresso cup with a corrugated sleeve and a bean split down the middle.
+  p.part(new T.CylinderGeometry(.47,.33,1.05,24),cream,0,0,0)
+  p.part(new T.CylinderGeometry(.46,.39,.58,24),0xef6026,0,.01,0)
+  p.rod(ink,0,.56,0,.525,.115)
+  p.rod(0x7a3926,0,.64,0,.456,.076)
+  p.rod(cream,0,.68,0,.39,.035)
+  for(const sign of [-1,1]){
+    p.ball(ink,0,0,sign*.432,.23,.23,.044)
+    p.box(gold,0,0,sign*.485,.071,.29,.019,.009,-.49)
+  }
+  const cup=p.mesh()
+  // The incoming case and its streamer are separate, so the case can roll freely.
+  p.box(0xf51c32,0,0,0,1.44,1.07,.86,.15)
+  p.box(ink,0,.642,0,.55,.205,.185,.039)
+  for(const side of [-1,1]){
+    p.box(ink,side*.504,0,0,.129,1.099,.89,.03)
+    p.box(0xffdd27,side*.504,0,0,.06,1.119,.917,.021)
+    p.box(0x650c22,0,0,side*.438,.65,.88,.049,.018)
+    p.box(cream,0,.117,side*.473,.147,.413,.032)
+    p.box(cream,0,-.237,side*.473,.151,.141,.031)
+  }
+  const missile=p.mesh()
+  for(const side of [-1,1]){
+    p.part(new T.ConeGeometry(.166,3.75,8),0xff541b,side*.37,0,2.12,Math.PI/2)
+    p.part(new T.ConeGeometry(.11,3.12,8),0xffec72,side*.37,.11,1.8,Math.PI/2)
+  }
+  const trail=p.mesh(light())
+  // A dark backing keeps the warning readable against both sunset and white clouds.
+  for(const sign of [-1,1]){
+    for(const z of [-.03,.03]){
+      p.box(ink,sign*.42,0,0,1.05,.29,.04,0,.46*sign)
+      p.box(0xffdc26,sign*.42,0,z,.98,.15,.024,0,.46*sign)
+    }
+  }
+  const pointer=p.mesh(light())
+  // Reusable tape, tread, and independently pulsing directional markings.
+  p.box(ink,0,.067,0,2.9,.11,1.99)
+  for(let i=0;i<7;i++)p.box(0x16746d,0,.127,-.84+i*.28,2.58,.04,.226)
+  for(const side of [-1,1]){
+    p.box(0x16ffaf,side*1.367,.18,0,.122,.096,1.995)
+    p.part(new T.BoxGeometry(1.48,.065,.28),0x46ff9e,side*.59,.18,0,0,-side*.58)
+  }
+  const belt=p.mesh(light())
+  // Striped safety gates span only the blocked part of the lane.
+  p.box(ink,0,.58,0,1,1.16,.34)
+  for(const y of [.22,1.01])p.box(0xff4035,0,y,0,1,.24,.38)
+  for(let j=0;j<9;j++){
+    p.box(j%2===0?0xffbd2c:0x202236,-.444+j*.111,.61,0,.094,.39,.398,0,-.12)
+    if(j%2===0)p.box(0xfff3ad,-.444+j*.111,1.235,0,.058,.175,.24)
+  }
+  const gate=p.mesh(light())
+  p.ball(0x005b84,0,.037,0,1.52,.066,1.72)
+  p.ball(0x17fde6,0,.075,0,1.42,.057,1.63)
+  p.ball(0x0079bd,0,.11,0,1.12,.055,1.35)
+  for(let i=0;i<11;i++){
+    const a=i*2.4
+    p.ball(i%2?0xa9f733:0xc7ffff,1.26*Math.cos(a),.144,1.46*Math.sin(a),.14+.026*(i%4),.114,.193)
+  }
+  const slick=p.mesh(light())
+  // A portal's two rings rotate around a common vertical axis.
+  for(let j=0;j<8;j++){
+    const a=j*tau/8
+    p.part(new T.TorusGeometry(1.88,.072,6,10,.62),0xffffff,0,0,0,Math.PI/2,a)
+    p.part(new T.TorusGeometry(1.71,.036,6,10,.62),0xffffff,0,.26,0,Math.PI/2,a+.22)
+    p.box(0xffffff,1.85*Math.sin(a),.56,1.85*Math.cos(a),.062,.97,.062)
+  }
+  const gateLight=p.mesh(new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}))
+  for(let i=0;i<3;i++)for(const sign of [-1,1]){
+    p.box(0x03eafa,i*.72,.48,.32*sign,.22,.075,1.04,0,0,0)
+    p.part(new T.BoxGeometry(.94,.092,.25),0xe4ffff,i*.72,.59,sign*.37,0,sign*.88)
+  }
+  const dash=p.mesh(light())
+  for(const s of [-1,1]){
+    p.part(new T.ConeGeometry(.232,4.1,10),0x02ccff,s*1.69,.42,2.05,Math.PI/2)
+    p.part(new T.ConeGeometry(.147,3.26,10),0xfffbd6,s*1.69,.452,1.63,Math.PI/2)
+  }
+  const exhaust=p.mesh(light())
+  for(const s of [-1,1]){
+    p.part(new T.ConeGeometry(.255,1.37,9),0xff7b1a,s*1.58,-.42,.3,Math.PI)
+    p.part(new T.ConeGeometry(.17,1.04,9),0xfff488,s*1.58,-.29,.3,Math.PI)
+  }
+  const jump=p.mesh(light())
+  return {cup,missile,trail,pointer,belt,gate,slick,gateLight,dash,exhaust,jump}
+}
+
 export function buggy(id:number,map:T.Texture){
   const group=new T.Group(),body=new T.Group(),p=new Parts()
   const c=roster[id].color,trim=[white,red,0xffd95a,white][id]
@@ -365,13 +574,20 @@ export function buggy(id:number,map:T.Texture){
     transparent:true,opacity:.22,color:0x42eaff,depthWrite:false}))
   shield.position.y=.83
   group.add(shield)
-  suitcase(p,0xa85120)
-  const trunk=p.mesh()
-  trunk.scale.setScalar(.78)
-  trunk.position.set(0,.22,1.59)
+  const film=new T.Mesh(new T.SphereGeometry(2.08,48,28),bubbleFilm())
+  group.add(film)
+  const trunk=heavyCase(p)
+  trunk.position.set(0,1.56,1.29)
   body.add(trunk)
-  p.ring(0xff6cad,0,0,0,1,.102,Math.PI/2)
-  p.ring(0xffd4eb,0,.04,0,.95,.032,Math.PI/2)
+  // Two stacked, segmented pink compression waves.
+  for(const side of [-1,1]){
+    p.ring(0xff136c,0,.16*side,0,1,.046,Math.PI/2)
+    p.ring(0xfff1f7,0,.2*side,0,1.006,.018,Math.PI/2)
+  }
+  for(let j=0;j<16;j++){
+    const a=j*tau/16
+    p.part(new T.ConeGeometry(.055,.33,4),0xff9adf,1.09*Math.sin(a),0,1.09*Math.cos(a),Math.PI/2,a)
+  }
   const pulse=p.mesh(new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}))
   group.add(pulse)
   for(const side of [-1,1]){
@@ -387,7 +603,7 @@ export function buggy(id:number,map:T.Texture){
   for(const side of [-1,1])p.box(0xffdf49,side*.17,0,0,.46,.09,.06,0,side*.63)
   reaction.add(p.mesh(light()))
   group.add(reaction)
-  return {group,body,marker,reaction,wheels,head,rider,steering,shade,shield,trunk,pulse,flames,grip}
+  return {group,body,marker,reaction,wheels,head,rider,steering,shade,shield,film,trunk,pulse,flames,grip}
 }
 
 // Tied drivers share the same step height and medal color.

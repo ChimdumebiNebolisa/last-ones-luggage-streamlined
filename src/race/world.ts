@@ -139,6 +139,37 @@ function strip(shell:Shell,c:number,s:number,end:number,l:number,r:number,h:numb
       // Track scenery is baked into the existing per-chunk rail/lamp buffers.
       // Everything sits off the 7.2 m driving deck: decoration cannot alter the simulation.
       if(s>=0 && s<road.length-32 && !sorting){
+        // Guide the eye around the raised conveyor with a lower return belt.
+        if(carousel && at>709 && at<902){
+          for(const side of [-1,1]){
+            strip(rails,0x253d56,s,s+1,side*9.2,side*17,-3.1)
+            strip(rails,0x102337,s,s+1,side*11,side*15,-3)
+            strip(lamps,0x47c9cc,s,s+1,side*15,side*15.25,-2.94)
+            if(s%5===0)strip(rails,steel,s,s+1,side*11,side*15,-2.94)
+            if(s%10===0){
+              const [x,y,z]=xyz(s,side*13,-2.3)
+              rails.box([0xed8247,0x46aab1,0xffca45,0x7465a4][s/10%4],x,y,z,1.9,1.35,1.35)
+              rails.box(0x182a43,x,y+.77,z,.73,.19,.25)
+            }
+          }
+        }
+        // Light the edge of the apron beyond the service lane.
+        if(road.name==='Gate Expectations' && (at<223 || at>411 && at<563)
+          || dusk && !bridge && !tunnel && !road.separated(s)){
+          for(const side of [-1,1]){
+            const x=side*(dusk?19:21)
+            strip(rails,0x253951,s,s+1,x,x+side*4,-.24)
+            strip(lamps,0xd8ac59,s,s+1,x,x+side*.13,-.19)
+            if(s%6<3)strip(rails,edge,s,s+1,x+side*2,x+side*2.16,-.18)
+            if(s%24===6){
+              const [a,b,c]=xyz(s,x+side*4.45,0)
+              rails.box(shadow,a,b+1.86,c,.21,5,.21)
+              rails.box(steel,a,b+4.38,c,2.3,.72,.42)
+              lamps.box(0xffebae,a,b+4.4,c,2,.45,.47)
+              lamps.box(0xff6044,a,b+4.97,c,.24,.36,.24)
+            }
+          }
+        }
         if(road.name==='Gate Expectations' && (at<223 || at>411 && at<563)){
           for(const side of [-1,1]){
             strip(rails,0x30485c,s,s+1,Math.min(side*8.8,side*20),Math.max(side*8.8,side*20),-.3)

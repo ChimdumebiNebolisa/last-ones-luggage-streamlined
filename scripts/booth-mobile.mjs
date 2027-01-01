@@ -55,6 +55,12 @@ const orientation=(beta,gamma=0)=>page.evaluate(([beta,gamma])=>
   dispatchEvent(new DeviceOrientationEvent('deviceorientation',{beta,gamma})),[beta,gamma])
 const start=async()=>{
   await page.locator('#quickRace').tap()
+  await page.evaluate(()=>{for(let i=0;i<10;i++)window.advanceTime(100)})
+  const lights=page.locator('#lights'),cue=page.locator('#danger')
+  assert.equal(await lights.textContent(),'Ready')
+  assert.match(await cue.textContent(),/Hold either side to steer/)
+  const tip=await cue.boundingBox(),signal=await lights.boundingBox()
+  assert.ok(tip && signal && tip.y+tip.height<=signal.y,'Steering tip must clear the starting lights')
   await d.ready()
   await d.wait('play')
 }

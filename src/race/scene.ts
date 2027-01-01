@@ -1,13 +1,14 @@
+import { departures } from './cinema.ts'
 import * as T from 'three'
 import { softSpot,pool,light } from '../three/kit.ts'
 import { cloudSea } from '../three/station.ts'
 import { shoveWeight,tune } from './items.ts'
 import { roster,type Race } from './sim.ts'
 import { freezeTicks } from './drivers.ts'
-import { arrivals,buggy,gadget,Parts,suitcase,tractor,serviceBay,standingPilot } from './art.ts'
+import { arrivals,buggy,gadget,Parts,suitcase,tractor,serviceBay,standingPilot,iceBlock,raceEffects } from './art.ts'
 import { clamp,mix,standard,type Road } from './course.ts'
 import { position,airfield } from './world.ts'
-import { arrivalScene,ease,gateOpening,gearExtension,gesture,medallists,paradePosition,podiumAt,steppingOn } from './staging.ts'
+import { arrivalScene,departureDuration,ease,gateOpening,gearExtension,gesture,medallists,paradePosition,podiumAt,steppingOn } from './staging.ts'
 import type { View } from './graphics.ts'
 
 const suspension=[1.14,1.34,.78,1]
@@ -35,6 +36,8 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
   sun.position.set(6,6,-9)
   bounce.position.set(-3,2,4)
   scene.add(sun,bounce,new T.HemisphereLight(0xfff9ee,0x829ed2,1.95),mist.group)
+  const scenes=[scene]
+  const resources=new Set<{dispose():void}>([spot,sky])
   let disposed=false,failed=false
   const lost=(e:Event)=>{e.preventDefault();loss()}
   function dispose(){
@@ -42,8 +45,7 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
     disposed=true
     canvas.removeEventListener('webglcontextlost',lost)
     signal.removeEventListener('abort',dispose)
-    const resources=new Set<{dispose():void}>([spot,sky])
-    scene.traverse(o=>{
+    for(const root of scenes)root.traverse(o=>{
       if(o instanceof T.Mesh){
         if(o instanceof T.InstancedMesh) resources.add(o)
         resources.add(o.geometry)
@@ -93,10 +95,7 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
     for(const side of [-1,1]) for(let col=0;col<6;col++)for(let row=0;row<2;row++)
       part.box((col+row)%2?0xffc454:0x33253b,side*.85,-.155+row*.1,-.65+col*.27,.047,.096,.263)
     const checksModel=part.mesh(light())
-    part.box(0x5cc2ee,0,.61,0,2.4,1.24,3.17,.24)
-    part.box(0x9af5ff,-.66,1.1,-.44,.98,1.16,1.74,.2,0,.14)
-    part.box(0xc9fbff,.73,1.14,.5,.81,.97,1.47,.17,.23)
-    const frostModel=part.mesh(new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.47,depthWrite:false}))
+    const frostModel=iceBlock(part)
     const karts=roster.map(({color},id)=>{
       const kart=buggy(id,spot)
       const gear=attachments.map(model=>model.clone()),launcher=launcherModel.clone(),checks=checksModel.clone(),frost=frostModel.clone()
@@ -216,27 +215,19 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       mystery.geometry.dispose();mystery.material.dispose()
       tag.geometry.dispose();tag.material.dispose()
     }
-    suitcase(part,0xfe2d51)
-    const shot=part.mesh()
-    part.ball(0x27ead9,0,.044,0,1.24,.038,1.48)
-    for(let i=0;i<6;i++) part.ball(0xeaffff,Math.sin(i*7),.1,Math.cos(i*7),.099)
-    const spill=part.mesh()
-    part.box(0x00c994,0,.04,0,tune.stripWidth,.043,1.96)
-    for(const side of [-1,1])part.box(0xb7ffe1,.57*side,.075,0,1.37,.033,.22,0,side*.51)
-    const belt=part.mesh()
-    part.box(0xff423a,0,.48,0,1,.88,.22)
-    for(const y of [.26,.7])part.box(0xffe89b,0,y,0,1,.13,.24)
-    const fence=part.mesh()
-    const effects=karts.map(()=>{
-      const bag=shot.clone(),patch=spill.clone()
-      const tiles=Array.from({length:tune.stripLength/2},()=>belt.clone()),walls=[fence.clone(),fence.clone()]
-      scene.add(bag,patch,...tiles,...walls)
-      return {bag,patch,tiles,walls}
+    const fx=raceEffects()
+    const effects=karts.map((kart,i)=>{
+      const bag=fx.missile.clone(),patch=fx.slick.clone(),trail=fx.trail.clone(),pointer=fx.pointer.clone()
+      const tiles=Array.from({length:tune.stripLength/2},()=>fx.belt.clone()),walls=[fx.gate.clone(),fx.gate.clone()]
+      const portal=fx.gateLight.clone(),dash=fx.dash.clone(),jump=fx.jump.clone(),jets=fx.exhaust.clone()
+      if(i)portal.material=portal.material.clone()
+      jets.position.z=1.53
+      kart.body.add(jump,jets)
+      kart.group.add(portal,dash)
+      scene.add(bag,patch,trail,pointer,...tiles,...walls)
+      return {bag,patch,tiles,walls,trail,pointer,portal,dash,jets,jump}
     })
-    part.rod(0xfdf3e2,0,0,0,.29,.51)
-    part.rod(0x643418,0,.26,0,.27,.03)
-    part.ring(0xfdf3e2,.28,0,0,.138,.039)
-    const cup=part.mesh()
+    const cup=fx.cup
     part.box(0x62fff0,0,0,0,.31,.61,.24,.067)
     part.rod(0xfefccb,0,.36,0,.105,.14)
     const bottle=part.mesh()
@@ -245,6 +236,37 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
     const pickupParticles=6,pickupSparkLimit=4*pickupParticles
     const sparks=new T.InstancedMesh(new T.BoxGeometry(.068,.068,.22),new T.MeshBasicMaterial(),32+pickupSparkLimit)
     const particle=new T.Object3D(),tint=new T.Color()
+    const bits=new T.InstancedMesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial(),768)
+    bits.setColorAt(0,tint)
+    scene.add(bits)
+    const thawAt=[-100,-100,-100,-100]
+    function fleck(s:number,d:number,y:number,c:number,w:number,h:number,l:number,tilt=0){
+      if(bits.count===768)return
+      place(particle,s,d,y)
+      particle.rotateZ(tilt)
+      particle.scale.set(w,h,l)
+      particle.updateMatrix()
+      bits.setMatrixAt(bits.count,particle.matrix)
+      bits.setColorAt(bits.count++,tint.setHex(c))
+    }
+    function impact(kind:'case'|'ice'|'film',u:number,a:number,b:number,y:number){
+      if(u<0 || u>=1)return
+      const ice=kind==='ice',dust=kind==='case'
+      for(let j=0;j<26 && bits.count<768;j++){
+        const h=j*2.4,c=Math.cos(h),s=Math.sin(h),seed=(j*17%23)/23
+        const dist=(dust?.97:1.23)+u*(2.1+seed*1.64)
+        const lift=dust?.19+u*(1-u)*seed*4:Math.max(.08,.66+seed*1.58+u*(3+seed*4)-u*u*5)
+        const radius=(dust?.11:ice?.18:.13)*(.62+seed)*(1-u)
+        place(particle,a+dist*c-(dust?1:0),b+dist*s,y+lift)
+        particle.rotateZ(h+u*5)
+        particle.rotateX(j+u*4)
+        particle.scale.set(radius,radius*(dust?1.5:ice?2.24:1.25),radius)
+        particle.updateMatrix()
+        bits.setMatrixAt(bits.count,particle.matrix)
+        const color=dust?(j%3?0xffcb35:0xfff5bf):ice?(j%3?0x69eeff:0x188dff):(j%3?0x5afaff:0xff82e1)
+        bits.setColorAt(bits.count++,tint.setHex(j%4?color:0xffffff))
+      }
+    }
     sparks.setColorAt(0,tint)
     scene.add(sparks)
     function resize(w:number,h:number){
@@ -252,8 +274,17 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       camera.aspect=w/h
     }
     const viewAxis=new T.Vector3()
+    const cinema=departures(sky,spot)
+    scenes.push(...cinema.scenes)
+    resources.add(cinema.skyCopy)
     let lastFrame=-1,lastGame:View['game']|undefined
+    const trailState=karts.map(()=>({at:0,lane:0,dl:0,ds:0,hit:-999,flash:0,swap:false}))
     function paint({game,home,reduce,alpha,clock,rear=false,elapsed=0,preview=false,inspect=false,bay=false,tour=false,presentation,rematches,finishScene=arrivalScene}:View){
+      const duration=!preview && !home && !bay && finishScene.mode==='arrival'?departureDuration(game):0
+      if(duration && !reduce && elapsed<duration){
+        cinema.render(renderer,game,elapsed,camera.aspect)
+        return
+      }
       const driverBay=bay && presentation==='driver',vehicleBay=bay && presentation==='vehicle'
       standees.forEach(a=>{a.group.visible=a.shadow.visible=false})
       if(bay){
@@ -275,6 +306,26 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       const grid=clamp(1-game.tick/110,0,1)
       const anim=reduce?0:clock/1000
       const visualTick=game.tick-1+alpha
+      for(const k of game.field){
+        const t=trailState[k.id]
+        if(lastGame!==game || game.tick<lastFrame){
+          t.hit=-999;t.dl=t.ds=0;t.flash=0
+        }else if(k.power.flash>t.flash){
+          t.dl=t.lane-k.d
+          t.ds=t.at-k.s
+          t.swap=game.history.some(f=>f.item===10 && f.outcome==='hit' &&
+            (f.source===k.id || f.target===k.id) && game.tick-f.tick<=25)
+          if(!t.swap)t.ds=0
+        }
+        t.lane=k.d;t.at=k.s;t.flash=k.power.flash
+        if(k.braced){
+          for(let j=game.history.length-1;j>=0;j--){
+            const h=game.history[j]
+            if(game.tick-h.tick>18)break
+            if(h.target===k.id && h.outcome==='resisted'){t.hit=h.tick;break}
+          }
+        }
+      }
       if(!home)parkedAt=-1
       else if(parkedAt<0)parkedAt=clock
       const idle=reduce?0:(clock-parkedAt)/1000
@@ -288,7 +339,7 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       const incoming=inspect && game.powers.shots.some(b=>b.life && b.target===0)
       const focus=preview && !inspect?0:win || result && game.fullField?finish:incoming?s-3:inspect?s+clamp((game.field.reduce((n,k)=>n+(k.active?k.s-s:0),0))/3,-3,3):s
       const show=result || preview
-      const order=result?medallists(finishScene.order??game.standings):game.standings,arrive=podiumAt(finishScene)
+      const order=result?medallists(finishScene.order??game.standings):game.standings,arrive=duration || podiumAt(finishScene)
       const roll=reduce?1:ease(clamp(elapsed/arrive,0,1))
       const podium=!!result && !preview && !!order.length && (reduce || elapsed>=arrive)
       const parade=!!result && !preview && !podium && finishScene.mode==='prix'
@@ -365,8 +416,12 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       } else {
         camera.fov=Math.max(54,2*Math.atan(.54/aspect)*180/Math.PI)
         const distance=8.1+grid*5.6+(player.speed-22)*.058
-        const pos=point(s-sign*distance,d*(1-.85*grid),4.04+grid*1.5+player.height*.57)
-        const target=point(s+sign*(8+(player.speed-22)*.45+Math.abs(road.segment(s+14).turn)*150),d*(.94-grid*.84)+player.yaw*1.25,1.12+player.height*.24)
+        // Catch up to a lane exit or position trade without snapping the view.
+        const old=trailState[player.id],swap=old.swap
+        const slide=reduce || !old.flash?0:1-ease(clamp(((swap?25:12)-old.flash+alpha)/(swap?14:10),0,1))
+        const focusS=s+slide*old.ds,focusD=d+slide*old.dl
+        const pos=point(focusS-sign*distance,focusD*(1-.85*grid),4.04+grid*1.5+player.height*.57)
+        const target=point(focusS+sign*(8+(player.speed-22)*.45+Math.abs(road.segment(s+14).turn)*150),focusD*(.94-grid*.84)+player.yaw*1.25,1.12+player.height*.24)
         camera.position.set(pos.x,pos.y,pos.z)
         camera.lookAt(target.x,target.y,target.z)
       }
@@ -379,7 +434,8 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       mist.group.rotation.y=Math.atan2(viewAxis.x,viewAxis.z)
       for(let i=0;i<2;i++) for(let j=0;j<gates[i].length;j++)
         gates[i][j].material.color.setHex(game.fullField || j<game.judge.tickets[i].length?0x12efaa:0xffce37)
-      sparks.count=0
+      sparks.count=bits.count=0
+      if(lastGame!==game || game.tick<lastFrame)thawAt.fill(-100)
       for(const [row,{group,s:at}] of pickups.entries()){
         group.visible=!home && (!preview || inspect) && !!game.powers.rows.length && (at-s)*sign>-5 && (at-s)*sign<184
         if(!group.visible)continue
@@ -407,7 +463,7 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
       }
 
       for(const k of game.field){
-        const {group,body,shade,wheels,gear,launcher,checks,frost,flames,pulse,shield,trunk,marker,reaction}=karts[k.body]
+        const {group,body,shade,wheels,gear,launcher,checks,frost,flames,pulse,shield,film,trunk,marker,reaction}=karts[k.body]
         const {head,rider,steering,grip,bag,eyes}=karts[k.driver]
         const familiar=!reduce && rematches?.includes(k.driver)
         if(steering.parent!==body)body.add(steering)
@@ -472,7 +528,7 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
         group.visible=preview?!k.id || inspect && k.active:home || parade || k.active || crossed || latest && fold<1
         if(!group.visible) continue
         if(parade || k.active || crossed)group.scale.setScalar(1)
-        else group.scale.set(1-.79*fold,Math.max(.02,1-fold*1.6),1-.84*fold)
+        else group.scale.setScalar(1-.985*fold)
         if(home){
           const [x,z]=[[0,0],[-2.7,3],[2.72,1.85],[.35,5.1]][k.id]
           group.position.set(x,0,z)
@@ -510,7 +566,8 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
         shade.position.y+=lift
         marker.position.y=y
         const dragDuration=Math.round(tune.drag*k.statsTune.penalty)
-        const load=reduce?Number(!!p.drag):clamp(Math.min((dragDuration-p.drag+1)/9,p.drag/14),0,1)
+        const age=dragDuration-p.drag+alpha
+        const load=reduce?Number(!!p.drag):clamp(Math.min((age-7)/3,p.drag/12),0,1)
         const ignite=clamp(Math.max(p.coffee,p.belt)/13,0,1)
         body.position.y=.861+y-Math.pow(k.spring,suspension[k.body])*.139-load*.185-(!reduce&&p.coffee?.06*ignite:0)+(home?.012*Math.sin(anim*4+k.id):0)
         const recoil=reduce?0:shoveWeight(p.wave)*(p.wave>22?1:.6)
@@ -549,6 +606,66 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
           wheel.rotation.set(home || bay?0:-a/.392,front && !parade?-k.steer*.35:0,k.active || parade?0:fold*1.5,'YXZ')
         }
         const outfit=k.active && !home && !bay && (!show || inspect)
+        const {portal,dash,jump,jets}=effects[k.body],old=trailState[k.id]
+        const shifted=!!p.flash && old.swap
+        const progress=reduce?0:visualTick
+        const side=old.dl>0?-1:1
+        dash.visible=outfit && !!p.flash && !shifted
+        if(dash.visible){
+          dash.position.x=-(reduce?1.85:1.47+p.flash*.088)*side
+          dash.scale.x=side
+          dash.scale.y=1.28
+        }
+        portal.visible=outfit && (marked || shifted || k.braced)
+        if(portal.visible){
+          const spark=k.braced && visualTick-old.hit<13
+          portal.position.y=.16+y
+          portal.rotation.y=progress*(p.swap?-.095:.095)
+          portal.scale.setScalar(k.braced?1.09:shifted && !reduce?1.43-.016*p.flash:1)
+          portal.material.opacity=shifted?clamp(p.flash/14,0,1):.93
+          ;(portal.material as T.MeshBasicMaterial).color.setHex(k.braced?spark?0xffee72:0xc182ff:p.swap?0xff5aeb:0x3dffeb)
+        }
+        jump.visible=outfit && k.flying
+        jump.scale.y=1.03+.18*Math.sin(progress*.66)
+        jets.visible=outfit && k.effect===0 && k.timer>0 && !p.freeze
+        jets.scale.z=reduce?.69:clamp((72-k.timer)/10,.05,1)*(1+.11*Math.sin(progress))
+        if(outfit && !reduce){
+          if(p.swap){
+            const tgt=game.field[p.swapTarget]
+            for(let j=0;j<24;j++){
+              const u=(j/24+progress*.019)%1,g=Math.sin(u*Math.PI)
+              fleck(mix(a,tgt.s-.87,u),mix(b,tgt.d,u),1.8+2.4*g,j%2?0xff65fa:0x55ffff,.085,.096,.23)
+            }
+          }
+          if(shifted || marked || k.braced){
+            const hit=visualTick-old.hit
+            const burst=k.braced && hit<16?1-hit/16:0
+            for(let i=0;i<18;i++){
+              const ang=i*Math.PI/9+progress*.026,dist=1.78+burst*.9
+              const up=(progress*.053+i*.37)%1
+              const color=k.braced?burst?0xffea7b:i%2?0xffb637:0xac6fff:i%2?0xff6fff:0x40fffc
+              const w=.063+burst*.133
+              fleck(a+Math.cos(ang)*dist,b+Math.sin(ang)*dist,y+.26+up*(k.braced?1.74:2.68),color,w,w*3.9,w,burst*ang)
+            }
+          }
+          if(p.hit || p.slip || p.wave || k.flying || p.flash && !shifted || p.coffee || p.belt || jets.visible){
+            for(let i=0;i<20;i++){
+              const u=(progress*.055+i*.317)%1,dir=i%2?1:-1
+              if(p.flash && !shifted)fleck(a+Math.sin(i)*1.35,b+old.dl*u,.4+(i%5)*.34,i%3?0x29faf8:0xffffff,.065,.55,.052,Math.PI/2)
+              else if(p.hit || p.slip || p.wave){
+                const radius=p.slip?1.12+u*.94:1.21+u*1.18
+                const color=p.wave?0xff62cb:p.slip?i%3?0x2dffca:0xf6f782:i%3?0xffb025:0xffffff
+                fleck(a+(p.slip?-u*3:Math.cos(i*7)*radius),b+(p.slip?dir:Math.sin(i*7))*radius,y+.17+u*(1-u)*4.87,color,.113,.19,.106,i+u*5)
+              }else if(k.flying){
+                fleck(a-1.6*u,b+dir*(1.5+u*.39),y*(1-u)+.24,i%3?0xffba2c:0xfff8da,.1,.18,.081,i+u)
+              }else{
+                const color=i%4===0?0xfffee3:p.coffee?0xff9627:p.belt?0x24ffb7:0x50dfff
+                fleck(a-1.1-u*4.38,b+dir*((jets.visible?1.65:.72)+u*.68),y+.38+(i%5)*.162,color,.048,.057,.4+.42*u)
+              }
+            }
+          }
+        }
+        if(outfit && p.slip && !reduce)group.rotateY(.46*Math.sin(p.slip*.24)*clamp(p.slip/8,0,1))
         const extension=outfit?gearExtension(k,visualTick,reduce):0
         for(const [i,g] of gear.entries()){
           g.visible=k.driver===i && extension>0
@@ -558,33 +675,60 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
         checks.visible=outfit && !!p.coffee
         frost.visible=outfit && !!p.freeze
         if(frost.visible){
+          thawAt[k.id]=game.tick+p.freeze
           frost.position.y=y
-          frost.scale.setScalar(reduce?1:.82+.18*Math.min(1,(freezeTicks-p.freeze+1)/7,p.freeze/8))
+          const rise=reduce?1:clamp((freezeTicks-p.freeze+alpha)/5,0,1)
+          frost.scale.set(.8+.2*rise,.08+.92*rise, .8+.2*rise)
         }
-        shield.visible=!bay && !!(p.bubble || p.pop || k.braced)
-        shield.position.y=.83+y
-        const expand=reduce?1:clamp((tune.bubble-p.bubble+1)/10,0,1)
-        shield.scale.setScalar(k.braced?1.04:p.pop?1+(18-p.pop)/34:.65+expand*.35)
-        shield.material.opacity=k.braced?.24:p.pop?p.pop*.018:.19*clamp(p.bubble/30,0,1)
-        shield.material.color.setHex(k.braced?0xd183ff:0x42eaff)
+        if(outfit && !reduce && !p.freeze)impact('ice',(game.tick+alpha-thawAt[k.id])/19,a,b,y)
+        shield.visible=!bay && k.braced
+        shield.position.y=1.03+y
+        shield.scale.setScalar(1.14)
+        shield.material.opacity=(!reduce && visualTick-old.hit<8)?.46:.14
+        shield.material.color.setHex(0xad64fe)
+        film.visible=outfit && !k.braced && !!(p.bubble || p.pop)
+        if(film.visible){
+          const burst=p.pop?(18-p.pop+alpha)/18:0
+          const expand=reduce || p.pop?1:clamp((tune.bubble-p.bubble+alpha)/10,0,1)
+          film.position.y=1.16+y
+          film.scale.setScalar(reduce?1:.57+.43*expand+.10*Math.sin(expand*Math.PI)+burst*.54)
+          const u=film.material.uniforms
+          u.age.value=anim
+          u.burst.value=burst
+          u.fade.value=p.pop?1:clamp(p.bubble/18,0,1)
+          if(p.pop && !reduce)impact('film',burst,a,b,y)
+        }
         pulse.visible=!bay && !!p.pulse
         if(pulse.visible){
           const fraction=clamp((tune.pulse-p.pulse)/14,0,1)
-          pulse.position.y=.53+y
-          pulse.scale.setScalar(reduce?tune.radius:.95+(tune.radius-.75)*ease(fraction))
+          pulse.position.y=.61+y
+          const reach=reduce?tune.radius:.95+(tune.radius-.75)*ease(fraction)
+          pulse.scale.set(reach,1.24,reach)
           ;(pulse.material as T.MeshBasicMaterial).opacity=reduce?.5:Math.min(.92,p.pulse/11)
         }
-        trunk.visible=!bay && !!p.drag
-        trunk.position.y=.22+(1-load)*1.3
-        trunk.rotation.x=(1-load)*.32
+        trunk.visible=outfit && !!p.drag
+        if(trunk.visible){
+          const fall=reduce?1:clamp(age/9,0,1)
+          const bounce=reduce?0:Math.sin(Math.PI*clamp((age-9)/10,0,1))
+          // Keep the road visible beyond the player's own case.
+          const onBoard=!k.id && !rear && !inspect
+          trunk.position.y=(onBoard?1.31:1.63)+4.2*(1-fall*fall)+.28*bounce
+          trunk.rotation.z=.24*(1-fall)-.071*bounce
+          trunk.scale.setScalar((onBoard?.82:1)*(reduce?1:clamp(p.drag/10,0,1)))
+          if(!reduce)impact('case',(age-9)/21,a,b,y)
+        }
         flames.visible=!bay && !p.freeze && !!(k.effect===0 || k.flying || p.coffee || p.belt)
         flames.scale.z=p.hit || p.drag?.66:k.flying?1.04:k.effect<0?.46+.54*ignite:1
-        if(p.coffee>tune.coffee-24){
-          const sip=reduce?1:clamp((tune.coffee-p.coffee+1)/24,0,1)
+        if(p.coffee>tune.coffee-42){
+          const sip=reduce?.55:clamp((tune.coffee-p.coffee+1)/42,0,1)
           cup.visible=true
-          place(cup,a-.2,b+.79-.38*sip,1.24+y+.55*Math.sin(sip*Math.PI))
-          cup.rotateZ(sip*1.28)
-          cup.scale.setScalar(Math.min(1,(1-sip)*4))
+          place(cup,a-.25,b+1.49-.47*sip,1.94+y+1.07*Math.sin(sip*Math.PI))
+          cup.rotateZ(sip*.91)
+          cup.scale.setScalar(1.16*clamp(Math.min(sip*6,(1-sip)*5),.08,1))
+          if(!reduce)for(let i=0;i<6;i++){
+            const f=(i/6+visualTick*.034)%1
+            fleck(a-.3,b+1.4-.91*sip+Math.sin(f*10)*.12,y+2.62+Math.sin(sip*Math.PI)+f*.72,0xfff7da,.083,.146,.082)
+          }
         }
         if(!home && (!preview || inspect) && !result && !reduce && (k.scrub || k.draft || p.pop || k.spring>.15 || p.slip || flames.visible || p.freeze)){
           tint.setHex(p.freeze?0x64eeff:k.scrub?0xffc34b:flames.visible?0xff7632:0xb7ffff)
@@ -599,16 +743,25 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
           }
         }
       }
+      bits.visible=bits.count>0
+      if(bits.visible){
+        bits.instanceMatrix.needsUpdate=bits.instanceColor!.needsUpdate=true
+        bits.computeBoundingSphere()
+      }
       sparks.visible=sparks.count>0
       if(sparks.visible){
         sparks.instanceMatrix.needsUpdate=sparks.instanceColor!.needsUpdate=true
         sparks.computeBoundingSphere()
       }
-      for(const [i,{bag,patch,tiles,walls}] of effects.entries()){
+      for(const [i,{bag,patch,tiles,walls,trail,pointer}] of effects.entries()){
         const strip=game.powers.strips[i],wall=game.powers.barriers[i]
         tiles.forEach((tile,n)=>{
           tile.visible=!!strip.life
-          if(tile.visible)place(tile,strip.s+2*n+1,strip.d)
+          if(tile.visible){
+            const t=reduce?1:clamp((tune.stripLife-strip.life-1.4*n)/5,.04,1)
+            place(tile,strip.s+2*n+1,strip.d)
+            tile.scale.set(t,reduce?1:1.16+.47*Math.sin(n*1.3-visualTick*.3),1)
+          }
         })
         walls.forEach((mesh,n)=>{
           mesh.visible=!!wall.life
@@ -616,19 +769,53 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
           const side=n?1:-1,edge=side*7.2,gap=wall.d+side*2
           place(mesh,wall.s,(edge+gap)/2)
           mesh.scale.x=Math.abs(edge-gap)
+          mesh.scale.y=reduce?1:clamp((tune.barrierLife-wall.life+alpha)/7,.01,1)
+          if(!reduce)for(const k of game.field){
+            if(!k.active || k.id===i || (k.d-wall.d)*side<=2)continue
+            // Fold just the struck arm as the kart crosses its collision line.
+            const distance=k.s-wall.s
+            if(distance>-.55 && distance<5.3){
+              const open=clamp(Math.min((distance+.55)/.96,(5.3-distance)/2.1),0,1)
+              mesh.scale.y*=1-.92*ease(open)
+            }
+          }
         })
         const shot=game.powers.shots[i],trap=game.powers.traps[i],bottle=bottles[i]
         bottle.visible=false
         bag.visible=!!shot.life
-        if(bag.visible){ place(bag,shot.s,shot.d,.92); bag.rotateZ(anim*7) }
+        pointer.visible=bag.visible && shot.target===player.id && rear
+        trail.visible=bag.visible && !reduce
+        if(bag.visible){
+          // The collision is scored at the kart's centre. Draw a blocked shot meeting the film instead.
+          const target=game.field[shot.target],gap=target.s-shot.s
+          const guard=(target.power.bubble || target.braced) && Math.abs(shot.d-target.d)<1.23 && target.height<.3
+          const contact=guard?1-ease(clamp(gap/8,0,1)):0
+          const lift=pointer.visible && !reduce?ease(clamp((19-gap)/13,0,1)):0
+          const depth=shot.s-3.58*contact
+          const z=1.16+.67*contact+lift*1.32*(1-contact)
+          const size=pointer.visible?1.21+.41*clamp(gap/18,0,1):1.06
+          place(bag,depth,shot.d,z)
+          bag.scale.setScalar(size)
+          bag.rotateZ(Math.sin(anim*10)*.27)
+          if(pointer.visible){
+            place(pointer,depth,shot.d,z+size*1.04+.2+.12*Math.sin(11*anim))
+            pointer.quaternion.copy(camera.quaternion)
+            pointer.scale.setScalar(size)
+          }
+          if(trail.visible){
+            place(trail,depth,shot.d,z)
+            trail.scale.set(size,size,1+.22*Math.sin(anim*23))
+          }
+        }
         patch.visible=!!trap.life
         if(patch.visible){
           place(patch,trap.s,trap.d)
-          patch.scale.setScalar(reduce?1:clamp((tune.trap-trap.life+1)/14,.1,1))
+          patch.scale.setScalar(reduce?1:clamp((tune.trap-trap.life+1)/9,.1,1))
           if(trap.life>225){
             const drop=reduce?1:clamp((tune.trap-trap.life)/16,0,1)
             bottle.visible=true
-            place(bottle,trap.s,trap.d,.18+1.18*(1-drop*drop))
+            place(bottle,trap.s,trap.d,.39+1.61*(1-drop*drop))
+            bottle.scale.setScalar(1.53)
             bottle.rotateZ(1.75*drop)
           }
         }
