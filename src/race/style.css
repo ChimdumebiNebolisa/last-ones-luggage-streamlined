@@ -66,6 +66,45 @@ h1 em { font-style:normal; color:var(--sun) }
 .course { font-size:clamp(13px,1.2vw,20px); text-align:right; text-shadow:1px 1px 3px var(--ink) }
 #fallback { position:absolute; top:13%; right:4%; font-size:13px; text-shadow:0 2px 3px black }
 #play { touch-action:none; pointer-events:none }
+#play:has(#boarding:not([hidden])) > :not(#boarding,#hud),
+#play:has(#boarding:not([hidden])) #mirror,
+[data-state=grid] #notice,[data-state=grid] #telemetry,[data-state=grid] #place { visibility:hidden }
+#boarding {
+  position:absolute; inset:0;
+  background:linear-gradient(90deg,#061327fa,#07172ae0 30%,#07172a00 65%),linear-gradient(transparent 65%,#07172ae6);
+  display:flex; align-items:center; padding:0 var(--x) 5vh;
+}
+.boardingInfo { width:48vw; font-size:clamp(17px,min(2.3vw,4.2vh),44px) }
+.boardingInfo .flight { font-size:max(12px,.61em); gap:.65em; font-weight:700 }
+.boardingInfo b { padding-left:.8em; border-left:2px solid #fff8e680; color:var(--cream) }
+.boardingInfo h2 {
+  font-size:min(8.25vw,15.2vh); margin:.2em .08em .32em; letter-spacing:-.018em;
+  transform:skew(-8deg); color:var(--cream); text-shadow:.04em .06em #07172a;
+}
+.boardingInfo em { display:block; font-style:normal; color:var(--sun) }
+.boardingTip { display:flex; gap:.65em; align-items:center; line-height:1.21; text-shadow:0 2px 4px var(--ink); text-wrap:pretty }
+#tipIcon { width:2.28em; flex:none; padding:.18em; background:var(--cream); border-radius:.22em; box-shadow:0 .12em #ff7124; transform:rotate(-6deg) }
+#tipIcon svg { display:block; width:100% }
+.flightPath {
+  position:absolute; bottom:max(9%,env(safe-area-inset-bottom)); left:var(--x); right:var(--x);
+  background:repeating-linear-gradient(90deg,#fff8e68c 0 10px,transparent 10px 18px);
+  height:3px; font-size:clamp(22px,min(3.3vw,6vh),58px); margin:0 .55em;
+}
+.flightPath:after {
+  content:''; position:absolute; right:-.5em; top:-.31em; width:.75em; height:.75em;
+  background:repeating-conic-gradient(var(--ink) 0 25%,var(--cream) 25% 50%) 0 0/.375em .375em; transform:skew(-8deg);
+}
+#flightProgress { position:relative; height:100%; background:var(--sun); color:var(--sun) }
+#flightProgress svg { position:absolute; right:-.5em; width:1em; top:50%; transform:translateY(-50%); filter:drop-shadow(0 2px 2px var(--ink)) }
+@media(orientation:portrait){
+  #boarding { align-items:flex-end; padding-bottom:15dvh; background:linear-gradient(transparent 24%,#06132730 39%,#061327ee 60%,#061327 96%) }
+  .boardingInfo { width:100%; font-size:clamp(17px,min(5.2vw,3.1dvh),32px) }
+  .boardingInfo h2 { font-size:min(14vw,8.2dvh); margin:.15em .08em .26em }
+  .flightPath { bottom:max(7%,env(safe-area-inset-bottom)) }
+}
+@media(prefers-reduced-motion:reduce){
+  #flightProgress svg { display:none }
+}
 #play button { pointer-events:auto; touch-action:none; -webkit-touch-callout:none }
 #hud,.slots,#steer { display:flex; align-items:center; position:absolute; gap:10px }
 #hud { left:max(3vw,env(safe-area-inset-left)); right:max(3vw,env(safe-area-inset-right)); top:max(4vh,env(safe-area-inset-top)); justify-content:space-between; text-shadow:0 2px 4px #061022bb }
@@ -304,7 +343,6 @@ select { background:#162d48 }
 #lights[data-phase=Ready]{--red:#ff534b}
 #lights[data-phase=Set]{--amber:#ffca37}
 #lights[data-phase=Go]{--green:#54efae}
-#lights[data-phase=Grid]{font-size:clamp(14px,2vw,30px);width:max-content;max-width:95vw}
 #danger{font-weight:700;color:#fff1be;width:max-content;max-width:90%}
 #danger:empty{display:none}
 #cue[data-outcome=shielded]{border:3px solid #7eefed;border-radius:3em}

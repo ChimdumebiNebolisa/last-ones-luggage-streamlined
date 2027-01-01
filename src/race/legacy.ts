@@ -9,7 +9,7 @@ import type { View } from './graphics.ts'
 export function legacy(image:HTMLImageElement){
   const canvas=document.createElement('canvas')
   const ctx=canvas.getContext('2d')!
-  function paint({game,home,alpha,rear=false,bay=false,preview=false,inspect=false,reduce,clock,elapsed=0,presentation,finishScene=arrivalScene}:View){
+  function paint({game,home,alpha,boarding,rear=false,bay=false,preview=false,inspect=false,reduce,clock,elapsed=0,presentation,finishScene=arrivalScene}:View){
     const {lines,point,bags,belts,slicks,jumps,divider}=game.road,clusters=game.powers.rows
     const dir=rear || inspect && game.powers.shots.some(b=>b.life && b.target===0)?-1:1
     if(home){ctx.clearRect(0,0,canvas.width,canvas.height);return}
@@ -64,8 +64,9 @@ export function legacy(image:HTMLImageElement){
       if(id===1){ellipse('#152944',0,-1.72,.38,.095);ellipse('#fff9e8',0,-1.83,.45,.11);ellipse('#f5cc4f',0,-1.75,.054,.044);for(let j=0;j<3;j++)ellipse('#f7d463',0,-.88+j*.12,.033,.033)}
       ctx.restore()
     }
-    if(bay){
-      const cx=w*(w<h?.5:.74),cy=h*(w<h?.322:.69),scale=Math.min(w*(w<h?.24:.11),h*.205)
+    if(bay || boarding!==undefined){
+      const portrait=w<=h
+      const cx=w*(portrait?.5:.74),cy=h*(portrait?(boarding!==undefined?.43:.322):.69),scale=Math.min(w*(portrait?.24:.11),h*.205)
       ctx.save()
       ctx.translate(cx,cy)
       ctx.scale(scale,scale)
@@ -78,7 +79,7 @@ export function legacy(image:HTMLImageElement){
       ctx.fillStyle='#0b1b30'
       ctx.beginPath();ctx.ellipse(0,0,1.81,.57,0,0,Math.PI*2);ctx.fill()
       if(presentation==='driver'){mascot(k.driver,0,-.01,w<h?1.14:1.6,reduce?0:clock/1000);ctx.restore();return}
-      const angle=game.angle??(reduce?.68:clock*.00036)
+      const angle=boarding!==undefined?(reduce?.55:.35+.4*ease(boarding)):game.angle??(reduce?.68:clock*.00036)
       const dx=Math.sin(angle),dz=Math.cos(angle)
       const color='#'+roster[k.body].color.toString(16).padStart(6,'0')
       for(const end of [-1,1])for(const side of [-1,1]){

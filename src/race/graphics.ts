@@ -2,7 +2,7 @@ import panorama from './mayday.svg'
 import type { Race } from './sim.ts'
 import { legacy } from './legacy.ts'
 import type { FinishScene } from './staging.ts'
-export type View={game:Race,alpha:number,clock:number,home:boolean,reduce:boolean,inspect?:boolean,preview?:boolean,bay?:boolean,tour?:boolean,presentation?:'driver'|'vehicle'|'track',rematches?:number[],rear?:boolean,elapsed?:number,finishScene?:FinishScene}
+export type View={game:Race,alpha:number,clock:number,home:boolean,reduce:boolean,boarding?:number,inspect?:boolean,preview?:boolean,bay?:boolean,tour?:boolean,presentation?:'driver'|'vehicle'|'track',rematches?:number[],rear?:boolean,elapsed?:number,finishScene?:FinishScene}
 
 export function graphics(main:HTMLElement,view:()=>View,interrupt:()=>void){
   const select=document.getElementById('graphics') as HTMLSelectElement

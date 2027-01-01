@@ -279,7 +279,7 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
     resources.add(cinema.skyCopy)
     let lastFrame=-1,lastGame:View['game']|undefined
     const trailState=karts.map(()=>({at:0,lane:0,dl:0,ds:0,hit:-999,flash:0,swap:false}))
-    function paint({game,home,reduce,alpha,clock,rear=false,elapsed=0,preview=false,inspect=false,bay=false,tour=false,presentation,rematches,finishScene=arrivalScene}:View){
+    function paint({game,home,reduce,alpha,clock,boarding:briefing,rear=false,elapsed=0,preview=false,inspect=false,bay=false,tour=false,presentation,rematches,finishScene=arrivalScene}:View){
       const duration=!preview && !home && !bay && finishScene.mode==='arrival'?departureDuration(game):0
       if(duration && !reduce && elapsed<duration){
         cinema.render(renderer,game,elapsed,camera.aspect)
@@ -382,6 +382,15 @@ export async function scene3d(image:HTMLImageElement,quality:string,signal:Abort
         camera.position.set(-Math.sin(angle)*distance,driverBay?401.89:402.81,-Math.cos(angle)*distance)
         camera.lookAt(0,driverBay?401.30:401,0)
         camera.setViewOffset(canvas.width,canvas.height,narrow?0:-canvas.width*.234,narrow?canvas.height*.282:0,canvas.width,canvas.height)
+      }else if(briefing!==undefined){
+        // Keep the selected kart opposite the track title as the camera rolls in.
+        const t=reduce?.5:ease(briefing)
+        const pos=point(s+4.8-t*.7,d+2.5+t*.4,2.25-t*.35),target=point(s,d,1.03)
+        const portrait=aspect<=1
+        camera.fov=portrait?Math.max(62,2*Math.atan(.39/aspect)*180/Math.PI):Math.max(42,2*Math.atan(.66/aspect)*180/Math.PI)
+        camera.position.set(pos.x,pos.y,pos.z)
+        camera.lookAt(target.x,target.y,target.z)
+        camera.setViewOffset(canvas.width,canvas.height,portrait?0:-canvas.width*.225,portrait?canvas.height*.185:0,canvas.width,canvas.height)
       }else if(tour){
         const pos=point(s-(narrow?13:9),d,4.3),target=point(s+13,d*.89,1.22)
         camera.fov=narrow?79:62

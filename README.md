@@ -2,6 +2,8 @@
 
 Four racers, two elimination gates and one seat. **Quick Race** starts Gate Expectations with Carrie On and Excess Baggage. **Standard Race** opens the six-track picker. Choose a track, then press **Race**. The Driver and Vehicle tabs offer four choices each. **Race Again** keeps your setup. **Next Player / Main Menu** clears the setup, inputs and initials and keeps device preferences and committed times.
 
+Every race and retry opens with a 3.6-second boarding screen. The first tip covers steering. Later tips cover power-ups, your driver’s special, elimination gates, rear view and the selected track. The race clock starts at **Go**.
+
 ## Build and verify
 
 Use Node 24 and npm. Run from the repository root.

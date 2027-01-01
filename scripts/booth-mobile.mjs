@@ -55,14 +55,23 @@ const orientation=(beta,gamma=0)=>page.evaluate(([beta,gamma])=>
   dispatchEvent(new DeviceOrientationEvent('deviceorientation',{beta,gamma})),[beta,gamma])
 const start=async()=>{
   await page.locator('#quickRace').tap()
-  await page.evaluate(()=>{for(let i=0;i<10;i++)window.advanceTime(100)})
-  const lights=page.locator('#lights'),cue=page.locator('#danger')
+  const advance=n=>page.evaluate(n=>{for(let i=0;i<n;i++)window.advanceTime(100)},n)
+  const lights=page.locator('#lights'),briefing=page.locator('#boarding')
+  await advance(32)
+  assert.ok(await briefing.isVisible())
+  assert.match(await briefing.textContent(),/Hold either side to steer/)
+  assert.equal(await lights.isVisible(),false)
+  assert.equal(await field.getAttribute('data-tick'),'0')
+  await page.locator('#pause').tap()
+  await advance(15)
+  await page.locator('#resume').tap()
+  assert.ok(await briefing.isVisible())
+  await advance(7)
+  assert.equal(await briefing.isVisible(),false)
   assert.equal(await lights.textContent(),'Ready')
-  assert.match(await cue.textContent(),/Hold either side to steer/)
-  const tip=await cue.boundingBox(),signal=await lights.boundingBox()
-  assert.ok(tip && signal && tip.y+tip.height<=signal.y,'Steering tip must clear the starting lights')
+  const signal=await lights.boundingBox()
   const marker=await page.locator('#you').boundingBox()
-  assert.ok(marker && signal.y+signal.height<=marker.y,'Starting lights must clear the player marker')
+  assert.ok(signal && marker && signal.y+signal.height<=marker.y,'Starting lights must clear the player marker')
   assert.ok(Math.abs(marker.x+marker.width/2-page.viewportSize().width/2)<1,'Canvas centers the player kart')
   await d.ready()
   await d.wait('play')
@@ -80,7 +89,7 @@ try{
   assert.equal(await field.getAttribute('data-road'),'Gate Expectations')
   assert.equal(await field.getAttribute('data-driver'),'0')
   assert.equal(await field.getAttribute('data-body'),'0')
-  assert.match(await page.locator('#danger').textContent(),/Auto-accelerates/)
+  assert.equal(await page.locator('#danger').textContent(),'')
   const left={x:160,y:210,id:0},right={x:680,y:210,id:1}
   const item=await point('#item',2),special=await point('#special',3),rear=await point('#mirror',4),pause=await point('#pause',5)
   const width=await page.evaluate(()=>innerWidth)
@@ -110,7 +119,10 @@ try{
   await dispatch('touchStart',pause)
   await d.wait('paused')
   await dispatch('touchEnd')
-  await d.click('#retry')
+  await page.locator('#retry').tap()
+  assert.ok(await page.locator('#boarding').isVisible())
+  assert.match(await page.locator('#raceTip').textContent(),/tap Item/)
+  await d.ready()
   await dispatch('touchStart',right,pause)
   await d.wait('paused')
   await dispatch('touchEnd')
@@ -152,7 +164,7 @@ try{
   await closeSettings()
   await page.locator('#quickRace').tap()
   // Keep readings current throughout the controlled countdown.
-  for(let i=0;i<28 && await d.current()==='grid';i++){
+  for(let i=0;i<54 && await d.current()==='grid';i++){
     await orientation(8)
     await d.jump(100)
   }
@@ -182,7 +194,7 @@ try{
   await orientation(-9)
   await closeSettings()
   await page.locator('#quickRace').tap()
-  for(let i=0;i<28 && await d.current()==='grid';i++){
+  for(let i=0;i<54 && await d.current()==='grid';i++){
     await orientation(-9)
     await d.jump(100)
   }

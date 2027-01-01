@@ -12,17 +12,25 @@ The reply began **“Put the steering cue on the starting grid.”** It pointed 
 
 We checked that diagnosis in Chromium. The cue was already there. The game populated the HUD **before** it entered the grid phase. On a 390 × 844 screen, the steering tip and starting lights both started 177 pixels from the top. The tip covered the entire countdown.
 
-| Before | After |
+| Original grid | First fix |
 | --- | --- |
 | ![The tip covers the red light and part of the YOU marker is off screen](docs/evidence/grid-before.jpg) | ![The tip and Ready light are visible, with YOU above the orange kart](docs/evidence/grid-after.jpg) |
 
 Both images show the same moment in Quick Race using a 390 × 844 emulated touch screen.
 
-We put the tip and lights in [one vertical layout](src/race/style.css) with a six-pixel gap. The [steering cue](src/race/game.ts) follows the active controls, including a switch to a controller during the countdown. The race still starts on the same tick.
+For the first fix we stacked the steering tip and starting lights with a six-pixel gap, keeping the original countdown timing.
 
 The screenshots also showed a second problem. The orange **YOU** marker pointed off the left edge of the phone. The Canvas camera centers the player, while the 3D camera starts with a view of all four lanes. The marker now follows the camera in use and stays clear of the lights.
 
-The [mobile browser test](scripts/booth-mobile.mjs) failed against the old build and passed after the change. We checked the countdown in Canvas and WebGL at ten viewport sizes, from 320 × 568 to 1920 × 1080. The next question needs real players. Can more people steer through the first bend without clipping a rail or asking for help?
+The [mobile browser test](scripts/booth-mobile.mjs) failed against the old build and passed after the change. We checked the countdown in Canvas and WebGL at ten viewport sizes, from 320 × 568 to 1920 × 1080.
+
+## Giving the tip its own moment
+
+Even with the spacing fixed, a new player had to read the tip, find their kart and watch the lights at the same time. We moved the [tips](src/race/game.ts) to a 3.6-second boarding screen. The first one explains steering using the active controls. Each retry shows a different tip. During the race, the warning area stays clear for incoming attacks.
+
+![The Flight 009 boarding screen showing Carrie On and the steering tip at Gate Expectations](docs/evidence/boarding.jpg)
+
+The next question needs real players. Can more people steer through the first bend without clipping a rail or asking for help?
 
 ## Why a faster race failed a test
 

@@ -30,7 +30,8 @@ const records=new Records(),updates=channel(),clock=new Clock()
 const showBoard=leaderboard($('dailyBoard'),records)
 const audio=flightSound($('mute')),radio=radioMenu(audio,state)
 const rumble=haptics($('haptics') as HTMLButtonElement)
-let gridTime=0,resumeGrid=false
+const boardingTime=3600,lightTime=650
+let gridTime=0,resumeGrid=false,tipIndex=-1
 
 for(const [name,description,stats] of guide){
   const title=document.createElement('dt'),effect=document.createElement('dd')
@@ -39,9 +40,26 @@ for(const [name,description,stats] of guide){
   $('itemEffects').append(title,effect)
 }
 
-const steeringHint=()=>'Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer'):pad?'Steer with the stick or D-pad':'Steer with ← / →')
+function boardingTip(){
+  const driver=game.player.driver
+  const steer=touch?(tiltOn?'Tilt or hold either side':'Hold either side'):pad?'Use the stick or D-pad':'Use ← and →'
+  const item=touch?'tap Item':pad?'press South':'press Space'
+  const special=touch?'Tap Special':pad?'Press West':'Press Shift'
+  const effect=['boost out of a bend','jump over traffic','block attacks for 4 seconds','freeze a rival for 0.6 seconds'][driver]
+  const tips=[
+    [portrait(driver),steer+' to steer. Your kart accelerates for you.'],
+    [icon(3),'Grab a suitcase, then '+item+' to use your power-up.'],
+    [icon(specialIconId(driver)),special+' to '+effect+'.'],
+    [icon(6),'Last through a gate? You’re luggage. Stay ahead of one rival.'],
+    [icon(2),'Hold '+(touch?'Rear':pad?'RB':'C')+' to look back. Use a shield just before a bag hits.'],
+    [icon(7),game.road.tip]
+  ]
+  const [symbol,tip]=tips[tipIndex%tips.length]
+  $('tipIcon').innerHTML=symbol
+  write('raceTip',tip)
+}
 function bindings(){
-  if(state()==='grid')write('danger',steeringHint())
+  if(state()==='grid' && game.countdown==='Boarding')boardingTip()
   write('resume',touch?'Resume':pad?'Resume: Start':'Resume: P')
   write('mirror',touch?'Rear':pad?'Rear: RB':'Rear: C')
   write('quickControls','Auto-accelerates. '+(touch?(tiltOn?'Tilt or hold either side to steer':'Hold either side to steer')+' · Tap Item or Special · Hold Rear':
@@ -83,7 +101,7 @@ function pack(id:number){
 }
 let game=new Race(),ranked=true,last=0,until=0
 let choice=defaultSelection,session=0,runId='',losses=0,savedEntry:Entry|undefined
-let taughtItem=false,taughtSpecial=false,taughtGate=false,hintEnd=0,hintKind='',idleTimer=0
+let idleTimer=0
 const menu=desk(()=>change('desk'),(selection:Selection)=>{choice=selection;start()},home,()=>screen.draw())
 const live=()=>state()==='play'
 let frames=0,stalls=0,attempts=0
@@ -94,6 +112,7 @@ const screen=graphics(main,()=>({
   bay:state()==='desk' && menu.bay(),tour:state()==='desk' && menu.tour(),
   presentation:state()==='desk'?menu.presentation():undefined,home:state()==='home'||state()==='loading',
   reduce:motion.matches,clock:performance.now(),rear,elapsed:(performance.now()-finished)/1000,
+  boarding:game.countdown==='Boarding'?gridTime/boardingTime:undefined,
   finishScene:state()==='result'?arrivalScene:undefined,alpha:state()==='desk' || game.result?1:clock.bank
 }),()=>interrupt('Graphics interrupted'))
 motion.addEventListener('change',()=>{
@@ -129,6 +148,7 @@ function change(next:string){
   board.close()
   if(document.activeElement instanceof HTMLElement) document.activeElement.blur()
   main.dataset.state=next
+  if(next==='grid' && game.countdown==='Boarding')boardingTip()
   if(next!=='result')$('confetti').replaceChildren()
   audio.active(live())
   if(!live()) rumble.cancel()
@@ -151,8 +171,6 @@ function reset(){
   $('pack').replaceChildren()
   $('cue').replaceChildren()
   until=0
-  hintEnd=0
-  hintKind=''
   write('danger','')
   write('why','')
   initials.value=''
@@ -167,7 +185,6 @@ function home(){
   choice=defaultSelection
   runId=''
   losses=0
-  taughtItem=taughtSpecial=taughtGate=false
   menu.reset()
   reset()
   change('home')
@@ -181,8 +198,14 @@ function start(){
   reset()
   runId=crypto.randomUUID()
   frames=stalls=attempts=0
+  game.countdown='Boarding'
+  const [first,...rest]=game.road.name.split(' ')
+  write('trackFirst',first)
+  write('trackRest',rest.join(' '))
+  tipIndex++
+  $('flightProgress').style.width='0%'
+  $('boarding').hidden=false
   hud()
-  write('notice','Ready')
   change('grid')
   inputDevice.sample()
 }
@@ -426,20 +449,7 @@ function hud(){
     p.wave?(p.assisted?'Help ':'Push ')+seconds(p.wave):''].filter(Boolean).join(', ')
   write('status',[rear?'Rear view':'',status,p.bubble?'Shield '+seconds(p.bubble):'',p.swap?'Car Swap '+seconds(p.swap):'',p.coffee?'Coffee '+seconds(p.coffee):'',p.belt?'Belt boost':'',
     impacts?impacts+' by '+short(p.source):'',p.drag?'Heavy '+seconds(p.drag)+' by '+short(p.heavySource):''].filter(Boolean).join(', '))
-  if(live() && !swapWarning && !warning){
-    if(!taughtGate && stage===0 && dist<=44){
-      taughtGate=true;hintKind='gate';hintEnd=game.tick+220
-    }else if(game.tick>=64 && game.tick>=hintEnd && !taughtItem && p.slot){
-      taughtItem=true;hintKind='item';hintEnd=game.tick+180
-    }else if(game.tick>=64 && game.tick>=hintEnd && !taughtSpecial && game.tick>=k.ready){
-      taughtSpecial=true;hintKind='special';hintEnd=game.tick+180
-    }
-  }
-  const hint=game.tick<64?steeringHint():
-    game.tick>=hintEnd?'':hintKind==='gate'?'Last racer through Gate 1 is eliminated.':
-      hintKind==='item' && p.slot?(touch?'Tap Item':pad?'Press South':'Press Space')+' to use '+items[p.slot]+'.':
-        hintKind==='special' && game.tick>=k.ready?(touch?'Tap Special':pad?'Press West':'Press Shift')+' to use '+roster[k.driver].boost+'.':''
-  write('danger',swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':hint)
+  write('danger',swapWarning?'Car Swap incoming: Shield now':warning?'Incoming bag: Dodge or shield':'')
   const cue=$('cue')
   if(game.tick>=until && cue.firstChild){
     cue.replaceChildren()
@@ -518,31 +528,33 @@ function frame(now:number){
     if(frames<3 && (stalls>=2 || ++attempts>120)){
       interrupt('The race could not start smoothly. Restart or try Low graphics.')
     }else if(screen.ready()){
-      screen.draw()
       if(++frames>=3){
-        if(gridTime<2500){
-          gridTime+=Math.min(dt,100)
-          const phase=gridTime<500?'Grid':gridTime<1500?'Ready':'Set'
+        gridTime+=Math.min(dt,100)
+        if(gridTime<boardingTime){
+          $('flightProgress').style.width=100*gridTime/boardingTime+'%'
+        }else if(gridTime<boardingTime+2*lightTime){
+          const phase=gridTime<boardingTime+lightTime?'Ready':'Set'
           if(game.countdown!==phase){
             game.countdown=phase
+            $('boarding').hidden=true
             $('lights').hidden=false
             $('lights').dataset.phase=phase
-            write('lights',phase==='Grid'?game.field.filter(k=>k.active).map(k=>short(k.id)).join(', '):phase)
-            if(phase!=='Grid')audio.race('stamp')
+            write('lights',phase)
+            audio.race('stamp')
           }
-          requestAnimationFrame(frame)
-          return
+        }else{
+          game.countdown='Go'
+          write('lights',game.countdown)
+          $('lights').dataset.phase='Go'
+          audio.race('ready')
+          clock.bank=0
+          main.dataset.state='play'
+          last=now
+          audio.active(true)
+          hud()
         }
-        game.countdown='Go'
-        write('lights',game.countdown)
-        $('lights').dataset.phase='Go'
-        audio.race('ready')
-        clock.bank=0
-        main.dataset.state='play'
-        last=now
-        audio.active(true)
-        hud()
       }
+      screen.draw()
     }
   }else if(live() && !document.hidden){
     if(game.tick>=22 && !$('lights').hidden)$('lights').hidden=true
